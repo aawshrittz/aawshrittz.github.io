@@ -2,7 +2,7 @@
 (() => {
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
-  const paint = () => meta && meta.setAttribute("content", getComputedStyle(root).getPropertyValue("--paper").trim());
+  const paint = () => meta && meta.setAttribute("content", getComputedStyle(document.body).getPropertyValue("--paper").trim());
 
   try {
     const saved = localStorage.getItem("theme");
