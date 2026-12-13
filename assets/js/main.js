@@ -129,7 +129,7 @@
     if (!p) return;
     lastFocus = document.activeElement;
     const idx = posts.indexOf(p);
-    $("#readerMeta").textContent = `Chapter ${posts.length - idx} · ${p.tag} · ${fmt(p.date)}`;
+    $("#readerMeta").textContent = [`Chapter ${posts.length - idx}`, p.tag, ...(p.tags || []), fmt(p.date)].join(" · ");
     $("#readerTitle").textContent = p.title;
     $("#readerCover").src = p.cover;
     $("#readerBody").innerHTML = p.body;
