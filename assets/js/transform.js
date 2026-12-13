@@ -1,4 +1,4 @@
-/* Night switch effects and the pull cord (home page only).
+/* Night switch effects (home page only).
    The character figure is never changed; this only adds motion around it.
    The theme still works if anything here fails. */
 (() => {
@@ -6,26 +6,20 @@
   if (!panel) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const cord = document.createElement("div");
-  cord.className = "night-cord";
-  cord.setAttribute("aria-hidden", "true");
-
   const fx = document.createElement("div");
   fx.className = "shift-fx";
   fx.setAttribute("aria-hidden", "true");
   fx.innerHTML = `<i></i><i></i><i></i><b class="shift-fx__burst"></b><span class="shift-fx__word"></span>`;
 
-  panel.append(cord, fx);
+  panel.append(fx);
 
   const word = fx.querySelector(".shift-fx__word");
   let timers = [];
-  let busy = false;
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const reset = () => {
     timers.forEach(clearTimeout);
     timers = [];
-    busy = false;
-    panel.classList.remove("to-night", "to-day", "reaching", "pulling", "firing");
+    panel.classList.remove("to-night", "to-day");
   };
 
   function shift(theme) {
@@ -37,21 +31,4 @@
     later(reset, 1300);
   }
   document.addEventListener("themechange", e => shift(e.detail));
-
-  function pull() {
-    if (busy) return;
-    if (reduce) return window.Site.setTheme("paper");
-    reset();
-    busy = true;
-    const box = panel.getBoundingClientRect();
-    if (box.top < 0 || box.top > innerHeight * .4) {
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    later(() => panel.classList.add("reaching"), 150);
-    later(() => panel.classList.add("pulling"), 750);
-    later(() => { word.textContent = "BANG!"; panel.classList.add("firing"); }, 950);
-    later(() => window.Site.setTheme("paper"), 1550); // shift() then clears everything
-  }
-
-  window.NightShift = { pull };
 })();

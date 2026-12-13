@@ -1,5 +1,5 @@
 /* =========================================================
-   Header links, night transformation and pull cord
+   Header links, night transformation
    ========================================================= */
 .nav__links a[aria-current="page"]::after { transform: scaleX(1); }
 
@@ -13,12 +13,6 @@
   .xmas .hero .lights { top: 86px; }
 }
 
-/* ---------- cord hanging in the figure panel at night ---------- */
-.night-cord { display: none; position: absolute; top: 0; left: 26px; width: 40px; height: 120px; z-index: 3; pointer-events: none; transition: transform .18s ease-in; }
-.night-cord::before { content: ""; position: absolute; left: 18px; top: -30px; height: 108px; border-left: 4px dashed var(--ink); }
-.night-cord::after { content: ""; position: absolute; left: 0; top: 74px; width: 24px; height: 24px; border: 8px solid #ff9a2e; border-radius: 50%; box-shadow: 0 0 0 3px #121014; }
-[data-theme="night"] .night-cord { display: block; }
-
 /* ---------- transformation ---------- */
 @keyframes return {
   0%, 30% { opacity: 0; filter: brightness(0) invert(1); }
@@ -27,7 +21,7 @@
 }
 
 .shift-fx { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; visibility: hidden; }
-.to-night .shift-fx, .to-day .shift-fx, .firing .shift-fx { visibility: visible; }
+.to-night .shift-fx, .to-day .shift-fx { visibility: visible; }
 .shift-fx i { position: absolute; left: -30%; width: 160%; height: 16%; transform: translateX(-120%) rotate(-18deg); background: var(--ink); }
 .shift-fx i:nth-child(1) { top: 22%; }
 .shift-fx i:nth-child(2) { top: 44%; background: var(--red); }
@@ -48,26 +42,7 @@
   font-family: var(--f-sfx); font-size: clamp(48px, 9vw, 92px);
   color: #fff; -webkit-text-stroke: 4px #121014; paint-order: stroke fill;
 }
-.to-night .shift-fx__burst, .to-day .shift-fx__burst, .firing .shift-fx__burst { animation: burst .8s var(--ease) both; }
-.to-night .shift-fx__word, .to-day .shift-fx__word, .firing .shift-fx__word { animation: shout .9s var(--ease) both; }
+.to-night .shift-fx__burst, .to-day .shift-fx__burst { animation: burst .8s var(--ease) both; }
+.to-night .shift-fx__word, .to-day .shift-fx__word { animation: shout .9s var(--ease) both; }
 @keyframes burst { 0% { transform: translate(-50%, -50%) scale(.1) rotate(0); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.2) rotate(25deg); opacity: 0; } }
 @keyframes shout { 0% { transform: translate(-50%, -50%) scale(.2) rotate(-12deg); opacity: 0; } 30%, 70% { transform: translate(-50%, -50%) scale(1) rotate(-8deg); opacity: 1; } 100% { transform: translate(-50%, -60%) scale(1.15) rotate(-8deg); opacity: 0; } }
-
-/* ---------- pull, bang ---------- */
-.pulling .night-cord { transform: translateY(34px); }
-.panel--char.firing { animation: jolt .4s; }
-.panel--char.firing::before {
-  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-  background: #fff7d6; animation: flashout .55s ease-out both;
-}
-@keyframes flashout { 0% { opacity: .9; } 100% { opacity: 0; } }
-@keyframes jolt { 25% { translate: -7px 3px; } 50% { translate: 6px -3px; } 75% { translate: -4px 1px; } }
-
-/* ---------- the button becomes a cord ---------- */
-.pin__cord, .pin__label--night { display: none; }
-[data-theme="night"] .pin__ring, [data-theme="night"] .pin__label--day { display: none; }
-[data-theme="night"] .pin__label--night { display: inline; margin-left: 0; }
-[data-theme="night"] .pin__cord { display: block; position: relative; width: 30px; height: 46px; }
-.pin__cord::before { content: ""; position: absolute; left: 13px; top: -8px; height: 30px; border-left: 4px dashed var(--ink); }
-.pin__cord::after { content: ""; position: absolute; left: 4px; top: 20px; width: 14px; height: 14px; border: 4px solid #ff9a2e; border-radius: 50%; transition: transform .2s; }
-.pin:hover .pin__cord::after { transform: translateY(5px); }

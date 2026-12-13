@@ -213,8 +213,6 @@
   /* ---------- pull the pin ---------- */
   const pin = $("#pinBtn");
   pin.addEventListener("click", () => {
-    // at night the button is a pull cord that brings the day back
-    if (root.dataset.theme === "night" && window.NightShift) return window.NightShift.pull();
     if (pin.classList.contains("pulled")) return;
     pin.classList.add("pulled");
     $("#bubbleText").textContent = "…you actually did it.";
