@@ -39,25 +39,6 @@
     });
   });
 
-  /* ---------- intro ---------- */
-  const intro = $("#intro");
-  const startPage = () => {
-    document.body.classList.remove("loading");
-    document.body.classList.add("ready");
-    typeBubble();
-  };
-  if (reduce || sessionStorage.getItem("introSeen")) {
-    intro.classList.add("done");
-    startPage();
-  } else {
-    document.body.classList.add("loading");
-    sessionStorage.setItem("introSeen", "1");
-    setTimeout(() => intro.classList.add("boom"), 1100);
-    setTimeout(() => intro.classList.add("open"), 1500);
-    setTimeout(startPage, 1650);
-    setTimeout(() => intro.classList.add("done"), 2500);
-  }
-
   /* ---------- speech bubble typewriter ---------- */
   const lines = window.HOLIDAY?.lines || [
     "Hey. I'm Aawshrit. Wanna read something?",
@@ -82,6 +63,25 @@
         typingTimer = setTimeout(typeBubble, 3200);
       }
     }, reduce ? 0 : 38);
+  }
+
+  /* ---------- intro ---------- */
+  const intro = $("#intro");
+  const startPage = () => {
+    document.body.classList.remove("loading");
+    document.body.classList.add("ready");
+    typeBubble();
+  };
+  if (reduce || sessionStorage.getItem("introSeen")) {
+    intro.classList.add("done");
+    startPage();
+  } else {
+    document.body.classList.add("loading");
+    sessionStorage.setItem("introSeen", "1");
+    setTimeout(() => intro.classList.add("boom"), 1100);
+    setTimeout(() => intro.classList.add("open"), 1500);
+    setTimeout(startPage, 1650);
+    setTimeout(() => intro.classList.add("done"), 2500);
   }
 
   /* ---------- nav on scroll ---------- */
