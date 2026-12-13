@@ -1,0 +1,12 @@
+# Aawshrit's Blog
+
+A minimal manga-style blog with a Reze theme. Plain HTML, CSS and JS, no build step.
+
+## Add a post
+Edit `assets/js/posts.js`, copy an object to the top of the list and change its fields.
+
+## Preview locally
+    python -m http.server 8000
+
+## Credits
+Reze and Chainsaw Man © Tatsuki Fujimoto / Shueisha, MAPPA. Fan site, no affiliation.

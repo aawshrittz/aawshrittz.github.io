@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aawshrit — Blog</title>
+  <meta name="description" content="Aawshrit's blog. Notes, stories and sparks, drawn in ink.">
+  <meta name="theme-color" content="#f4efe6">
+  <meta property="og:title" content="Aawshrit — Blog">
+  <meta property="og:description" content="Notes, stories and sparks, drawn in ink.">
+  <meta property="og:image" content="assets/img/reze-wide.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='56' r='34' fill='%23111'/><rect x='44' y='10' width='12' height='16' fill='%23111'/><circle cx='50' cy='8' r='6' fill='none' stroke='%23e4002b' stroke-width='4'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ============ INTRO: fuse + boom ============ -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__fuse"><span class="intro__spark"></span></div>
+    <div class="intro__boom">
+      <svg class="intro__burst" viewBox="0 0 200 200"><polygon points="100,0 116,62 176,24 138,80 200,100 138,120 176,176 116,138 100,200 84,138 24,176 62,120 0,100 62,80 24,24 84,62"/></svg>
+      <span class="intro__word">BOOM!</span>
+      <span class="intro__jp">ドカン</span>
+    </div>
+    <div class="intro__panel intro__panel--a"></div>
+    <div class="intro__panel intro__panel--b"></div>
+  </div>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#top" class="nav__logo" data-magnetic>
+      <span class="nav__logo-main">AAWSHRIT</span>
+      <span class="nav__logo-jp">アーシュリット</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#posts">Chapters</a>
+      <a href="#gallery">Panels</a>
+      <a href="#about">About</a>
+      <button class="nav__theme" id="themeBtn" aria-label="Toggle night mode" title="Night swim">
+        <span class="moon"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO: manga page ============ -->
+    <section class="hero">
+      <div class="page">
+        <!-- big character panel -->
+        <figure class="panel panel--char reveal" data-tilt>
+          <div class="speedlines"></div>
+          <img src="assets/img/reze-full.webp" alt="Reze, full figure illustration" class="char-img">
+          <div class="halftone halftone--corner"></div>
+          <span class="vertical-jp">レゼ・ボム</span>
+        </figure>
+
+        <!-- title panel -->
+        <div class="panel panel--title reveal">
+          <p class="eyebrow">VOL.01 — <span id="year"></span></p>
+          <h1 class="title">
+            <span class="title__line" data-split>Aawshrit's</span>
+            <span class="title__line title__line--outline" data-split>Blog</span>
+          </h1>
+          <p class="lede">Notes, stories and small sparks, drawn in ink. Read slowly. Some of them might go off.</p>
+          <div class="hero__actions">
+            <a href="#posts" class="btn btn--ink" data-magnetic>Read chapters →</a>
+            <button class="pin" id="pinBtn" data-magnetic aria-label="Pull the pin">
+              <span class="pin__ring"></span><span class="pin__label">pull the pin</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- bubble panel -->
+        <div class="panel panel--bubble reveal">
+          <div class="bubble" id="bubble">
+            <span id="bubbleText">Hey. I'm Aawshrit. Wanna read something?</span>
+          </div>
+          <img src="assets/img/reze-scene.jpg" alt="Reze leaning in, smiling" class="panel__img">
+        </div>
+
+        <!-- small sfx panel -->
+        <div class="panel panel--sfx reveal">
+          <div class="halftone"></div>
+          <span class="sfx" data-sfx>ドキ</span>
+          <span class="sfx sfx--2" data-sfx>ドキ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAPE MARQUEE ============ -->
+    <div class="tape" aria-hidden="true">
+      <div class="tape__track">
+        <span>BOOM ✦ ボム ✦ AAWSHRIT ✦ NEW CHAPTERS ✦ 爆弾 ✦ READ IN INK ✦ </span>
+        <span>BOOM ✦ ボム ✦ AAWSHRIT ✦ NEW CHAPTERS ✦ 爆弾 ✦ READ IN INK ✦ </span>
+      </div>
+    </div>
+
+    <!-- ============ POSTS ============ -->
+    <section class="section" id="posts">
+      <header class="section__head reveal">
+        <span class="section__num">01</span>
+        <h2 class="section__title">Chapters</h2>
+        <span class="section__jp">章</span>
+      </header>
+
+      <div class="filters reveal" id="filters"></div>
+      <div class="posts" id="postGrid"></div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="section section--dark" id="gallery">
+      <header class="section__head reveal">
+        <span class="section__num">02</span>
+        <h2 class="section__title">Panels</h2>
+        <span class="section__jp">コマ</span>
+      </header>
+      <div class="strip" id="strip">
+        <figure class="strip__item" data-tilt><img src="assets/img/reze-wide.png" alt="Bomb Devil versus Chainsaw Man" loading="lazy"><figcaption>#01 — Bang</figcaption></figure>
+        <figure class="strip__item strip__item--tall" data-tilt><img src="assets/img/reze-poster.jpg" alt="Reze Arc movie poster" loading="lazy"><figcaption>#02 — Red night</figcaption></figure>
+        <figure class="strip__item" data-tilt><img src="assets/img/reze-dance.jpg" alt="Reze in the pool at night" loading="lazy"><figcaption>#03 — Night swim</figcaption></figure>
+        <figure class="strip__item strip__item--tall" data-tilt><img src="assets/img/reze-manga.png" alt="Reze, manga colour art" loading="lazy"><figcaption>#04 — Ink</figcaption></figure>
+        <figure class="strip__item" data-tilt><img src="assets/img/reze-scene.jpg" alt="Reze at the café" loading="lazy"><figcaption>#05 — Café</figcaption></figure>
+      </div>
+      <p class="strip__hint">drag / scroll →</p>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <header class="section__head reveal">
+        <span class="section__num">03</span>
+        <h2 class="section__title">About</h2>
+        <span class="section__jp">私</span>
+      </header>
+      <div class="about">
+        <figure class="about__img reveal" data-tilt>
+          <img src="assets/img/reze-manga.png" alt="Reze illustration" loading="lazy">
+        </figure>
+        <div class="about__text reveal">
+          <p class="about__big">I'm <mark>Aawshrit</mark>. I write about code, anime, and whatever keeps me up past midnight.</p>
+          <p>This blog is a sketchbook: short chapters, half-finished thoughts, and the occasional explosion. New pages drop whenever the ink dries.</p>
+          <ul class="stats">
+            <li><b id="postCount">0</b><span>chapters</span></li>
+            <li><b>∞</b><span>coffee</span></li>
+            <li><b>1</b><span>favourite devil</span></li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/aawshrittz" target="_blank" rel="noopener" class="btn btn--ghost" data-magnetic>GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer__tbc">つづく <em>to be continued</em> <span class="arrow">➜</span></span>
+    <small>© <span id="year2"></span> Aawshrit · Reze &amp; Chainsaw Man © Tatsuki Fujimoto / Shueisha, MAPPA. Fan site, no affiliation.</small>
+  </footer>
+
+  <!-- ============ READER ============ -->
+  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
+    <div class="reader__backdrop" data-close></div>
+    <article class="reader__page">
+      <button class="reader__close" data-close aria-label="Close">✕</button>
+      <p class="reader__meta" id="readerMeta"></p>
+      <h2 class="reader__title" id="readerTitle"></h2>
+      <img class="reader__cover" id="readerCover" alt="">
+      <div class="reader__body" id="readerBody"></div>
+      <footer class="reader__end">— end of chapter —</footer>
+    </article>
+  </div>
+
+  <div class="sfx-layer" id="sfxLayer" aria-hidden="true"></div>
+
+  <script src="assets/js/posts.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
