@@ -15,7 +15,7 @@
   const saved = localStorage.getItem("theme");
   if (saved) root.dataset.theme = saved;
   const setThemeColor = () =>
-    $('meta[name="theme-color"]').setAttribute("content", root.dataset.theme === "night" ? "#0c1124" : "#f4efe6");
+    $('meta[name="theme-color"]').setAttribute("content", getComputedStyle(root).getPropertyValue("--paper").trim());
   setThemeColor();
   $("#themeBtn").addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "night" ? "paper" : "night";
@@ -59,7 +59,7 @@
   }
 
   /* ---------- speech bubble typewriter ---------- */
-  const lines = [
+  const lines = window.HOLIDAY?.lines || [
     "Hey. I'm Aawshrit. Wanna read something?",
     "New chapters drop when the ink dries.",
     "Psst… try clicking anywhere.",
@@ -213,8 +213,8 @@
 
   /* ---------- click SFX ---------- */
   const layer = $("#sfxLayer");
-  const words = ["BOOM!", "ドン", "BANG!", "ボン", "POW!", "ドカン", "KA-BOOM"];
-  const colors = ["#fff", "#e4002b", "#ffd23f", "#a07ef0", "#45e3a6"];
+  const words = window.HOLIDAY?.words || ["BOOM!", "ドン", "BANG!", "ボン", "POW!", "ドカン", "KA-BOOM"];
+  const colors = window.HOLIDAY?.colors || ["#fff", "#e4002b", "#ffd23f", "#a07ef0", "#45e3a6"];
   function pop(x, y, size = 44, word) {
     const s = document.createElement("span");
     s.className = "pop";

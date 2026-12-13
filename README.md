@@ -10,3 +10,7 @@ Edit `assets/js/posts.js`, copy an object to the top of the list and change its 
 
 ## Credits
 Reze and Chainsaw Man © Tatsuki Fujimoto / Shueisha, MAPPA. Fan site, no affiliation.
+
+## Christmas theme
+`assets/css/christmas.css` and `assets/js/christmas.js` switch on by themselves from 1 December to 6 January.
+To remove it for good, delete both files and their two lines in `index.html`.
