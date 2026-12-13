@@ -228,7 +228,7 @@
         for (let i = 0; i < 9; i++) {
           setTimeout(() => pop(Math.random() * innerWidth, Math.random() * innerHeight, 40 + Math.random() * 60), i * 70);
         }
-        pop(innerWidth / 2, innerHeight / 2, 120, root.dataset.theme === "night" ? "BANG!" : "BOOM!");
+        pop(innerWidth / 2, innerHeight / 2, 120, "BOOM!");
       }
       window.Site.toggleTheme();
     }, 700);
