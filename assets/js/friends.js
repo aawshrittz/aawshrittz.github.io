@@ -25,7 +25,7 @@
 
   let shot = 0;
   function avatar(f) {
-    if (f.image) return `<img src="${esc(f.image)}" alt="Artwork for ${esc(f.name)}">`;
+    if (f.image) return `<img src="${esc(f.image)}" alt="Artwork for ${esc(f.name)}"${f.focus ? ` style="object-position:${esc(f.focus)}"` : ""}>`;
     const l = f.look, h = window.Anime.head(l), id = `bg${++shot}`;
     const rays = Array.from({ length: 26 }, (_, i) => `<path d="M150 180L144 -220H156Z" transform="rotate(${i * 360 / 26} 150 180)"/>`).join("");
     return `
