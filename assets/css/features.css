@@ -13,6 +13,16 @@
   .xmas .hero .lights { top: 86px; }
 }
 
+/* ---------- night: Asa takes Reze's panel ---------- */
+.night-figure, .vertical-jp--night, .pin__label--night { display: none; }
+[data-theme="night"] .night-figure { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+[data-theme="night"] .panel--char .char-img, [data-theme="night"] .panel--char .char-wrap { visibility: hidden; }
+[data-theme="night"] .panel--char .vertical-jp { display: none; }
+[data-theme="night"] .panel--char .vertical-jp--night { display: block; }
+[data-theme="night"] .pin__label--day { display: none; }
+[data-theme="night"] .pin__label--night { display: inline; margin-left: 0; }
+.to-night > .night-figure { animation: return .9s both; }
+
 /* ---------- transformation ---------- */
 @keyframes return {
   0%, 30% { opacity: 0; filter: brightness(0) invert(1); }
