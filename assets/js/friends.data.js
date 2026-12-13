@@ -8,15 +8,15 @@
 ------------------------------------------------------------------- */
 window.FRIENDS = [
   { name: "Arman",  tag: "", intro: "", links: { instagram: "", github: "" }, image: "",
-    look: { accent: "#e4572e", hair: "spiky", hairColor: "#232a4d", eyes: "sharp", mouth: "grin", wear: "#1f7a8c", extra: "band" } },
+    look: { accent: "#e4472e", style: "spiky", hairTop: "#39406e", hairEnd: "#171a33", hairLine: "#10122a", eye: "#ff6a3d", eyeDark: "#4a0f12", eyeH: 12, brow: "fierce", mouth: "smirk", wear: "gakuran", extra: "scar" } },
   { name: "Suyash", tag: "", intro: "", links: { instagram: "", github: "" }, image: "",
-    look: { accent: "#e0a526", hair: "swept", hairColor: "#5a3423", eyes: "open", mouth: "smile", wear: "#c9861a", extra: "glasses" } },
+    look: { accent: "#d99a1e", style: "neat", hairTop: "#8a5536", hairEnd: "#4a2a1c", hairLine: "#321b12", eye: "#f2b134", eyeDark: "#4d2a08", eyeH: 13, mouth: "soft", wear: "shirt", extra: "glasses" } },
   { name: "Jitesh", tag: "", intro: "", links: { instagram: "", github: "" }, image: "",
-    look: { accent: "#3d7de0", hair: "curly", hairColor: "#8a3b22", eyes: "open", mouth: "laugh", wear: "#b3263b", extra: "headphones" } },
+    look: { accent: "#2f74d8", style: "messy", hairTop: "#ffa23a", hairEnd: "#c8431c", hairLine: "#6e230f", eye: "#4fd18b", eyeDark: "#0d3b2a", eyeH: 15, mouth: "grin", wear: "hoodie", extra: "none" } },
   { name: "Aishal", tag: "", intro: "", links: { instagram: "", github: "" }, image: "", special: true,
-    look: { accent: "#e56b92", hair: "long", hairColor: "#7b3f73", eyes: "happy", mouth: "smile", wear: "#f3e6d3", extra: "star" } },
+    look: { accent: "#e5628f", style: "long", hairTop: "#c79be8", hairEnd: "#f29ac0", hairLine: "#7a3f78", eye: "#ff7fb0", eyeDark: "#4b1650", eyeH: 17, mouth: "soft", wear: "sailor", extra: "ribbon", blush: true } },
   { name: "Piyush", tag: "", intro: "", links: { instagram: "", github: "" }, image: "",
-    look: { accent: "#8b5cf6", hair: "beanie", hairColor: "#8f95a8", eyes: "sleepy", mouth: "smirk", wear: "#35507a", extra: "plaster" } },
+    look: { accent: "#7c4fe0", style: "sweep", hairTop: "#eef1fa", hairEnd: "#9aa2bd", hairLine: "#545a74", eye: "#7fc4ff", eyeDark: "#14314f", eyeH: 10, mouth: "calm", wear: "coat", extra: "none" } },
   { name: "Krish",  tag: "", intro: "", links: { instagram: "", github: "" }, image: "",
-    look: { accent: "#22a86f", hair: "crop", hairColor: "#e9e4d8", eyes: "sharp", mouth: "smile", wear: "#245c46", extra: "goggles" } },
+    look: { accent: "#1f9e66", style: "under", hairTop: "#2f6f74", hairEnd: "#10242b", hairLine: "#08161a", eye: "#ffd23f", eyeDark: "#503500", eyeH: 12, brow: "fierce", mouth: "smirk", wear: "bomber", extra: "phones" } },
 ];

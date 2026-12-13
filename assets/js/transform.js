@@ -10,42 +10,36 @@
   if (!panel) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const NOA = `
-  <svg class="noa" viewBox="0 0 517 862" role="img" aria-label="Noa, an original night-time character with silver hair and an indigo coat">
-    <g stroke="#0b0a12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-      <!-- hood and back hair -->
-      <path d="M168 232C150 196 176 176 210 196L310 196C344 176 368 198 350 236Z" fill="#232659"/>
-      <path d="M192 150C182 70 232 44 268 48C330 52 352 104 336 176L352 222L316 206L300 236L218 232L200 214L166 226Z" fill="#cfd8ea"/>
-      <!-- legs -->
-      <path d="M206 500L262 500L256 640L246 790L196 790L204 650Z" fill="#1d1b26"/>
-      <path d="M262 500L322 500L330 644L348 786L298 792L272 652Z" fill="#1d1b26"/>
-      <path d="M206 640L250 632M278 636L326 628" fill="none" stroke="#4a4762"/>
-      <path d="M194 786L248 786L250 826Q250 840 232 840L164 840Q150 838 156 824Q170 806 194 802Z" fill="#f4f1ea"/>
-      <path d="M296 788L350 782L356 800Q386 806 392 824Q394 838 378 838L310 840Q296 838 296 824Z" fill="#f4f1ea"/>
-      <path d="M168 826L244 824M304 826L382 822" fill="none" stroke="#ff9a2e" stroke-width="7"/>
-      <!-- coat -->
-      <path d="M214 222L182 248L168 340L174 470L160 566L232 578L246 470L262 318L280 470L296 578L366 562L350 462L356 338L342 248L310 222L262 260Z" fill="#2d3270"/>
-      <path d="M232 236L262 262L292 236L280 500L246 500Z" fill="#eeeaf2"/>
-      <path d="M232 236L262 318L246 500M292 236L262 318L280 500" fill="none" stroke="#ff9a2e" stroke-width="6"/>
-      <path d="M180 440L222 430M308 430L346 438" fill="none"/>
-      <!-- resting arm, hand in pocket -->
-      <path d="M186 252Q150 270 142 340L132 412Q132 440 170 456L204 446L198 418L172 410L184 344L204 290Z" fill="#373d85"/>
-      <!-- neck and face -->
-      <path d="M244 188L244 232Q262 246 280 232L280 188Z" fill="#efc9b2"/>
-      <path d="M208 126Q206 188 234 208Q262 232 290 208Q318 186 314 126Q300 84 260 84Q220 84 208 126Z" fill="#f8dcc8"/>
-      <path d="M222 144Q236 134 250 144M274 144Q290 134 302 142" fill="none"/>
-      <ellipse cx="237" cy="157" rx="9" ry="11" fill="#ffb02e" stroke-width="4"/>
-      <ellipse cx="288" cy="156" rx="9" ry="11" fill="#ffb02e" stroke-width="4"/>
-      <path d="M250 192Q264 200 278 188" fill="none" stroke-width="4"/>
-      <!-- fringe -->
-      <path d="M198 158C190 90 224 58 266 58C312 58 340 92 328 164L314 126L306 150L290 100Q270 140 222 152L232 120Q216 130 210 150L206 186Z" fill="#e6ecf8"/>
-      <path d="M192 172L166 226L200 214ZM336 176L352 222L316 206Z" fill="#6fd3e0"/>
-      <path d="M270 62Q300 78 308 108" fill="none" stroke="#ff9a2e" stroke-width="7"/>
-      <!-- headphones round the neck -->
-      <path d="M222 214Q262 270 302 214" fill="none" stroke="#0b0a12" stroke-width="12"/>
-      <rect x="202" y="200" width="30" height="46" rx="14" fill="#ff8a1f" transform="rotate(-18 217 223)"/>
-      <rect x="292" y="200" width="30" height="46" rx="14" fill="#ff8a1f" transform="rotate(18 307 223)"/>
+  /* built only when needed, using the head from anime.js */
+  const nightArt = () => {
+    const h = window.Anime.head({ style: "long", hairTop: "#f4f6ff", hairEnd: "#8fb4e8", hairLine: "#4a5788", eye: "#ffbe3d", eyeDark: "#5a2606", eyeH: 16, mouth: "smirk", blush: true });
+    const place = 'transform="translate(131 2) scale(.87)"';
+    return `
+  <svg class="noa" viewBox="0 0 517 862" role="img" aria-label="Noa, an original anime girl with long silver hair and an indigo jacket">
+    <g ${place}>${h.back}</g>
+    <g stroke="#1d1530" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <!-- legs, stockings, boots -->
+      <path d="M214 490C204 570 214 640 222 668L218 790H244L254 668C258 620 262 560 262 500Z" fill="#ffe6d6"/>
+      <path d="M262 500C264 570 276 630 284 668L298 790H324L312 662C320 600 316 540 310 490Z" fill="#ffe6d6"/>
+      <path d="M213 578Q236 590 258 580C256 620 254 650 252 668L244 790H218L222 668Q212 636 213 578ZM266 580Q290 590 314 576C316 610 314 640 312 662L324 790H298L284 668Q270 630 266 580Z" fill="#241f3a"/>
+      <path d="M216 752H248L246 834Q240 846 204 844Q190 838 200 822L216 808ZM294 752H326L330 808L346 822Q354 838 338 844Q304 846 296 834Z" fill="#14111f"/>
+      <path d="M216 776H247M295 776H327" stroke="#ff9a2e" stroke-width="6" fill="none"/>
+      <!-- pleated skirt -->
+      <path d="M220 410H304L356 540Q310 566 262 552Q214 566 168 540Z" fill="#2a2748"/>
+      <path d="M234 416L204 551M250 418L236 558M274 418L290 558M290 416L322 551" stroke="#4c4780" fill="none"/>
+      <!-- neck, top, jacket -->
+      <path d="M248 200V246Q262 260 276 246V200Z" fill="#ffe6d6"/>
+      <path d="M226 240Q262 268 298 240L306 420H218Z" fill="#f4f1fb"/>
+      <path d="M226 238L188 256C176 300 190 350 208 372L198 428L246 420L238 300ZM298 238L336 256C348 300 334 350 316 372L326 428L278 420L286 300Z" fill="#343a86"/>
+      <path d="M226 238L238 300L214 290ZM298 238L286 300L310 290Z" fill="#474ea8"/>
+      <path d="M238 300L246 420M286 300L278 420" stroke="#ff9a2e" stroke-width="5" fill="none"/>
+      <path d="M236 250L262 278L288 250L280 246L262 264L244 246ZM262 278L248 318L262 308L276 318Z" fill="#e0527a"/>
+      <!-- resting arm, hand on hip -->
+      <path d="M192 256C160 274 148 320 140 352L196 414L212 398L170 348L196 298Z" fill="#343a86"/>
+      <path d="M194 404Q192 424 210 426Q222 420 212 398Z" fill="#ffe6d6"/>
     </g>
+    <g ${place}>${h.front}</g>
+    <path d="M320 70L354 52L348 92ZM320 70L340 108L308 100Z" fill="#ff9a2e" stroke="#7a3f0a" stroke-width="3"/>
     <!-- pull cord -->
     <g class="noa__cord" stroke="#0b0a12" stroke-linecap="round">
       <path d="M484 -40V54" fill="none" stroke="#c9c4dc" stroke-width="7" stroke-dasharray="3 9"/>
@@ -53,12 +47,13 @@
       <circle cx="484" cy="76" r="22" fill="none" stroke="#ff9a2e" stroke-width="9"/>
     </g>
     <!-- reaching arm: pivots at the shoulder -->
-    <g class="noa__arm" stroke="#0b0a12" stroke-width="5" stroke-linejoin="round">
-      <path d="M318 242Q356 238 362 280L358 366L352 446L318 446L314 362L312 280Z" fill="#373d85"/>
-      <path d="M318 428L354 428" stroke="#ff9a2e" stroke-width="8"/>
-      <path d="M320 446Q316 478 328 490Q342 500 352 484Q360 468 350 446Z" fill="#f8dcc8"/>
+    <g class="noa__arm" stroke="#1d1530" stroke-width="3" stroke-linejoin="round">
+      <path d="M318 248Q352 244 358 282L354 370L348 446H322L316 366L312 282Z" fill="#343a86"/>
+      <path d="M320 428H350" stroke="#ff9a2e" stroke-width="8"/>
+      <path d="M322 446Q318 478 330 490Q344 498 350 482Q358 466 348 446Z" fill="#ffe6d6"/>
     </g>
   </svg>`;
+  };
 
   const wrap = document.createElement("div");
   wrap.className = "night-wrap";
@@ -67,7 +62,7 @@
     img.className = "noa";
     wrap.append(img);
   } else {
-    wrap.innerHTML = NOA;
+    wrap.innerHTML = nightArt();
   }
 
   const fx = document.createElement("div");

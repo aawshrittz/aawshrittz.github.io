@@ -6,63 +6,41 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const HEART = `<svg class="heart" viewBox="0 0 24 24" role="img" aria-label="especially close to my heart"><path d="M12 21C5 15.500 2.500 12 2.500 8.500a4.800 4.800 0 0 1 9.500-1.500 4.800 4.800 0 0 1 9.500 1.500C21.500 12 19 15.500 12 21Z"/></svg>`;
 
-  /* ---------- original avatar drawings ---------- */
-  const INK = "#100e14";
-  const HAIR = {
-    spiky:  ["M70 190L60 120L84 130L86 68L122 92L150 44L176 90L218 66L214 124L244 118L230 196Z",
-             "M84 156L90 96L150 74L212 98L218 160L190 116L178 146L164 108L140 142L134 112Z"],
-    swept:  ["M76 200C62 100 108 60 156 62C214 62 242 108 226 200Z",
-             "M84 160C78 92 126 66 168 72C212 80 228 116 218 166C202 120 190 110 178 106C160 140 116 148 84 160Z"],
-    curly:  ["M76 190a26 26 0 0 1-6-48a28 28 0 0 1 18-44a30 30 0 0 1 44-30a32 32 0 0 1 52 4a30 30 0 0 1 36 36a28 28 0 0 1 10 46a26 26 0 0 1-12 40Z",
-             "M84 140a18 18 0 0 1 14-34a22 22 0 0 1 34-18a24 24 0 0 1 38 0a22 22 0 0 1 34 18a18 18 0 0 1 12 34q-18-24-30-12q-12-22-32-4q-20-20-32 4q-20-14-38 12Z"],
-    long:   ["M62 300C50 220 62 100 106 76C130 56 178 58 202 78C246 108 250 220 240 300L196 278L150 292L106 278Z",
-             "M84 172C78 96 118 70 152 70C192 70 226 98 218 176C204 140 186 118 166 102C150 132 116 150 84 172Z"],
-    beanie: ["M78 200L74 130H228L224 200Z",
-             "M72 134C74 68 112 46 150 46C192 46 228 70 228 134Q150 112 72 134Z"],
-    crop:   ["M84 168C76 90 112 70 150 70C194 70 224 94 216 168Z",
-             "M88 130C96 82 130 68 162 74C196 78 214 100 214 132L190 108L172 122L160 100L128 118L124 102Z"],
+  /* ---------- original anime portraits (head comes from anime.js) ---------- */
+  const OUTFIT = {
+    gakuran: `<path d="M36 362C42 292 88 270 126 262L150 280L174 262C212 270 258 292 264 362Z" fill="#20202e"/><path d="M122 250L150 280L130 296L114 266ZM178 250L150 280L170 296L186 266Z" fill="#2e2e42"/><g fill="#f4c64e"><circle cx="150" cy="306" r="6"/><circle cx="150" cy="336" r="6"/></g>`,
+    shirt:   `<path d="M40 362C46 290 90 270 128 262H172C210 270 254 290 260 362Z" fill="#f2f4fa"/><path d="M128 260L150 282L134 296L116 268ZM172 260L150 282L166 296L184 268Z" fill="#fff"/><path d="M143 282H157L164 362H136Z" fill="#8c2438"/>`,
+    hoodie:  `<path d="M32 362C40 288 84 268 122 258C132 284 168 284 178 258C216 268 260 288 268 362Z" fill="#e8592f"/><path d="M122 258C112 270 120 296 150 300C180 296 188 270 178 258C168 282 132 282 122 258Z" fill="#b93f1d"/><path d="M136 296L132 344M164 296L168 344" stroke="#fff" fill="none"/>`,
+    sailor:  `<path d="M48 362C54 292 94 270 130 262H170C206 270 246 292 252 362Z" fill="#fff6ee"/><path d="M128 260L150 304L172 260L214 278L176 322L150 306L124 322L86 278Z" fill="#6a4c93"/><path d="M150 304L124 296L132 322ZM150 304L176 296L168 322ZM144 306L136 344L150 334L164 344L156 306Z" fill="#e0527a"/>`,
+    coat:    `<path d="M34 362C40 290 82 266 118 254L150 292L182 254C218 266 260 290 266 362Z" fill="#3a4152"/><path d="M118 236L150 292L120 312L94 262ZM182 236L150 292L180 312L206 262Z" fill="#4a5368"/><path d="M134 276L150 296L166 276L162 362H138Z" fill="#171a22"/>`,
+    bomber:  `<path d="M34 362C42 290 86 268 124 260H176C214 268 258 290 266 362Z" fill="#1f6b52"/><path d="M122 258Q150 290 178 258L184 270Q150 308 116 270Z" fill="#12231d"/><path d="M150 296V362" stroke="#d9e2dd" fill="none" stroke-width="4"/>`,
   };
-  const EYES = {
-    open:   `<ellipse cx="124" cy="162" rx="8" ry="11" fill="${INK}"/><ellipse cx="178" cy="162" rx="8" ry="11" fill="${INK}"/><circle cx="127" cy="158" r="3" fill="#fff" stroke="none"/><circle cx="181" cy="158" r="3" fill="#fff" stroke="none"/>`,
-    sharp:  `<path d="M108 156L140 162Q134 174 120 172Z M194 156L162 162Q168 174 182 172Z" fill="${INK}"/>`,
-    happy:  `<path d="M110 166Q124 150 138 166M164 166Q178 150 192 166" fill="none" stroke-width="6"/>`,
-    sleepy: `<path d="M110 160H138M164 160H192" fill="none" stroke-width="6"/><path d="M116 162Q124 176 132 162M170 162Q178 176 186 162" fill="${INK}"/>`,
-  };
-  const MOUTH = {
-    smile: `<path d="M134 202Q151 216 168 202" fill="none"/>`,
-    grin:  `<path d="M128 198H174Q166 222 151 222Q136 222 128 198Z" fill="#fff"/>`,
-    laugh: `<path d="M130 198H172Q168 228 151 228Q134 228 130 198Z" fill="#8e2436"/>`,
-    smirk: `<path d="M136 208Q158 212 172 196" fill="none"/>`,
-  };
-  const EXTRA = {
-    band:       `<path d="M84 122Q150 100 218 122L216 140Q150 120 86 140Z" fill="#f4efe6"/><circle cx="150" cy="122" r="7" fill="#e4572e"/>`,
-    glasses:    `<g fill="rgba(255,255,255,.18)"><rect x="102" y="146" width="44" height="34" rx="12"/><rect x="156" y="146" width="44" height="34" rx="12"/></g><path d="M146 158H156" fill="none"/>`,
-    headphones: `<path d="M80 168C70 40 232 40 222 168" fill="none" stroke-width="14"/><rect x="62" y="146" width="30" height="56" rx="14" fill="#ffd23f"/><rect x="210" y="146" width="30" height="56" rx="14" fill="#ffd23f"/>`,
-    star:       `<path d="M206 98l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" fill="#ffd86b"/><g stroke="#e56b92" stroke-width="3"><path d="M106 186l-5 9M118 186l-5 9M186 186l-5 9M198 186l-5 9"/></g>`,
-    plaster:    `<rect x="136" y="178" width="30" height="12" rx="4" fill="#f2c48d" transform="rotate(-8 151 184)"/>`,
-    goggles:    `<path d="M84 116H218" fill="none" stroke-width="10"/><g fill="#8fe6ff"><circle cx="124" cy="112" r="20"/><circle cx="178" cy="112" r="20"/></g>`,
+  const PROPS = {
+    none: "",
+    glasses: `<g fill="#bfe4ff" fill-opacity=".14" stroke="#40303f" stroke-width="3"><rect x="99" y="156" width="47" height="36" rx="9"/><rect x="154" y="156" width="47" height="36" rx="9"/><path d="M146 168Q150 164 154 168" fill="none"/></g>`,
+    ribbon: `<g fill="#e0527a" stroke="#7c2344" stroke-width="2.5"><path d="M206 98L240 78L236 112ZM206 98L232 130L198 126Z"/><circle cx="207" cy="100" r="9"/></g>`,
+    phones: `<path d="M92 262C100 302 200 302 208 262" fill="none" stroke="#20202e" stroke-width="10"/><rect x="74" y="236" width="30" height="46" rx="13" fill="#2b2b3c" transform="rotate(-20 89 259)"/><rect x="196" y="236" width="30" height="46" rx="13" fill="#2b2b3c" transform="rotate(20 211 259)"/>`,
+    scar: `<path d="M184 192L202 204M188 202L196 192" stroke="#c4606a" stroke-width="2.5" fill="none"/>`,
   };
 
+  let shot = 0;
   function avatar(f) {
     if (f.image) return `<img src="${esc(f.image)}" alt="Artwork for ${esc(f.name)}">`;
-    const l = f.look, [back, front] = HAIR[l.hair];
-    const rays = Array.from({ length: 18 }, (_, i) => `<path d="M150 170L150 -200" transform="rotate(${i * 20} 150 170)"/>`).join("");
+    const l = f.look, h = window.Anime.head(l), id = `bg${++shot}`;
+    const rays = Array.from({ length: 26 }, (_, i) => `<path d="M150 180L144 -220H156Z" transform="rotate(${i * 360 / 26} 150 180)"/>`).join("");
     return `
-    <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawn avatar for ${esc(f.name)}">
-      <rect width="300" height="360" fill="${l.accent}"/>
-      <g stroke="#fff" stroke-width="7" opacity=".22">${rays}</g>
-      <circle cx="150" cy="170" r="112" fill="#fff" opacity=".16"/>
-      <g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-        <path d="${back}" fill="${l.hairColor}"/>
-        <path d="M40 366C46 280 88 254 128 246H172C212 254 254 280 260 366Z" fill="${l.wear}"/>
-        <path d="M128 214V250Q150 278 172 250V214Z" fill="#eec3a4"/>
-        <path d="M90 140C90 200 112 244 151 244C190 244 212 200 212 140C204 96 180 86 151 86C122 86 96 96 90 140Z" fill="#fbdcc4"/>
-        <path d="M108 140Q122 132 138 140M164 140Q180 132 194 140" fill="none"/>
-        ${EYES[l.eyes]}
-        ${MOUTH[l.mouth]}
-        <path d="${front}" fill="${l.hairColor}"/>
-        ${EXTRA[l.extra] || ""}
+    <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Anime portrait for ${esc(f.name)}">
+      <defs><radialGradient id="${id}" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="${l.accent}"/><stop offset="1" stop-color="#1a1024"/></radialGradient></defs>
+      <rect width="300" height="360" fill="url(#${id})"/>
+      <g fill="#fff" opacity=".13">${rays}</g>
+      ${h.back}
+      <g stroke="#2a1c2c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M132 222V264Q150 284 168 264V222Z" fill="#ffe6d6"/>
+        <path d="M132 232Q150 260 168 232V250Q150 268 132 250Z" fill="#efbcaa" stroke="none"/>
+        ${OUTFIT[l.wear]}
       </g>
+      ${h.front}
+      <g stroke-linejoin="round" stroke-linecap="round">${PROPS[l.extra]}</g>
     </svg>`;
   }
 
