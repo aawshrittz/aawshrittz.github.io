@@ -1,46 +1,310 @@
+/* Music page: playlists plus a custom player on the official YouTube IFrame Player API.
+   Nothing plays until the visitor presses play or picks a song. */
 (() => {
-  const data = window.MUSIC || {};
+  const data = window.MUSIC || { songs: [], playlists: [], log: [] };
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const byId = new Map(data.songs.map(s => [s.id, s]));
+  const tracksOf = list => list.collections.flatMap(c => c.tracks);
+  const listById = id => data.playlists.find(p => p.id === id);
+  const time = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+  };
 
-  const art = item => item?.art
-    ? `<img class="cover" src="${esc(item.art)}" alt="Artwork for ${esc(item.title)}" loading="lazy">`
-    : `<span class="cover cover--empty" aria-hidden="true">♪</span>`;
-  const links = item => [["Spotify", item.spotify], ["YouTube Music", item.youtubeMusic]]
-    .filter(([, url]) => /^https:\/\//i.test(url || ""))
-    .map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${name} ↗</a>`).join("");
-  const empty = (code, text) => `<div class="empty"><b>${code}</b><p>${text}</p></div>`;
-  const card = (item, sub) => `
-    <article class="track">
-      ${art(item)}
-      <h3>${esc(item.title)}</h3>
-      <p>${esc(sub)}</p>
-      <div class="track__links">${links(item)}</div>
-    </article>`;
+  let viewing = data.playlists[0];   // playlist on screen
+  let queueList = data.playlists[0]; // playlist that is playing
+  let index = 0;                     // position in the playing playlist
+  let order = [];                    // shuffled positions
+  let shuffle = false, repeat = "off", muted = false, seeking = false;
+  let volume = Number(store.get("volume") ?? 80);
+  if (!(volume >= 0 && volume <= 100)) volume = 80;
+  let player = null, ready = false, wanted = false, pending = false, loaded = null;
+  let failures = 0, skipTimer = 0, tapTimer = 0;
+  const failed = new Set();
 
-  const now = data.nowPlaying;
-  const bars = Array.from({ length: 28 }, (_, i) => `<i style="--d:${(i * 137) % 900}ms;--h:${25 + (i * 53) % 75}%"></i>`).join("");
-  $("nowPlaying").innerHTML = `
-    <div class="player ${now ? "" : "player--idle"}">
-      ${art(now)}
-      <div class="player__info">
-        <p class="sys">${now ? "SIGNAL DETECTED" : "STANDBY · NO SIGNAL"}</p>
-        <h3>${esc(now?.title || "Nothing on the deck yet")}</h3>
-        <p>${esc(now?.artist || "A song will appear here once it's added.")}</p>
-        ${now?.note ? `<p>${esc(now.note)}</p>` : ""}
-        <div class="eq" aria-hidden="true">${bars}</div>
-        <div class="track__links">${now ? links(now) : ""}</div>
-      </div>
-    </div>`;
+  const current = () => byId.get(tracksOf(queueList)[index]);
+  const status = text => { $("status").textContent = text; };
 
-  const songs = data.collection || [], lists = data.playlists || [], log = data.log || [];
-  $("tracks").innerHTML = songs.length ? songs.map(s => card(s, s.artist)).join("")
-    : empty("DATA // EMPTY", "No songs filed yet. The shelves are ready.");
-  $("lists").innerHTML = lists.length ? lists.map(p => card(p, p.description)).join("")
-    : empty("DATA // PENDING", "Personal playlists will be stored here.");
+  /* ---------- rendering ---------- */
+  function renderShelves() {
+    $("shelves").innerHTML = data.playlists.map(p => `
+      <button type="button" class="shelf" data-list="${esc(p.id)}" aria-pressed="${p === viewing}">
+        <small>PLAYLIST ${esc(p.code)} · ${tracksOf(p).length} TRACKS</small><b>${esc(p.title)}</b>
+      </button>`).join("");
+  }
+
+  function renderPlaylist() {
+    let n = 0;
+    const row = id => {
+      const s = byId.get(id), i = n++;
+      return `<li><button type="button" class="song" data-index="${i}" data-id="${esc(s.id)}">
+        <span class="song__n">${String(i + 1).padStart(2, "0")}</span>
+        <img src="${esc(s.thumbnail)}" alt="" loading="lazy" width="72" height="40">
+        <span><b>${esc(s.title)}</b><small>${esc(s.artist)}</small></span>
+        <span class="song__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button></li>`;
+    };
+    const many = viewing.collections.length > 1;
+    $("playlist").innerHTML = `
+      <header class="playlist__head">
+        <div><p class="sys">PLAYLIST ${esc(viewing.code)} · <span lang="ja">${esc(viewing.jp)}</span></p><h2>${esc(viewing.title)}</h2><p>${esc(viewing.blurb)}</p></div>
+        <button type="button" class="playall" id="playAll">▶ PLAY ALL</button>
+      </header>
+      ${many ? `<nav class="jumps" aria-label="Anime collections">${viewing.collections.map(c => `<a href="#set-${esc(c.id)}" data-set="${esc(c.id)}">${esc(c.title)}</a>`).join("")}</nav>` : ""}
+      ${viewing.collections.map(c => `
+        <section class="set" id="set-${esc(c.id)}" data-set="${esc(c.id)}">
+          ${c.title ? `<header class="set__head"><h3>${esc(c.title)}</h3><span lang="ja">${esc(c.jp)}</span></header>` : ""}
+          <ol class="songs">${c.tracks.map(row).join("")}</ol>
+        </section>`).join("")}`;
+    mark();
+  }
+
+  function mark() {
+    document.querySelectorAll(".song").forEach(el => {
+      const on = viewing === queueList && Number(el.dataset.index) === index && loaded !== null;
+      el.classList.toggle("current", on);
+      el.classList.toggle("failed", failed.has(el.dataset.id));
+      if (on) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current");
+    });
+  }
+
+  function showSong() {
+    const s = current();
+    $("nowList").textContent = `${queueList.title} · ${String(index + 1).padStart(2, "0")} / ${tracksOf(queueList).length}`;
+    $("nowTitle").textContent = s.title;
+    $("nowArtist").textContent = s.artist;
+    $("nowAlbum").textContent = s.album;
+    $("dockTitle").textContent = s.title;
+    $("dockArtist").textContent = s.artist;
+    $("dockArt").src = s.thumbnail;
+    mark();
+  }
+
+  function setPlaying(on) {
+    document.body.classList.toggle("is-playing", on);
+    document.querySelectorAll('#play, [data-do="play"]').forEach(b => b.setAttribute("aria-label", on ? "Pause" : "Play"));
+  }
+
+  function progress() {
+    if (!ready || loaded === null) return;
+    const all = player.getDuration?.() || 0, at = player.getCurrentTime?.() || 0;
+    $("seek").disabled = !all;
+    $("timeAll").textContent = all ? time(all) : "--:--";
+    if (!seeking) {
+      $("seek").value = all ? Math.round(at / all * 1000) : 0;
+      $("timeNow").textContent = time(at);
+    }
+    $("dockBar").style.width = all ? `${Math.min(100, at / all * 100)}%` : "0";
+  }
+
+  /* ---------- playback ---------- */
+  function load(autoplay) {
+    const s = current();
+    clearTimeout(skipTimer);
+    clearTimeout(tapTimer);
+    loaded = s.id;
+    wanted = autoplay;
+    failed.delete(s.id);
+    showSong();
+    setPlaying(false);
+    $("seek").value = 0; $("seek").disabled = true;
+    $("timeNow").textContent = "0:00"; $("timeAll").textContent = "--:--"; $("dockBar").style.width = "0";
+    if (!ready) { pending = true; status("CONNECTING TO YOUTUBE…"); return; }
+    if (autoplay) {
+      status("LOADING…");
+      player.loadVideoById(s.videoId);
+      // Some phones block script-started playback until the video itself is tapped.
+      tapTimer = setTimeout(() => {
+        const state = player.getPlayerState?.();
+        if (wanted && state !== 1 && state !== 3 && !failed.has(s.id)) status("PRESS ▶ ON THE SCREEN TO START");
+      }, 6000);
+    } else {
+      status("READY");
+      player.cueVideoById(s.videoId);
+    }
+  }
+
+  function toggle() {
+    if (loaded === null) return load(true);
+    if (!ready) return;
+    if (failed.has(loaded)) return load(true);
+    const state = player.getPlayerState();
+    if (state === 1 || state === 3) { wanted = false; player.pauseVideo(); }
+    else { wanted = true; player.playVideo(); }
+  }
+
+  function reshuffle() {
+    order = tracksOf(queueList).map((_, i) => i).filter(i => i !== index);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    order.unshift(index);
+  }
+
+  /* step: +1 or -1. Returns false when the end is reached and repeat is off. */
+  function move(step, autoplay, wrap) {
+    const n = tracksOf(queueList).length;
+    const seq = shuffle ? order : null;
+    let at = (seq ? seq.indexOf(index) : index) + step;
+    if (at >= n || at < 0) {
+      if (!wrap) return false;
+      at = (at + n) % n;
+    }
+    index = seq ? seq[at] : at;
+    load(autoplay);
+    return true;
+  }
+
+  const next = () => { failures = 0; move(1, true, true); };
+  const prev = () => {
+    failures = 0;
+    if (ready && loaded !== null && !failed.has(loaded) && player.getCurrentTime() > 4) return player.seekTo(0, true);
+    move(-1, true, true);
+  };
+
+  function onState({ data: state }) {
+    if (state === 1) { failures = 0; clearTimeout(tapTimer); setPlaying(true); status("SIGNAL LOCKED · PLAYING"); }
+    else if (state === 2) { setPlaying(false); status("PAUSED"); }
+    else if (state === 3) status("BUFFERING…");
+    else if (state === 0) {
+      setPlaying(false);
+      if (repeat === "one") { player.seekTo(0, true); player.playVideo(); }
+      else if (!move(1, true, repeat === "all")) status("END OF PLAYLIST");
+    }
+    progress();
+  }
+
+  function onError({ data: code }) {
+    const s = current();
+    clearTimeout(tapTimer);
+    setPlaying(false);
+    failed.add(s.id);
+    mark();
+    const why = code === 101 || code === 150 ? "THE OWNER DOES NOT ALLOW EMBEDDING"
+      : code === 100 ? "VIDEO REMOVED OR PRIVATE" : `PLAYBACK ERROR ${code}`;
+    const size = tracksOf(queueList).length;
+    if (!wanted) return status(why);
+    if (++failures >= Math.min(5, size)) { wanted = false; return status(`${why} · STOPPED`); }
+    status(`${why} · SKIPPING…`);
+    skipTimer = setTimeout(() => { if (!move(1, true, repeat === "all")) status(why); }, 2500);
+  }
+
+  function connect() {
+    if (player || !window.YT?.Player) return;
+    player = new YT.Player("yt", {
+      width: "100%", height: "100%",
+      playerVars: { playsinline: 1, rel: 0, controls: 0, disablekb: 1, origin: location.origin },
+      events: {
+        onReady: () => {
+          ready = true;
+          player.setVolume(volume);
+          if (muted) player.mute();
+          if (pending) { pending = false; load(wanted); }
+          else if (loaded === null) { showSong(); status("STANDBY · SELECT A TRACK"); loaded = current().id; player.cueVideoById(current().videoId); mark(); }
+        },
+        onStateChange: onState,
+        onError,
+        onAutoplayBlocked: () => status("PRESS ▶ ON THE SCREEN TO START"),
+      },
+    });
+  }
+
+  function loadApi() {
+    window.onYouTubeIframeAPIReady = connect;
+    if (window.YT?.Player) return connect();
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.onerror = () => status("YOUTUBE COULD NOT BE REACHED · RELOAD TO RETRY");
+    document.head.appendChild(tag);
+  }
+
+  /* ---------- controls ---------- */
+  $("eq").innerHTML = Array.from({ length: 36 }, (_, i) => `<i style="--d:-${(i * 137) % 700}ms;--h:${35 + (i * 53) % 65}%"></i>`).join("");
+  renderShelves();
+  renderPlaylist();
+
+  $("shelves").addEventListener("click", e => {
+    const button = e.target.closest("[data-list]");
+    if (!button) return;
+    viewing = listById(button.dataset.list);
+    $("shelves").querySelectorAll("[data-list]").forEach(b => b.setAttribute("aria-pressed", b === button));
+    renderPlaylist();
+  });
+
+  $("playlist").addEventListener("click", e => {
+    const song = e.target.closest(".song"), all = e.target.closest("#playAll");
+    if (!song && !all) return;
+    queueList = viewing;
+    index = song ? Number(song.dataset.index) : shuffle ? Math.floor(Math.random() * tracksOf(queueList).length) : 0;
+    if (shuffle) reshuffle();
+    failures = 0;
+    load(true);
+  });
+
+  $("play").addEventListener("click", toggle);
+  $("next").addEventListener("click", next);
+  $("prev").addEventListener("click", prev);
+  $("dock").addEventListener("click", e => {
+    const action = e.target.closest("[data-do]")?.dataset.do;
+    if (action) ({ play: toggle, next, prev })[action]();
+  });
+
+  $("shuffle").addEventListener("click", () => {
+    shuffle = !shuffle;
+    if (shuffle) reshuffle();
+    $("shuffle").setAttribute("aria-pressed", shuffle);
+  });
+  $("repeat").addEventListener("click", () => {
+    repeat = { off: "all", all: "one", one: "off" }[repeat];
+    $("repeat").textContent = `RPT ${repeat.toUpperCase()}`;
+    $("repeat").classList.toggle("on", repeat !== "off");
+  });
+
+  $("seek").addEventListener("input", () => {
+    seeking = true;
+    $("timeNow").textContent = time($("seek").value / 1000 * (player?.getDuration?.() || 0));
+  });
+  $("seek").addEventListener("change", () => {
+    seeking = false;
+    if (ready) player.seekTo($("seek").value / 1000 * player.getDuration(), true);
+  });
+
+  function showVolume() {
+    $("volume").value = volume;
+    $("volumeNum").textContent = muted ? 0 : volume;
+    $("mute").setAttribute("aria-pressed", muted);
+  }
+  $("volume").addEventListener("input", () => {
+    volume = Number($("volume").value);
+    muted = false;
+    store.set("volume", volume);
+    if (ready) { player.unMute(); player.setVolume(volume); }
+    showVolume();
+  });
+  $("mute").addEventListener("click", () => {
+    muted = !muted;
+    if (ready) muted ? player.mute() : player.unMute();
+    showVolume();
+  });
+  showVolume();
+
+  setInterval(progress, 300);
+  loadApi();
+
+  /* The mini player appears once the main player scrolls out of view. */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { $("dock").hidden = e.isIntersecting || loaded === null; }, { rootMargin: "-70px 0px 0px 0px" })
+      .observe($("play"));
+  }
+
+  /* ---------- music log ---------- */
+  const log = data.log || [];
   $("entries").innerHTML = log.length ? log.map(e => `
       <article class="entry"><time>${esc(e.date)}</time><h3>${esc(e.title)}</h3><p>${esc(e.note)}</p></article>`).join("")
-    : empty("LOG // BLANK", "Notes on songs, albums and discoveries go here.");
+    : `<div class="empty"><b>LOG // BLANK</b><p>Notes on songs, albums and discoveries go here.</p></div>`;
 
   const blocks = document.querySelectorAll(".block");
   if ("IntersectionObserver" in window) {

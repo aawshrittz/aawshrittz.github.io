@@ -41,33 +41,69 @@
       <p class="deck__jp" lang="ja">音楽記録保管庫</p>
       <nav class="deck__tabs" aria-label="Archive sections">
         <a href="#now">Now playing</a>
-        <a href="#collection">Collection</a>
-        <a href="#playlists">Playlists</a>
+        <a href="#library">Playlists</a>
         <a href="#log">Log</a>
       </nav>
     </header>
 
-    <section class="block" id="now">
-      <h2><span>Now playing</span><small lang="ja">再生中</small></h2>
-      <div id="nowPlaying"></div>
-    </section>
-    <section class="block" id="collection">
-      <h2><span>My collection</span><small lang="ja">収蔵曲</small></h2>
-      <div class="tracks" id="tracks"></div>
-    </section>
-    <section class="block" id="playlists">
-      <h2><span>Playlists</span><small lang="ja">再生リスト</small></h2>
-      <div class="tracks" id="lists"></div>
-    </section>
+    <div class="console">
+      <section class="now" id="now" aria-label="Now playing">
+        <div class="now__bar"><span class="sys"><span class="dot"></span> <span id="status" role="status">STANDBY · SELECT A TRACK</span></span><span class="now__jp" lang="ja">再生中</span></div>
+        <div class="screen"><div id="yt"></div></div>
+        <div class="hazard hazard--thin" aria-hidden="true"></div>
+        <p class="sys now__list" id="nowList"></p>
+        <h2 class="now__title" id="nowTitle">No signal</h2>
+        <p class="now__artist" id="nowArtist"></p>
+        <p class="now__album" id="nowAlbum"></p>
+        <div class="eq" id="eq" aria-hidden="true"></div>
+
+        <div class="seek">
+          <span id="timeNow">0:00</span>
+          <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek" disabled>
+          <span id="timeAll">--:--</span>
+        </div>
+        <div class="ctrl">
+          <button type="button" id="shuffle" class="ctrl__toggle" aria-pressed="false">SHUF</button>
+          <button type="button" id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+          <button type="button" id="play" class="ctrl__play" aria-label="Play"><svg viewBox="0 0 24 24"><path class="i-play" d="M7 4l13 8-13 8z"/><path class="i-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+          <button type="button" id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+          <button type="button" id="repeat" class="ctrl__toggle">RPT OFF</button>
+        </div>
+        <div class="vol">
+          <button type="button" id="mute" class="ctrl__toggle" aria-pressed="false">MUTE</button>
+          <input type="range" id="volume" min="0" max="100" value="80" aria-label="Volume">
+          <span id="volumeNum">80</span>
+        </div>
+      </section>
+
+      <section class="library" id="library" aria-label="Playlists">
+        <div class="shelves" id="shelves"></div>
+        <div id="playlist"></div>
+      </section>
+    </div>
+
     <section class="block" id="log">
       <h2><span>Music log</span><small lang="ja">記録</small></h2>
       <div id="entries"></div>
     </section>
   </main>
 
+  <div class="dock" id="dock" hidden>
+    <div class="dock__progress"><i id="dockBar"></i></div>
+    <a href="#now" class="dock__track">
+      <img id="dockArt" alt="">
+      <span><b id="dockTitle"></b><small id="dockArtist"></small></span>
+    </a>
+    <div class="ctrl ctrl--dock">
+      <button type="button" data-do="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" data-do="play" class="ctrl__play" aria-label="Play"><svg viewBox="0 0 24 24"><path class="i-play" d="M7 4l13 8-13 8z"/><path class="i-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+      <button type="button" data-do="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+    </div>
+  </div>
+
   <footer class="footer">
     <p class="sys">END OF ARCHIVE</p>
-    <small>© <span id="year2"></span> Aawshrit · No audio is hosted here. Links open on the music service.</small>
+    <small>© <span id="year2"></span> Aawshrit · No audio is hosted here. Songs stream through YouTube's embedded player.</small>
   </footer>
 
   <script src="assets/js/common.js"></script>
