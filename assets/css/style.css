@@ -203,6 +203,7 @@ body.loading { overflow: hidden; }
   min-height: calc(100vh - 140px);
 }
 .panel {
+  margin: 0;
   position: relative; overflow: hidden;
   border: var(--border);
   background: var(--paper);
