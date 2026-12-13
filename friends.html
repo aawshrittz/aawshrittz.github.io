@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friends — Aawshrit</title>
+  <meta name="description" content="The people in Aawshrit's story.">
+  <meta name="theme-color" content="#121016">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "paper"; } catch (e) {}</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='56' r='34' fill='%23111'/><rect x='44' y='10' width='12' height='16' fill='%23111'/><circle cx='50' cy='8' r='6' fill='none' stroke='%23e4002b' stroke-width='4'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/christmas.css">
+  <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/friends.css">
+</head>
+<body class="friends-page">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="./" class="nav__logo">
+      <span class="nav__logo-main">AAWSHRIT</span>
+      <span class="nav__logo-jp">アーシュリット</span>
+    </a>
+    <nav class="nav__links">
+      <a href="./#posts">Chapters</a>
+      <a href="./#gallery">Panels</a>
+      <a href="./#about">About</a>
+      <a href="friends.html" aria-current="page">Friends</a>
+      <a href="music.html">Music</a>
+      <button class="nav__theme" id="themeBtn" aria-label="Toggle night mode"><span class="moon"></span></button>
+    </nav>
+  </header>
+
+  <main class="friends">
+    <header class="friends__head">
+      <p class="eyebrow">SIDE CHARACTERS? NEVER.</p>
+      <h1>Friends <span lang="ja">仲間</span></h1>
+      <p>The people who show up in my story. Tap a card to meet them.</p>
+    </header>
+    <div class="cast" id="cast"></div>
+    <noscript><p>Arman · Suyash · Jitesh · Aishal ♥ · Piyush · Krish</p></noscript>
+  </main>
+
+  <footer class="footer">
+    <span class="footer__tbc">つづく <em>to be continued</em> <span class="arrow">➜</span></span>
+    <small>© <span id="year2"></span> Aawshrit · Character art on this page is original.</small>
+  </footer>
+
+  <dialog class="meet" id="meet" aria-labelledby="meetName">
+    <button class="meet__close" type="button" aria-label="Close">✕</button>
+    <div class="meet__art" id="meetArt"></div>
+    <div class="meet__text">
+      <h2 id="meetName"></h2>
+      <p class="meet__tag" id="meetTag"></p>
+      <p id="meetIntro"></p>
+      <div class="meet__links" id="meetLinks"></div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/christmas.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/friends.data.js"></script>
+  <script src="assets/js/friends.js"></script>
+</body>
+</html>

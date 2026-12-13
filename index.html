@@ -15,6 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=Bangers&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/christmas.css">
+  <link rel="stylesheet" href="assets/css/features.css">
 </head>
 <body>
 
@@ -43,6 +44,8 @@
       <a href="#posts">Chapters</a>
       <a href="#gallery">Panels</a>
       <a href="#about">About</a>
+      <a href="friends.html">Friends</a>
+      <a href="music.html">Music</a>
       <button class="nav__theme" id="themeBtn" aria-label="Toggle night mode" title="Night swim">
         <span class="moon"></span>
       </button>
@@ -72,8 +75,9 @@
           <p class="lede">Notes, stories and small sparks, drawn in ink. Read slowly. Some of them might go off.</p>
           <div class="hero__actions">
             <a href="#posts" class="btn btn--ink" data-magnetic>Read chapters →</a>
-            <button class="pin" id="pinBtn" data-magnetic aria-label="Pull the pin">
-              <span class="pin__ring"></span><span class="pin__label">pull the pin</span>
+            <button class="pin" id="pinBtn" data-magnetic>
+              <span class="pin__ring"></span><span class="pin__label pin__label--day">pull the pin</span>
+              <span class="pin__cord" aria-hidden="true"></span><span class="pin__label pin__label--night">pull the cord</span>
             </button>
           </div>
         </div>
@@ -182,7 +186,9 @@
   <div class="sfx-layer" id="sfxLayer" aria-hidden="true"></div>
 
   <script src="assets/js/christmas.js"></script>
+  <script src="assets/js/common.js"></script>
   <script src="assets/js/posts.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/transform.js"></script>
 </body>
 </html>

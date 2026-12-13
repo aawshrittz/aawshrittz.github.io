@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music — Aawshrit</title>
+  <meta name="description" content="Aawshrit's sound archive.">
+  <meta name="theme-color" content="#08070c">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "paper"; } catch (e) {}</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='56' r='34' fill='%23111'/><rect x='44' y='10' width='12' height='16' fill='%23111'/><circle cx='50' cy='8' r='6' fill='none' stroke='%23e4002b' stroke-width='4'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/music.css">
+</head>
+<body class="music-page">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="./" class="nav__logo">
+      <span class="nav__logo-main">AAWSHRIT</span>
+      <span class="nav__logo-jp">アーシュリット</span>
+    </a>
+    <nav class="nav__links">
+      <a href="./#posts">Chapters</a>
+      <a href="./#gallery">Panels</a>
+      <a href="./#about">About</a>
+      <a href="friends.html">Friends</a>
+      <a href="music.html" aria-current="page">Music</a>
+      <button class="nav__theme" id="themeBtn" aria-label="Toggle night mode"><span class="moon"></span></button>
+    </nav>
+  </header>
+
+  <main class="deck">
+    <header class="deck__head">
+      <div class="hazard" aria-hidden="true"></div>
+      <p class="sys"><span class="dot"></span> ARCHIVE ONLINE · ACCESS: GUEST · SECTOR 07</p>
+      <h1>Sound<br>Archive</h1>
+      <p class="deck__jp" lang="ja">音楽記録保管庫</p>
+      <nav class="deck__tabs" aria-label="Archive sections">
+        <a href="#now">Now playing</a>
+        <a href="#collection">Collection</a>
+        <a href="#playlists">Playlists</a>
+        <a href="#log">Log</a>
+      </nav>
+    </header>
+
+    <section class="block" id="now">
+      <h2><span>Now playing</span><small lang="ja">再生中</small></h2>
+      <div id="nowPlaying"></div>
+    </section>
+    <section class="block" id="collection">
+      <h2><span>My collection</span><small lang="ja">収蔵曲</small></h2>
+      <div class="tracks" id="tracks"></div>
+    </section>
+    <section class="block" id="playlists">
+      <h2><span>Playlists</span><small lang="ja">再生リスト</small></h2>
+      <div class="tracks" id="lists"></div>
+    </section>
+    <section class="block" id="log">
+      <h2><span>Music log</span><small lang="ja">記録</small></h2>
+      <div id="entries"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="sys">END OF ARCHIVE</p>
+    <small>© <span id="year2"></span> Aawshrit · No audio is hosted here. Links open on the music service.</small>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/music.data.js"></script>
+  <script src="assets/js/music.js"></script>
+</body>
+</html>

@@ -20,6 +20,8 @@
     colors: ["#fff", "#ff3d52", "#ffd23f", "#2fc77d"],
   };
 
+  const home = !!$(".hero");
+  if (home) {
   $(".intro__word").textContent = "MERRY!";
   $(".intro__jp").textContent = "メリクリ";
   $(".eyebrow").append(" · HOLIDAY SPECIAL");
@@ -28,10 +30,11 @@
   document.querySelectorAll(".tape__track span").forEach(s => {
     s.textContent = "MERRY CHRISTMAS ✦ メリークリスマス ✦ AAWSHRIT ✦ HOLIDAY SPECIAL ✦ 雪 ✦ ";
   });
-  $(".footer__tbc").before(Object.assign(make("strong", "countdown"), { textContent: "Happy holidays ❄" }));
+  }
+  $(".footer__tbc")?.before(Object.assign(make("strong", "countdown"), { textContent: "Happy holidays ❄" }));
 
   /* countdown */
-  if (month === 11 && day <= 25) {
+  if (home && month === 11 && day <= 25) {
     const left = 25 - day;
     const badge = make("p", "countdown");
     badge.textContent = left === 0 ? "🎄 It's Christmas day!" : `🎄 ${left} ${left === 1 ? "sleep" : "sleeps"} till Christmas`;
@@ -39,7 +42,7 @@
   }
 
   /* string lights */
-  for (const host of [$(".hero"), $(".footer")]) {
+  for (const host of [$(".hero"), $(".footer")].filter(Boolean)) {
     const row = make("div", "lights");
     row.setAttribute("aria-hidden", "true");
     row.innerHTML = "<i></i>".repeat(Math.ceil(Math.max(screen.width, innerWidth, 1280) / 54) + 1);
@@ -48,6 +51,7 @@
 
   /* Santa hat */
   const img = $(".char-img");
+  if (img) {
   const wrap = make("div", "char-wrap");
   img.replaceWith(wrap);
   wrap.append(img);
@@ -58,6 +62,7 @@
       <circle cx="104" cy="58" r="11" fill="#fff" stroke="#121014" stroke-width="3"/>
       <rect x="10" y="66" width="94" height="20" rx="10" fill="#fff" stroke="#121014" stroke-width="3"/>
     </svg>`);
+  }
 
   /* snow */
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

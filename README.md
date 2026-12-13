@@ -14,3 +14,8 @@ Reze and Chainsaw Man © Tatsuki Fujimoto / Shueisha, MAPPA. Fan site, no affili
 ## Christmas theme
 `assets/css/christmas.css` and `assets/js/christmas.js` switch on by themselves from 1 December to 6 January.
 To remove it for good, delete both files and their two lines in `index.html`.
+
+## Friends and Music
+- Friends: edit `assets/js/friends.data.js` (introductions, links, your own artwork).
+- Music: edit `assets/js/music.data.js`.
+- Night character: set `NIGHT_IMAGE` at the top of `assets/js/transform.js` to use your own art.

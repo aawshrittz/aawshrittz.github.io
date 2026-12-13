@@ -5,23 +5,7 @@
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const posts = window.POSTS || [];
 
-  /* ---------- year ---------- */
-  const yr = new Date().getFullYear();
-  $("#year").textContent = yr;
-  $("#year2").textContent = yr;
-
-  /* ---------- theme ---------- */
   const root = document.documentElement;
-  const saved = localStorage.getItem("theme");
-  if (saved) root.dataset.theme = saved;
-  const setThemeColor = () =>
-    $('meta[name="theme-color"]').setAttribute("content", getComputedStyle(root).getPropertyValue("--paper").trim());
-  setThemeColor();
-  $("#themeBtn").addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "night" ? "paper" : "night";
-    localStorage.setItem("theme", root.dataset.theme);
-    setThemeColor();
-  });
 
   /* ---------- split title letters ---------- */
   let n = 0;
@@ -83,12 +67,6 @@
     setTimeout(startPage, 1650);
     setTimeout(() => intro.classList.add("done"), 2500);
   }
-
-  /* ---------- nav on scroll ---------- */
-  const nav = $(".nav");
-  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 30);
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
 
   /* ---------- posts ---------- */
   const grid = $("#postGrid");
@@ -235,6 +213,8 @@
   /* ---------- pull the pin ---------- */
   const pin = $("#pinBtn");
   pin.addEventListener("click", () => {
+    // at night the button is a pull cord that brings the day back
+    if (root.dataset.theme === "night" && window.NightShift) return window.NightShift.pull();
     if (pin.classList.contains("pulled")) return;
     pin.classList.add("pulled");
     $("#bubbleText").textContent = "…you actually did it.";
@@ -252,9 +232,7 @@
         }
         pop(innerWidth / 2, innerHeight / 2, 120, "BOOM!");
       }
-      root.dataset.theme = root.dataset.theme === "night" ? "paper" : "night";
-      localStorage.setItem("theme", root.dataset.theme);
-      setThemeColor();
+      window.Site.toggleTheme();
     }, 700);
     setTimeout(() => { pin.classList.remove("pulled"); typeBubble(); }, 3000);
   });
