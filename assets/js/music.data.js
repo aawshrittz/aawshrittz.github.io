@@ -6,7 +6,7 @@
 ------------------------------------------------------------------- */
 window.MUSIC = {
   songs: [
-    {"id":"call-me-by-your-name","title":"MONTERO (Call Me By Your Name)","artist":"Lil Nas X","album":"MONTERO","videoId":"6swmTBVI83k","official":true,"thumbnail":"https://i.ytimg.com/vi/6swmTBVI83k/mqdefault.jpg","playlists":["sad-hours"],"anime":""},
+    {"id":"mystery-of-love","title":"Mystery of Love","artist":"Sufjan Stevens","album":"Call Me By Your Name (Original Motion Picture Soundtrack)","videoId":"4WTt69YO2VI","official":true,"thumbnail":"https://i.ytimg.com/vi/4WTt69YO2VI/mqdefault.jpg","playlists":["sad-hours"],"anime":""},
     {"id":"idol-bts","title":"IDOL","artist":"BTS","album":"Love Yourself: Answer","videoId":"pBuZEGYXA6E","official":true,"thumbnail":"https://i.ytimg.com/vi/pBuZEGYXA6E/mqdefault.jpg","playlists":["sad-hours"],"anime":""},
     {"id":"sweater-weather","title":"Sweater Weather","artist":"The Neighbourhood","album":"I Love You.","videoId":"GCdwKhTtNNw","official":true,"thumbnail":"https://i.ytimg.com/vi/GCdwKhTtNNw/mqdefault.jpg","playlists":["sad-hours"],"anime":""},
     {"id":"be-alright","title":"Be Alright","artist":"Dean Lewis","album":"A Place We Knew","videoId":"I0czvJ_jikg","official":true,"thumbnail":"https://i.ytimg.com/vi/I0czvJ_jikg/mqdefault.jpg","playlists":["sad-hours"],"anime":""},
@@ -129,7 +129,7 @@ window.MUSIC = {
           "id": "sad",
           "title": "",
           "jp": "",
-          "tracks": [ "call-me-by-your-name", "idol-bts", "sweater-weather", "be-alright", "idol-en", "idol-ja", "harvey", "lovers-rock", "sailor-song", "fell-in-october", "someone-you-loved", "partys-over", "another-love", "heather", "drivers-license", "glimpse-of-us", "slow-dancing", "night-we-met", "somebody-else", "apocalypse", "space-song", "no-1-party-anthem", "line-without-a-hook", "ghost-of-you", "i-wanna-be-yours", "freaks", "washing-machine-heart", "liability", "skinny-love", "let-her-go", "before-you-go", "ocean-eyes" ]
+          "tracks": [ "mystery-of-love", "idol-bts", "sweater-weather", "be-alright", "idol-en", "idol-ja", "harvey", "lovers-rock", "sailor-song", "fell-in-october", "someone-you-loved", "partys-over", "another-love", "heather", "drivers-license", "glimpse-of-us", "slow-dancing", "night-we-met", "somebody-else", "apocalypse", "space-song", "no-1-party-anthem", "line-without-a-hook", "ghost-of-you", "i-wanna-be-yours", "freaks", "washing-machine-heart", "liability", "skinny-love", "let-her-go", "before-you-go", "ocean-eyes" ]
         }
       ]
     },
