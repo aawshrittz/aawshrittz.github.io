@@ -13,6 +13,22 @@
   .xmas .hero .lights { top: 86px; }
 }
 
+/* ---------- pull the pin: Reze turns into the Bomb Devil ---------- */
+.bomb-img, .panel--char .char-wrap--bomb { display: none; }
+/* the picture is wide, so it is centred on her body and the fuse tail runs out of the panel */
+.bomb-img {
+  position: absolute; left: 50%; bottom: -2%; height: 68%; width: auto; max-width: none;
+  transform: translateX(-66%); filter: drop-shadow(8px 8px 0 rgba(0,0,0,.22));
+  animation: float-bomb 6s ease-in-out infinite;
+}
+@keyframes float-bomb { 50% { transform: translateX(-66%) translateY(-10px); } }
+.is-bomb .bomb-img { display: block; }
+.panel--char.is-bomb .char-wrap--bomb { display: block; height: 68%; bottom: -2%; aspect-ratio: 1031 / 715; transform: translateX(-66%); animation: float-bomb 6s ease-in-out infinite; }
+.char-wrap--bomb .bomb-img { position: static; width: 100%; height: 100%; transform: none; animation: none; }
+.char-wrap--bomb .santa-hat { left: 65%; top: -5%; width: 17%; transform: rotate(16deg); }
+.is-bomb > .char-img, .is-bomb > .char-wrap:not(.char-wrap--bomb) { visibility: hidden; }
+.to-night > .bomb-img, .to-day > .bomb-img { animation: return .9s both; }
+
 /* ---------- transformation ---------- */
 @keyframes return {
   0%, 30% { opacity: 0; filter: brightness(0) invert(1); }

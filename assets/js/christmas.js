@@ -49,19 +49,19 @@
     host.prepend(row);
   }
 
-  /* Santa hat */
-  const img = $(".char-img");
-  if (img) {
-  const wrap = make("div", "char-wrap");
-  img.replaceWith(wrap);
-  wrap.append(img);
-  wrap.insertAdjacentHTML("beforeend", `
+  /* Santa hats: one wrapper per figure keeps each hat on its head */
+  const HAT = `
     <svg class="santa-hat" viewBox="0 0 120 90" aria-hidden="true">
       <path d="M18 72C22 34 46 8 70 10C92 12 104 28 108 52L94 56C92 42 86 36 80 36C90 48 94 60 96 72Z" fill="#c8102e" stroke="#121014" stroke-width="3" stroke-linejoin="round"/>
       <path d="M80 36C74 32 66 32 60 36" fill="none" stroke="#121014" stroke-width="2.5" stroke-linecap="round"/>
       <circle cx="104" cy="58" r="11" fill="#fff" stroke="#121014" stroke-width="3"/>
       <rect x="10" y="66" width="94" height="20" rx="10" fill="#fff" stroke="#121014" stroke-width="3"/>
-    </svg>`);
+    </svg>`;
+  for (const img of [$(".char-img"), $(".bomb-img")].filter(Boolean)) {
+    const wrap = make("div", img.matches(".bomb-img") ? "char-wrap char-wrap--bomb" : "char-wrap");
+    img.replaceWith(wrap);
+    wrap.append(img);
+    wrap.insertAdjacentHTML("beforeend", HAT);
   }
 
   /* snow */

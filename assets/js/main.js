@@ -230,6 +230,7 @@
         }
         pop(innerWidth / 2, innerHeight / 2, 120, "BOOM!");
       }
+      $(".panel--char").classList.toggle("is-bomb"); // Reze <-> Bomb Devil
       window.Site.toggleTheme();
     }, 700);
     setTimeout(() => { pin.classList.remove("pulled"); typeBubble(); }, 3000);
