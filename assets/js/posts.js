@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Your blog posts live here. Newest first.
+   Your chapters live here. Newest first.
    To add a post: copy one object, change the fields, done.
    `body` is HTML, so you can use <p>, <h3>, <blockquote>, <code>, <img> etc.
 ------------------------------------------------------------------- */

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aawshrit — Blog</title>
-  <meta name="description" content="Aawshrit's blog. Notes, stories and sparks, drawn in ink.">
+  <title>Aawshrit</title>
+  <meta name="description" content="Aawshrit. Notes, stories and sparks, drawn in ink.">
   <meta name="theme-color" content="#f4efe6">
-  <meta property="og:title" content="Aawshrit — Blog">
+  <meta property="og:title" content="Aawshrit">
   <meta property="og:description" content="Notes, stories and sparks, drawn in ink.">
   <meta property="og:image" content="assets/img/reze-wide.png">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='56' r='34' fill='%23111'/><rect x='44' y='10' width='12' height='16' fill='%23111'/><circle cx='50' cy='8' r='6' fill='none' stroke='%23e4002b' stroke-width='4'/></svg>">
@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/christmas.css">
   <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/manga.css">
 </head>
 <body>
 
@@ -92,8 +93,7 @@
         <div class="panel panel--title reveal">
           <p class="eyebrow">VOL.01 — <span id="year"></span></p>
           <h1 class="title">
-            <span class="title__line" data-split>Aawshrit's</span>
-            <span class="title__line title__line--outline" data-split>Blog</span>
+            <span class="title__line" data-split>Aawshrit</span>
           </h1>
           <p class="lede">Notes, stories and small sparks, drawn in ink. Read slowly. Some of them might go off.</p>
           <div class="hero__actions">
@@ -133,7 +133,7 @@
     <section class="section" id="posts">
       <header class="section__head reveal">
         <span class="section__num">01</span>
-        <h2 class="section__title">Chapters</h2>
+        <h2 class="section__title" data-cap="ドキ">Chapters</h2>
         <span class="section__jp">章</span>
       </header>
 
@@ -145,7 +145,7 @@
     <section class="section section--dark" id="gallery">
       <header class="section__head reveal">
         <span class="section__num">02</span>
-        <h2 class="section__title">Panels</h2>
+        <h2 class="section__title" data-cap="ゴゴゴ">Panels</h2>
         <span class="section__jp">コマ</span>
       </header>
       <div class="strip" id="strip">
@@ -162,7 +162,7 @@
     <section class="section" id="about">
       <header class="section__head reveal">
         <span class="section__num">03</span>
-        <h2 class="section__title">About</h2>
+        <h2 class="section__title" data-cap="シーン">About</h2>
         <span class="section__jp">私</span>
       </header>
       <div class="about">
@@ -170,7 +170,7 @@
           <img src="assets/img/reze-manga.png" alt="Reze illustration" loading="lazy">
         </figure>
         <div class="about__text reveal">
-          <p class="about__big">I'm <mark>Aawshrit</mark>, a Class 12 student, an otaku and an aspiring programmer who likes making up worlds.</p>
+          <p class="about__big bubble-box">I'm <mark>Aawshrit</mark>, a Class 12 student, an otaku and an aspiring programmer who likes making up worlds.</p>
           <p>Right now my focus is NEET. Away from the books it's code, Artificial Intelligence, anime, and writing manga-style stories.</p>
           <p>I went to Xavier Child Development Center for my early years, St. Xavier High School in Ratan Nagar for Standards 1–10, and I'm at St. Francis D'Assisi College in Bor West for 11 and 12. The dream ahead: MBBS at Far Eastern Federal University, Russia.</p>
           <ul class="stats">
@@ -209,6 +209,7 @@
 
   <script src="assets/js/christmas.js"></script>
   <script src="assets/js/common.js"></script>
+  <script src="assets/js/manga.js"></script>
   <script src="assets/js/posts.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/transform.js"></script>

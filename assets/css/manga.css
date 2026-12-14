@@ -1,0 +1,83 @@
+/* =========================================================
+   Manga & anime layer, shared by every page.
+   Panel wipes between pages, speed lines and streaks on hover,
+   speech-bubble captions, and sound-effect labels on headings.
+   Motion is switched off for prefers-reduced-motion.
+   ========================================================= */
+
+/* ---------- 1. manga panel wipe between pages ---------- */
+.page-wipe {
+  position: fixed; inset: 0; z-index: 200; pointer-events: none;
+  background: var(--ink);
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+.page-wipe.go { animation: wipe-cover .42s var(--ease) forwards; }
+.page-wipe.enter {
+  clip-path: polygon(0 0, 110% 0, 100% 100%, 0 100%);
+  animation: wipe-away .6s var(--ease) .05s both;
+}
+@keyframes wipe-cover {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  to   { clip-path: polygon(0 0, 110% 0, 100% 100%, 0 100%); }
+}
+@keyframes wipe-away {
+  from { clip-path: polygon(0 0, 110% 0, 100% 100%, 0 100%); }
+  to   { clip-path: polygon(110% 0, 110% 0, 100% 100%, 110% 100%); }
+}
+
+/* ---------- 2. speed lines and streaks on hover ---------- */
+.btn { position: relative; overflow: hidden; }
+.btn::before {
+  content: ""; position: absolute; top: -10%; bottom: -10%; left: -45%; width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+  transform: skewX(-20deg); pointer-events: none;
+}
+.btn:hover::before { animation: streak .7s var(--ease); }
+@keyframes streak { to { transform: translateX(480%) skewX(-20deg); } }
+
+/* speed lines fade over covers, cards and strip panels */
+.post__cover::after, .card__art::after, .strip__item::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  opacity: 0; transition: opacity .3s;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .5) 0 1.2deg, transparent 1.2deg 9deg);
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 22%, #000 70%);
+          mask: radial-gradient(circle at 50% 50%, transparent 22%, #000 70%);
+}
+.card__art { position: relative; }
+.post:hover .post__cover::after, .post:focus-visible .post__cover::after,
+.card:hover .card__art::after, .card:focus-visible .card__art::after,
+.strip__item:hover::after { opacity: 1; }
+
+/* ---------- 3. speech-bubble captions ---------- */
+.bubble-box {
+  position: relative; background: var(--bubble); border: var(--border);
+  border-radius: 18px; padding: 16px 20px; box-shadow: 5px 5px 0 var(--ink);
+}
+.bubble-box::before {
+  content: ""; position: absolute; left: 30px; bottom: -22px;
+  border-left: 12px solid transparent; border-right: 12px solid transparent;
+  border-top: 20px solid var(--ink);
+}
+.bubble-box::after {
+  content: ""; position: absolute; left: 33px; bottom: -17px;
+  border-left: 9px solid transparent; border-right: 9px solid transparent;
+  border-top: 15px solid var(--bubble);
+}
+.about__big.bubble-box { margin-bottom: 34px; }
+.meet__text #meetIntro.bubble-box { margin-bottom: 26px; }
+
+/* ---------- 4. sound effects on headings ---------- */
+[data-cap] { position: relative; }
+[data-cap]::before {
+  content: attr(data-cap); position: absolute; left: 0; top: -.9em;
+  font-family: var(--f-sfx); font-size: 26px; line-height: 1;
+  color: var(--red); transform: rotate(-4deg); letter-spacing: .04em;
+  pointer-events: none; white-space: nowrap;
+}
+.section__head[data-cap] { margin-top: 18px; }
+.block > h2[data-cap] { margin-top: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-wipe, .btn::before { display: none; }
+  .post__cover::after, .card__art::after, .strip__item::after { transition: none; }
+}

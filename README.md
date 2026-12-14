@@ -1,6 +1,6 @@
-# Aawshrit's Blog
+# Aawshrit
 
-A minimal manga-style blog with a Reze theme. Plain HTML, CSS and JS, no build step.
+A minimal manga-style site with a Reze theme. Plain HTML, CSS and JS, no build step.
 
 ## Add a post
 Edit `assets/js/posts.js`, copy an object to the top of the list and change its fields.
