@@ -138,4 +138,13 @@
     x = Math.min(x, innerWidth - SIZE);
     place();
   }, { passive: true });
+
+  /* welcome message for Aishal, shown a few seconds after the page loads */
+  setTimeout(() => {
+    if (pet.hidden) return;
+    say.textContent = "Welcome, Aishal! 🎀";
+    say.classList.add("is-on");
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => say.classList.remove("is-on"), 7000);
+  }, 2500);
 })();
