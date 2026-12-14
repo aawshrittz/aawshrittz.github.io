@@ -45,4 +45,22 @@
     }
     document.body.appendChild(petals);
   }
+  /* Sparkles trail the pointer on mouse and pen. Off for reduced motion and touch. */
+  if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const glyphs = ["✦", "♡", "✧", "★"];
+    let last = 0, n = 0;
+    addEventListener("pointermove", e => {
+      const now = performance.now();
+      if (now - last < 70) return;
+      last = now;
+      const s = document.createElement("span");
+      s.className = "sparkle";
+      s.setAttribute("aria-hidden", "true");
+      s.textContent = glyphs[n++ % glyphs.length];
+      s.style.left = e.clientX + "px";
+      s.style.top = e.clientY + "px";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 800);
+    }, { passive: true });
+  }
 })();

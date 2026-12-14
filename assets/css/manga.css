@@ -147,3 +147,56 @@
   from { transform: translate(0, 0) rotate(0); }
   to   { transform: translate(var(--drift), 110vh) rotate(540deg); }
 }
+
+/* =========================================================
+   11. Cute layer: rounder type, pink accents, washi tape,
+   sparkles and a dotted paper background.
+   ========================================================= */
+:root {
+  --f-display: "Mochiy Pop One", "Zen Maru Gothic", system-ui, sans-serif;
+  --f-body: "Zen Maru Gothic", "Space Grotesk", system-ui, sans-serif;
+  --pink: #ff8fb8;
+  --pink-2: #ffd1e3;
+  --mint: #a8e6cf;
+}
+body { font-family: var(--f-body); background-image: radial-gradient(rgba(255, 143, 184, .16) 1.6px, transparent 2px); background-size: 26px 26px; }
+
+/* pill-shaped labels and chips */
+.eyebrow { display: inline-block; background: var(--pink-2); color: var(--ink); padding: 4px 14px; border-radius: 999px; letter-spacing: .12em; }
+.chip { border-radius: 999px; }
+.chip.active { background: var(--pink); color: var(--ink); }
+.tag { border-radius: 999px; background: var(--pink); color: var(--ink); }
+mark { background: linear-gradient(transparent 55%, var(--pink-2) 55%); }
+
+/* pink shadows on the main buttons */
+.btn--ink { box-shadow: 5px 5px 0 var(--pink); }
+.btn--ink:hover { box-shadow: 8px 8px 0 var(--pink); }
+.music-page .shelf, .music-page .now { border-radius: 18px; }
+.music-page .shelf[aria-pressed="true"] { background: var(--pink-2); }
+
+/* washi tape on panels */
+.about__img, .strip__item, .post { position: relative; }
+.about__img::before, .strip__item::before {
+  content: ""; position: absolute; top: -12px; left: 50%; z-index: 4; pointer-events: none;
+  width: 96px; height: 26px; transform: translateX(-50%) rotate(-5deg);
+  background: repeating-linear-gradient(45deg, rgba(255, 143, 184, .85) 0 8px, rgba(255, 209, 227, .85) 8px 16px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .08);
+}
+.about__img::before { transform: translateX(-50%) rotate(4deg); }
+.strip__item::before { top: 10px; }
+.strip__item::before { position: absolute; }
+
+/* sparkles that follow the cursor */
+.sparkle {
+  position: fixed; left: 0; top: 0; z-index: 135; pointer-events: none;
+  font-size: 16px; color: var(--pink); text-shadow: 0 0 6px #fff;
+  transform: translate(-50%, -50%);
+  animation: sparkle-out .8s ease-out forwards;
+}
+@keyframes sparkle-out {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(.6) rotate(0); }
+  to   { opacity: 0; transform: translate(-50%, -110%) scale(1.2) rotate(120deg); }
+}
+
+/* a heart at the end of every footer line */
+.footer__tbc::after { content: " ♡"; color: var(--pink); }
