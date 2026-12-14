@@ -112,7 +112,7 @@ body.loading { overflow: hidden; }
 }
 .intro__merry-en {
   display: block; font-family: var(--f-sfx); font-weight: 400; line-height: .9;
-  font-size: clamp(72px, 17vw, 190px); letter-spacing: .03em;
+  font-size: clamp(56px, 14vw, 170px); letter-spacing: .03em;
   -webkit-text-stroke: 6px #0d0b10; paint-order: stroke fill;
   text-shadow: 8px 8px 0 var(--red);
 }

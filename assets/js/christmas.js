@@ -21,7 +21,7 @@
     ],
     words: ["HO HO!", "メリー", "JINGLE!", "BOOM!", "❄", "ドカン", "KABOOM!", "チリン", "PULL!", "🎅💣"],
     // loader countdown before the explosion: [big text, small Japanese]
-    merry: ["MERRY!", "メリクリ"],
+    merry: ["MERRY CHRISTMAS", "メリークリスマス"],
     countdown: [["3", "さん"], ["2", "に"], ["1", "いち"]],
     colors: ["#fff", "#ff3d52", "#ffd23f", "#2fc77d"],
   };
