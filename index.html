@@ -19,13 +19,35 @@
 </head>
 <body>
 
-  <!-- ============ INTRO: fuse + boom ============ -->
+  <!-- ============ INTRO: MERRY popup, bomb countdown, boom ============ -->
   <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro__fuse"><span class="intro__spark"></span></div>
-    <div class="intro__boom">
-      <svg class="intro__burst" viewBox="0 0 200 200"><polygon points="100,0 116,62 176,24 138,80 200,100 138,120 176,176 116,138 100,200 84,138 24,176 62,120 0,100 62,80 24,24 84,62"/></svg>
-      <span class="intro__word">BOOM!</span>
-      <span class="intro__jp">ドカン</span>
+    <div class="intro__merry">
+      <span class="intro__merry-en">MERRY!</span>
+      <span class="intro__merry-jp">メリクリ</span>
+    </div>
+    <div class="intro__stage">
+      <svg class="intro__bombart" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M118 46 C138 22 160 26 176 14" fill="none" stroke="#f4efe6" stroke-width="6" stroke-linecap="round"/>
+        <rect x="88" y="34" width="22" height="18" rx="3" fill="#f4efe6"/>
+        <circle cx="100" cy="116" r="70" fill="#0d0b10" stroke="#f4efe6" stroke-width="6"/>
+        <ellipse cx="72" cy="88" rx="16" ry="9" fill="#f4efe6" opacity=".2" transform="rotate(-35 72 88)"/>
+        <circle class="intro__spark" cx="178" cy="12" r="9" fill="#ffd23f" stroke="#fff" stroke-width="3"/>
+      </svg>
+      <div class="intro__count"><b>3</b><small>さん</small></div>
+      <span class="intro__ring"></span>
+      <i class="intro__shard" style="--a:0deg;--d:200"></i><i class="intro__shard" style="--a:36deg;--d:262"></i><i class="intro__shard" style="--a:72deg;--d:200"></i><i class="intro__shard" style="--a:108deg;--d:262"></i><i class="intro__shard" style="--a:144deg;--d:200"></i><i class="intro__shard" style="--a:180deg;--d:262"></i><i class="intro__shard" style="--a:216deg;--d:200"></i><i class="intro__shard" style="--a:252deg;--d:262"></i><i class="intro__shard" style="--a:288deg;--d:200"></i><i class="intro__shard" style="--a:324deg;--d:262"></i>
+      <div class="intro__boom">
+        <svg class="intro__burst" viewBox="0 0 200 200"><polygon points="100,0 116,62 176,24 138,80 200,100 138,120 176,176 116,138 100,200 84,138 24,176 62,120 0,100 62,80 24,24 84,62"/></svg>
+        <span class="intro__word">BOOM!</span>
+        <span class="intro__jp">ドカン</span>
+      </div>
+    </div>
+    <div class="intro__load" aria-hidden="true">
+      <div class="intro__loadtop"><span id="loadMsg">点火 · PULL THE PIN</span><b id="loadPct">0%</b></div>
+      <div class="intro__track">
+        <div class="intro__fill" id="loadFill"><span class="intro__tip"></span></div>
+        <span class="intro__bomb"></span>
+      </div>
     </div>
     <div class="intro__panel intro__panel--a"></div>
     <div class="intro__panel intro__panel--b"></div>

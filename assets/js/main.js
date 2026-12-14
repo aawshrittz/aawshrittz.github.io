@@ -49,31 +49,67 @@
     }, reduce ? 0 : 38);
   }
 
-  /* ---------- intro ---------- */
+  /* ---------- intro ----------
+     Plays on a fresh load: MERRY popup, bomb countdown, boom, then the page.
+     Reloads and back/forward go straight to the page. */
   const intro = $("#intro");
   const startPage = () => {
     document.body.classList.remove("loading");
     document.body.classList.add("ready");
     typeBubble();
   };
-  if (reduce || sessionStorage.getItem("introSeen")) {
+  const nav = performance.getEntriesByType?.("navigation")[0];
+  const replay = nav && (nav.type === "reload" || nav.type === "back_forward");
+  if (reduce || replay) {
     intro.classList.add("done");
     startPage();
   } else {
     document.body.classList.add("loading");
-    sessionStorage.setItem("introSeen", "1");
-    // holiday layer: a bomb countdown (3, 2, 1, BOOM) before the explosion
-    const count = window.HOLIDAY?.countdown;
-    if (count) count.forEach(([big, small], i) => setTimeout(() => {
-      intro.querySelector(".intro__word").textContent = big;
-      intro.querySelector(".intro__jp").textContent = small;
-      intro.classList.add("tick");
-      setTimeout(() => intro.classList.remove("tick"), 200);
-    }, i * 330));
-    setTimeout(() => intro.classList.add("boom"), 1100);
-    setTimeout(() => intro.classList.add("open"), 1500);
-    setTimeout(startPage, 1650);
-    setTimeout(() => intro.classList.add("done"), 2500);
+    const holiday = window.HOLIDAY || {};
+    const count = holiday.countdown || [["3", "さん"], ["2", "に"], ["1", "いち"]];
+    const T = { merryOut: 1150, arm: 1250, count: 1700, step: 360 };
+    const boomAt = T.count + count.length * T.step;
+    if (holiday.merry) {
+      intro.querySelector(".intro__merry-en").textContent = holiday.merry[0];
+      intro.querySelector(".intro__merry-jp").textContent = holiday.merry[1];
+      intro.classList.add("merry");
+      setTimeout(() => intro.classList.add("merry-out"), T.merryOut);
+    }
+    setTimeout(() => intro.classList.add("arm"), T.arm);
+    const c = intro.querySelector(".intro__count");
+    count.forEach(([big, small], i) => setTimeout(() => {
+      c.querySelector("b").textContent = big;
+      c.querySelector("small").textContent = small;
+      intro.classList.remove("tick"); void intro.offsetWidth; intro.classList.add("tick", "count");
+    }, T.count + i * T.step));
+
+    // loading bar: fills while the page loads, jumps to full on the load event
+    const fill = $("#loadFill"), pct = $("#loadPct"), msg = $("#loadMsg");
+    const phases = [[0, "点火 · PULL THE PIN"], [30, "インク乾燥中 · INK IS DRYING"], [60, "サンタ帽装着 · SANTA HAT ON"], [90, "ドカン… · ALMOST!"], [100, "BOOM! · 爆発"]];
+    let shown = 0, phase = -1, loaded = document.readyState === "complete";
+    addEventListener("load", () => { loaded = true; }, { once: true });
+    const t0 = performance.now();
+    const step = now => {
+      const target = loaded ? 100 : Math.min(90, (now - t0) / boomAt * 90);
+      shown += (target - shown) * 0.12;
+      if (loaded && shown > 99.5) shown = 100;
+      fill.style.width = shown + "%";
+      pct.textContent = Math.floor(shown) + "%";
+      const p = phases.reduce((acc, [at], i) => (shown >= at ? i : acc), 0);
+      if (p !== phase) { phase = p; msg.textContent = phases[p][1]; }
+      if (shown < 100) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+
+    // BOOM once the countdown has run and the page has loaded
+    const minTime = new Promise(r => setTimeout(r, boomAt));
+    const pageLoaded = loaded ? Promise.resolve() : new Promise(r => addEventListener("load", r, { once: true }));
+    Promise.all([minTime, pageLoaded]).then(() => {
+      intro.classList.add("boom");
+      setTimeout(() => intro.classList.add("open"), 450);
+      setTimeout(startPage, 600);
+      setTimeout(() => intro.classList.add("done"), 1400);
+    });
   }
 
   /* ---------- posts ---------- */
