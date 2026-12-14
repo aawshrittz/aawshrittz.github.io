@@ -28,6 +28,8 @@
 .card__tag { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 .heart { width: .7em; height: .7em; flex: none; fill: #ff7fa6; animation: beat 2.4s ease-in-out infinite; }
 @keyframes beat { 10% { scale: 1.2; } 20% { scale: 1; } }
+.star { width: .7em; height: .7em; flex: none; fill: #ffd23f; stroke: #0d0b10; stroke-width: 1.2; animation: twinkle 2.2s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { scale: 1; rotate: 0deg; } 50% { scale: 1.25; rotate: 18deg; } }
 .card--special { border-color: #ff9dbb; box-shadow: 0 0 22px rgba(255, 127, 166, .28); }
 
 .meet {

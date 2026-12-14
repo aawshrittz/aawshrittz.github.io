@@ -6,6 +6,10 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const HEART = `<svg class="heart" viewBox="0 0 24 24" role="img" aria-label="especially close to my heart"><path d="M12 21C5 15.500 2.500 12 2.500 8.500a4.800 4.800 0 0 1 9.500-1.500 4.800 4.800 0 0 1 9.500 1.500C21.500 12 19 15.500 12 21Z"/></svg>`;
 
+  const STAR = `<svg class="star" viewBox="0 0 24 24" role="img" aria-label="star"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6-4.9-4.6 6.6-.8z"/></svg>`;
+  // Aishal keeps the heart; everyone else gets a star
+  const badge = f => (f.special ? HEART : STAR);
+
   /* ---------- original anime portraits (head comes from anime.js) ---------- */
   const OUTFIT = {
     gakuran: `<path d="M36 362C42 292 88 270 126 262L150 280L174 262C212 270 258 292 264 362Z" fill="#20202e"/><path d="M122 250L150 280L130 296L114 266ZM178 250L150 280L170 296L186 266Z" fill="#2e2e42"/><g fill="#f4c64e"><circle cx="150" cy="306" r="6"/><circle cx="150" cy="336" r="6"/></g>`,
@@ -48,7 +52,7 @@
   cast.innerHTML = friends.map((f, i) => `
     <button type="button" class="card ${f.special ? "card--special" : ""}" data-i="${i}" style="--accent:${esc(f.look.accent)};--delay:${i * 80}ms" aria-haspopup="dialog">
       <span class="card__art">${avatar(f)}</span>
-      <span class="card__name">${esc(f.name)}${f.special ? HEART : ""}</span>
+      <span class="card__name">${esc(f.name)}${badge(f)}</span>
       <span class="card__tag">${esc(f.tag || "tap to meet")}</span>
     </button>`).join("");
 
@@ -60,7 +64,7 @@
     dialog.classList.remove("closing");
     dialog.style.setProperty("--accent", f.look.accent);
     $("meetArt").innerHTML = avatar(f);
-    $("meetName").innerHTML = esc(f.name) + (f.special ? HEART : "");
+    $("meetName").innerHTML = esc(f.name) + badge(f);
     $("meetTag").textContent = f.tag || "A chapter still being written";
     $("meetIntro").textContent = f.intro || `${f.name}'s introduction is coming soon. Some pages take a while to ink.`;
     const links = Object.entries(f.links || {}).filter(([, url]) => /^https?:\/\//i.test(url));
