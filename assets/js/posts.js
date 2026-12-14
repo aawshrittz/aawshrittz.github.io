@@ -5,6 +5,52 @@
 ------------------------------------------------------------------- */
 window.POSTS = [
   {
+    id: "atal-lab-journey",
+    title: "My Atal Lab Journey: From a Borrowed Arduino to a Science Exhibition Win",
+    date: "2026-12-14",
+    tag: "code",
+    tags: ["Projects", "Arduino", "Atal Lab", "School"],
+    cover: "assets/img/reze-poster.jpg",
+    excerpt: "How one request from a teacher, a box of Arduino parts and a team called ASK turned into four years in Atal Lab, a few projects that worked, and a science exhibition trophy.",
+    body: `
+      <h3>How it started</h3>
+      <p>In the middle of 8th standard, Miss Anita Yadav asked me to make a project for the Atal Lab at St. Xavier's High School, Ratan Nagar, Borivali East. She knew me because of my brother Aawyush, who had been the Atal Lab in-charge a few years earlier. He asked her to let me into the lab, and she agreed, on one condition: I had to arrange the project myself.</p>
+      <p>So I asked her for an Arduino, an ultrasonic sensor, a few jumper wires and an Arduino cable. She handed them over with a very clear warning: be careful with these. I still remember how seriously I took that.</p>
+
+      <h3>Building a team, named ASK</h3>
+      <p>Before I asked for the equipment, I had already put a team together. I was the leader, with Saumya Patel and Krishiv Rathod. We called ourselves ASK, and that name became our first real project together.</p>
+      <p>The first time we held the Arduino kit, we were extremely careful with it. Then, during one handover, Saumya dropped it. My heart stopped. I'm still a little grateful that Miss didn't see it, and that nothing broke. That was my first lesson in handling hardware: it can survive a lot of careful hands, and it can still get hurt in one careless second.</p>
+
+      <h3>The first project: a smart dustbin</h3>
+      <p>After that, I coded the Arduino at home, brought it to school and then bought a bin and built a smart dustbin around it. It was my first complete project from start to finish. It wasn't perfect, but it worked, and seeing a box I had bought and wired up respond to my code was a huge moment for an 8th standard student.</p>
+
+      <h3>Shoes and a stick for blind people</h3>
+      <p>Next came a project with a bigger purpose. We made shoes for blind people using a buzzer, an ultrasonic sensor, jumper wires and an Arduino. The idea was simple to explain and harder to build: detect what is in front and warn the wearer.</p>
+      <p>The same setup was later used in a walking stick for blind people. Going from shoes to a stick taught me that a good circuit can be reused for a different body, as long as the problem is clear.</p>
+
+      <h3>A drone on the ESP32</h3>
+      <p>Then we built a drone using an ESP32 and motors. It was much harder than anything before it. Motors need the right control, the wiring needs to be neat, and a small mistake can send the whole thing in the wrong direction. Balancing the power and the code was where I learned the most patience.</p>
+
+      <h3>Fire alarm components</h3>
+      <p>We also worked on fire alarm components. This was about building the parts that make up a safety system, and understanding how sensing and alerting connect together.</p>
+
+      <h3>The toll gate system and the science exhibition</h3>
+      <p>The toll gate system was displayed at our school's science exhibition. Building it as a working model, not just a diagram, showed me how one project can combine several parts: sensors, a controller and a clear demonstration for people who had never seen it before.</p>
+
+      <h3>The pet feeder, my best project</h3>
+      <p>The last project I really want to talk about is the pet feeder machine. I formed a separate group for it and presented it myself. It was operated through an app, which made it my favourite and, honestly, my best project from the whole journey. It pulled together everything I had learned, from the hardware to the code to the presentation.</p>
+      <p>That project is how I won the science exhibition at my school in 10th standard. It's still the award I think about first when people ask about Atal Lab.</p>
+
+      <h3>From student to in-charge</h3>
+      <p>Over those years I became the in-charge of Atal Lab myself. I taught many students how to make their own projects, and I learned that explaining something clearly is a skill of its own. Watching someone's circuit finally work because of something you showed them is a very good feeling.</p>
+
+      <h3>The people who made it possible</h3>
+      <p>I owe a lot to two teachers. Miss Anita Yadav was supportive, patient and kind, and she was my favourite teacher. She trusted an 8th standard student with real equipment and then let him grow into the lab's in-charge. Sudhir sir was also part of Atal Lab, and he is one of the people I love from that time. I'm grateful to both of them.</p>
+
+      <h3>The end of the journey</h3>
+      <p>That's how my Atal Lab journey ended, from class 8 to class 10. I started as a kid who was handed an Arduino and told to be careful. I left as someone who could build, teach and present. I still think about that box of parts, the dropped kit and the team called ASK, and I'm proud of how far it all went.</p>`
+  },
+  {
     id: "somewhere-between-code-and-dreams",
     title: "Somewhere Between Code, Dreams and Reality",
     date: "2026-12-13",
