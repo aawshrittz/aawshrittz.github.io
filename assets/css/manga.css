@@ -167,7 +167,6 @@ body { font-family: var(--f-body); background-image: radial-gradient(rgba(255, 1
 .chip { border-radius: 999px; }
 .chip.active { background: var(--pink); color: #121014; }
 .tag { border-radius: 999px; background: var(--pink); color: #121014; }
-mark { background: var(--pink-2); color: #121014; padding: 0 .15em; }
 
 /* pink shadows on the main buttons */
 .btn--ink { box-shadow: 5px 5px 0 var(--pink); }
