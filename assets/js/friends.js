@@ -59,6 +59,29 @@
   /* ---------- introduction popup ---------- */
   const $ = id => document.getElementById(id);
   let closing;
+  function showChapters(f) {
+    let box = dialog.querySelector(".meet__chapters");
+    if (!box) { box = document.createElement("div"); box.className = "meet__chapters"; $("meetIntro").after(box); }
+    if (!f.chapters?.length) { box.innerHTML = ""; return; }
+    const show = i => {
+      const c = f.chapters[i];
+      box.querySelectorAll(".chapter-tab").forEach((b, k) => b.setAttribute("aria-selected", k === i));
+      box.querySelector(".chapter").innerHTML = `
+        <span class="chapter__icon" aria-hidden="true">${esc(c.icon)}</span>
+        <h3>${esc(c.title)} <small lang="ja">${esc(c.jp)}</small></h3>
+        ${c.body.map(t => `<p>${esc(t)}</p>`).join("")}`;
+    };
+    box.innerHTML = `
+      <div class="chapter-tabs" role="tablist" aria-label="Chapters about ${esc(f.name)}">
+        ${f.chapters.map((c, i) => `<button type="button" role="tab" class="chapter-tab" data-i="${i}" aria-selected="false">${esc(c.icon)} ${esc(c.title)}</button>`).join("")}
+      </div>
+      <div class="chapter" role="tabpanel"></div>`;
+    box.querySelector(".chapter-tabs").addEventListener("click", e => {
+      const t = e.target.closest(".chapter-tab");
+      if (t) show(Number(t.dataset.i));
+    });
+    show(0);
+  }
   function open(f) {
     clearTimeout(closing);
     dialog.classList.remove("closing");
@@ -68,6 +91,7 @@
     $("meetTag").textContent = f.tag || "A chapter still being written";
     $("meetIntro").textContent = f.intro || `${f.name}'s introduction is coming soon. Some pages take a while to ink.`;
     const links = Object.entries(f.links || {}).filter(([, url]) => /^https?:\/\//i.test(url));
+    showChapters(f);
     $("meetLinks").innerHTML = links.map(([label, url]) => `<a class="btn btn--ghost" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`).join("");
     dialog.showModal();
   }
