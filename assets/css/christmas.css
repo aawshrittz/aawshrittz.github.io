@@ -87,3 +87,7 @@ html.xmas[data-theme="night"] {
 .xmas[data-theme="night"] .countdown { color: #06120c; }
 
 @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+/* bomb countdown on the loader: each number kicks in, then the fuse burns down */
+.xmas .intro.tick .intro__word { animation: tick .2s ease-out; }
+@keyframes tick { from { transform: rotate(-8deg) scale(1.35); } to { transform: rotate(-8deg) scale(1); } }

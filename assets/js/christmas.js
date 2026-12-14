@@ -11,24 +11,27 @@
   /* text used by main.js (typing bubble + click effects) */
   window.HOLIDAY = {
     lines: [
-      "Merry Christmas! I'm Aawshrit.",
-      "It's cold out. Stay and read a chapter?",
+      "Merry Christmas! I'm Aawshrit. Fuse is lit.",
+      "Ho ho… the pin is in my hand. Read a chapter first?",
+      "Reze says snow is just ash with better PR.",
+      "Pull the pin, get a Santa hat. Fair deal?",
       "Psst… click for some holiday noise.",
       "Don't pull the pin. It's not a tree light.",
+      "It's cold out. Stay, the bomb can wait.",
     ],
-    words: ["HO HO!", "メリー", "JINGLE!", "BOOM!", "❄", "ドカン"],
+    words: ["HO HO!", "メリー", "JINGLE!", "BOOM!", "❄", "ドカン", "KABOOM!", "チリン", "PULL!", "🎅💣"],
+    // loader countdown before the explosion: [big text, small Japanese]
+    countdown: [["3", "さん"], ["2", "に"], ["1", "いち"], ["BOOM!", "ドカン"]],
     colors: ["#fff", "#ff3d52", "#ffd23f", "#2fc77d"],
   };
 
   const home = !!$(".hero");
   if (home) {
-  $(".intro__word").textContent = "MERRY!";
-  $(".intro__jp").textContent = "メリクリ";
   $(".eyebrow").append(" · HOLIDAY SPECIAL");
   $(".vertical-jp").textContent = "聖夜・レゼ";
-  $(".lede").textContent = "Notes, stories and small sparks, wrapped up for winter. Grab something warm and read slowly.";
+  $(".lede").textContent = "Notes, stories and small sparks, wrapped up for winter with a little explosive holiday cheer. Grab something warm and read slowly.";
   document.querySelectorAll(".tape__track span").forEach(s => {
-    s.textContent = "MERRY CHRISTMAS ✦ メリークリスマス ✦ AAWSHRIT ✦ HOLIDAY SPECIAL ✦ 雪 ✦ ";
+    s.textContent = "BOOM ✦ ドカン ✦ PULL THE PIN ✦ 聖夜・レゼ ✦ MERRY CHRISTMAS ✦ AAWSHRIT ✦ 雪 ✦ ";
   });
   }
   $(".footer__tbc")?.before(Object.assign(make("strong", "countdown"), { textContent: "Happy holidays ❄" }));

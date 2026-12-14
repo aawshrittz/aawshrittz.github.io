@@ -62,6 +62,14 @@
   } else {
     document.body.classList.add("loading");
     sessionStorage.setItem("introSeen", "1");
+    // holiday layer: a bomb countdown (3, 2, 1, BOOM) before the explosion
+    const count = window.HOLIDAY?.countdown;
+    if (count) count.forEach(([big, small], i) => setTimeout(() => {
+      intro.querySelector(".intro__word").textContent = big;
+      intro.querySelector(".intro__jp").textContent = small;
+      intro.classList.add("tick");
+      setTimeout(() => intro.classList.remove("tick"), 200);
+    }, i * 330));
     setTimeout(() => intro.classList.add("boom"), 1100);
     setTimeout(() => intro.classList.add("open"), 1500);
     setTimeout(startPage, 1650);
