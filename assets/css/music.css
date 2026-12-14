@@ -46,6 +46,9 @@
 .now__title { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(20px, 3vw, 26px); line-height: 1.2; overflow-wrap: anywhere; }
 .now__artist { margin: 2px 0 0; font-weight: 700; color: var(--orange); }
 .now__album { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.lyrics-btn { display: inline-block; margin: 8px 0 0; padding: 6px 12px; font-weight: 700; font-size: 11px; letter-spacing: .08em; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); text-decoration: none; }
+.lyrics-btn[hidden] { display: none; }
+.lyrics-btn:hover, .lyrics-btn:focus-visible { box-shadow: 3px 3px 0 var(--ink); }
 
 .eq { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin: 10px 0; }
 .eq i { flex: 1; height: var(--h); background: var(--red); transform-origin: bottom; transform: scaleY(.18); opacity: .55; }

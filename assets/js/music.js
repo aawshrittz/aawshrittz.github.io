@@ -76,10 +76,21 @@
     $("nowTitle").textContent = s.title;
     $("nowArtist").textContent = s.artist;
     $("nowAlbum").textContent = s.album;
+    showLyrics(s);
     $("dockTitle").textContent = s.title;
     $("dockArtist").textContent = s.artist;
     $("dockArt").src = s.thumbnail;
     mark();
+  }
+
+  /* Lyrics button: only for songs in the sad-hours playlist. It opens a lyrics search
+     in a new tab; lyrics text is not hosted here. */
+  function showLyrics(s) {
+    const link = $("lyrics");
+    const sad = s.playlists.includes("sad-hours");
+    link.hidden = !sad;
+    if (!sad) return;
+    link.href = `https://www.google.com/search?q=${encodeURIComponent(`${s.artist} ${s.title} lyrics`)}`;
   }
 
   function setPlaying(on) {
