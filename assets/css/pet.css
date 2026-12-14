@@ -58,7 +58,8 @@
   border: 2px solid var(--ink);
   border-radius: 10px;
   font: 700 12px/1.2 var(--f-body);
-  white-space: nowrap;
+  width: max-content;
+  max-width: 170px;
   opacity: 0;
   transform: translateY(4px);
   transition: opacity .2s var(--ease), transform .2s var(--ease);

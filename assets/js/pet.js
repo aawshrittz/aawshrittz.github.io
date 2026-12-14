@@ -13,6 +13,12 @@
 
   const LINES = ["Hmph, keep up!", "Merry Christmas~", "Sync rate 100%!", "I'm not lonely, baka!", "Don't poke me!", "Ho ho… baka."];
 
+  /* for 10 minutes after each page load, everything the pet says is for Aishal */
+  const PERSONAL_MS = 10 * 60 * 1000;
+  const personalUntil = Date.now() + PERSONAL_MS;
+  const AISHAL_LINES = ["Hi Aishal, how was your day?", "Hmph, keep up, Aishal!", "Aishal, merry Christmas~", "Sync rate 100%, Aishal!", "Aishal, don't poke me!", "Aishal, I'm not lonely, baka!", "Ho ho… Aishal, baka."];
+  const nextLine = () => Date.now() < personalUntil ? pick(AISHAL_LINES) : pick(LINES);
+
   /* build */
   const pet = $("div", "pet");
   pet.setAttribute("aria-hidden", "true");
@@ -98,7 +104,7 @@
 
   const sing = () => {
     if (state === "sleep") setState("sit", 3000);
-    say.textContent = pick(LINES);
+    say.textContent = nextLine();
     say.classList.add("is-on");
     clearTimeout(sayTimer);
     sayTimer = setTimeout(() => say.classList.remove("is-on"), 1800);
@@ -142,7 +148,7 @@
   /* welcome message for Aishal, shown a few seconds after the page loads */
   setTimeout(() => {
     if (pet.hidden) return;
-    say.textContent = "Welcome, Aishal! 🎀";
+    say.textContent = "Welcome, Aishal! How was your day? 🎀";
     say.classList.add("is-on");
     clearTimeout(sayTimer);
     sayTimer = setTimeout(() => say.classList.remove("is-on"), 7000);
