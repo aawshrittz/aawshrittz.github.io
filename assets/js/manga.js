@@ -30,4 +30,19 @@
     if (!e.persisted) return;
     wipe.classList.remove("go", "enter");
   });
+  /* Sakura petals drift down over the page. Off for reduced motion. */
+  if (!reduce) {
+    const petals = document.createElement("div");
+    petals.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement("span");
+      p.className = "petal";
+      p.style.setProperty("--x", Math.random() * 100 + "vw");
+      p.style.setProperty("--t", (9 + Math.random() * 8) + "s");
+      p.style.setProperty("--d", (-Math.random() * 14) + "s");
+      p.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+      petals.appendChild(p);
+    }
+    document.body.appendChild(petals);
+  }
 })();
