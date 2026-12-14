@@ -1,15 +1,15 @@
 /* =========================================================
-   Desktop cat. A small CSS-drawn cat that walks along the
-   bottom of the screen. Drawn from shapes, no images needed.
-   assets/js/pet.js creates the markup and drives it.
+   Desktop pet: a small chibi Miku who walks along the bottom
+   of the screen. Drawn as inline SVG by assets/js/pet.js.
+   Motion is switched off for prefers-reduced-motion.
    ========================================================= */
 
 .pet {
   position: fixed;
   bottom: 6px;
   left: 0;
-  width: 70px;
-  height: 52px;
+  width: 72px;
+  height: 78px;
   z-index: 70;
   will-change: transform;
   pointer-events: none;
@@ -17,88 +17,33 @@
 .pet__cat {
   position: absolute;
   inset: 0;
-  transform: scaleX(var(--dir, 1));
-  pointer-events: auto;
-  cursor: pointer;
-  background: none;
-  border: 0;
+  width: 100%;
+  height: 100%;
   padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: scaleX(var(--dir, 1));
 }
 .pet__cat:focus-visible { outline: 2px dashed var(--red); outline-offset: 4px; }
+.pet__cat svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
-/* body, head, tail, all in the ink colour so it matches the manga lines */
-.pet__body, .pet__head, .pet__tail {
-  position: absolute;
-  background: var(--ink);
+/* SVG parts animate around their own centre or top edge */
+.m-tail, .m-arm, .m-head, .m-eye, .m-body {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
 }
-.pet__body {
-  left: 10px; bottom: 4px;
-  width: 40px; height: 24px;
-  border-radius: 20px 20px 10px 10px;
-  transform-origin: 50% 100%;
-}
-.pet__head {
-  left: 38px; bottom: 18px;
-  width: 26px; height: 22px;
-  border-radius: 50% 50% 44% 44%;
-  transform-origin: 30% 100%;
-}
-.pet__head::before,
-.pet__head::after {
-  content: "";
-  position: absolute;
-  top: -8px;
-  width: 0; height: 0;
-  border-left: 7px solid transparent;
-  border-right: 7px solid transparent;
-  border-bottom: 11px solid var(--ink);
-}
-.pet__head::before { left: 1px; }
-.pet__head::after  { right: 1px; }
-
-.pet__tail {
-  left: 2px; bottom: 14px;
-  width: 8px; height: 26px;
-  border-radius: 6px;
-  transform-origin: 50% 100%;
-  transform: rotate(-30deg);
-}
-
-/* legs */
-.pet__leg {
-  position: absolute;
-  bottom: 0;
-  width: 6px; height: 8px;
-  background: var(--ink);
-  border-radius: 0 0 3px 3px;
-}
-.pet__leg--a { left: 14px; }
-.pet__leg--b { left: 38px; }
-
-/* eyes and nose, in the paper colour */
-.pet__eye {
-  position: absolute;
-  top: 9px;
-  width: 4px; height: 5px;
-  background: var(--paper);
-  border-radius: 50%;
-  animation: pet-blink 5s infinite;
-}
-.pet__eye--a { left: 6px; }
-.pet__eye--b { left: 16px; }
-.pet__nose {
-  position: absolute;
-  left: 11px; top: 15px;
-  width: 3px; height: 2px;
-  background: var(--red);
-  border-radius: 50%;
-}
+.m-head { transform-origin: 50% 100%; }
+.m-eye  { transform-origin: 50% 50%; animation: pet-blink 5s infinite; }
+.m-tail--l { transform-origin: 50% 0; }
+.m-tail--r { transform-origin: 50% 0; }
 
 /* speech bubble, shown on click */
 .pet__say {
   position: absolute;
-  left: 20px;
-  bottom: 66px;
+  left: 22px;
+  bottom: 84px;
   padding: 4px 9px;
   background: var(--bubble);
   color: var(--ink);
@@ -113,10 +58,11 @@
 }
 .pet__say.is-on { opacity: 1; transform: none; }
 
-/* z floats above a sleeping cat */
+/* music notes float up when she sits, z's when she sleeps */
 .pet__zzz {
   position: absolute;
-  left: 46px; top: -4px;
+  left: 54px;
+  top: 2px;
   font: 700 13px/1 var(--f-body);
   color: var(--ink);
   opacity: 0;
@@ -127,8 +73,10 @@
 /* hide button, visible on hover or focus */
 .pet__hide {
   position: absolute;
-  right: -10px; top: -12px;
-  width: 20px; height: 20px;
+  right: -10px;
+  top: -10px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   border: 2px solid var(--ink);
   background: var(--paper);
@@ -142,7 +90,7 @@
 .pet:hover .pet__hide,
 .pet__hide:focus-visible { opacity: 1; pointer-events: auto; }
 
-/* when hidden, a tiny button brings the cat back */
+/* when hidden, a tiny button brings her back */
 .pet-show {
   position: fixed;
   bottom: 8px;
@@ -158,17 +106,16 @@
 }
 
 /* states */
-.pet.is-walk .pet__body  { animation: pet-bob .3s infinite alternate; }
-.pet.is-walk .pet__leg--a { animation: pet-step .4s infinite alternate; }
-.pet.is-walk .pet__leg--b { animation: pet-step .4s infinite alternate-reverse; }
-.pet.is-walk .pet__tail  { animation: pet-tail .8s infinite ease-in-out; }
-.pet.is-sit .pet__tail   { animation: pet-tail 3s infinite ease-in-out; }
-.pet.is-hop .pet__body   { animation: pet-hop .5s ease-out; }
+.pet.is-walk .m-body     { animation: pet-bob .3s infinite alternate; }
+.pet.is-walk .m-tail     { animation: pet-tail .6s infinite ease-in-out; }
+.pet.is-walk .m-arm--l   { animation: pet-arm .6s infinite alternate; }
+.pet.is-walk .m-arm--r   { animation: pet-arm .6s infinite alternate-reverse; }
+.pet.is-sit .m-tail      { animation: pet-tail 3s infinite ease-in-out; }
+.pet.is-hop .pet__cat    { animation: pet-hop .5s ease-out; }
 
-.pet.is-sleep .pet__body { transform: scaleY(.9); }
-.pet.is-sleep .pet__head { transform: rotate(12deg); }
-.pet.is-sleep .pet__eye  { height: 1px; animation: none; top: 11px; }
-.pet.is-sleep .pet__leg  { display: none; }
+.pet.is-sleep .m-head    { transform: rotate(10deg); }
+.pet.is-sleep .m-eye     { transform: scaleY(.12); animation: none; }
+.pet.is-sleep .m-arm     { transform: rotate(-8deg); }
 
 @keyframes pet-blink {
   0%, 94%, 100% { transform: scaleY(1); }
@@ -177,12 +124,13 @@
 @keyframes pet-bob {
   to { transform: translateY(-2px); }
 }
-@keyframes pet-step {
-  to { transform: translateY(-3px); }
+@keyframes pet-arm {
+  from { transform: rotate(-14deg); }
+  to   { transform: rotate(14deg); }
 }
 @keyframes pet-tail {
-  0%, 100% { transform: rotate(-30deg); }
-  50%      { transform: rotate(-12deg); }
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(6deg); }
 }
 @keyframes pet-hop {
   0%   { transform: translateY(0); }

@@ -162,10 +162,11 @@
 body { font-family: var(--f-body); background-image: radial-gradient(rgba(255, 143, 184, .16) 1.6px, transparent 2px); background-size: 26px 26px; }
 
 /* pill-shaped labels and chips */
-.eyebrow { display: inline-block; background: var(--pink-2); color: var(--ink); padding: 4px 14px; border-radius: 999px; letter-spacing: .12em; }
+/* text on pink stays dark in both themes (--ink turns light at night) */
+.eyebrow { display: inline-block; background: var(--pink-2); color: #121014; padding: 4px 14px; border-radius: 999px; letter-spacing: .12em; }
 .chip { border-radius: 999px; }
-.chip.active { background: var(--pink); color: var(--ink); }
-.tag { border-radius: 999px; background: var(--pink); color: var(--ink); }
+.chip.active { background: var(--pink); color: #121014; }
+.tag { border-radius: 999px; background: var(--pink); color: #121014; }
 mark { background: linear-gradient(transparent 55%, var(--pink-2) 55%); }
 
 /* pink shadows on the main buttons */
