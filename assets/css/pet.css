@@ -1,6 +1,11 @@
 /* =========================================================
-   Desktop pet: a small chibi Miku who walks along the bottom
-   of the screen. Drawn as inline SVG by assets/js/pet.js.
+   Desktop pet: a chibi Asuka (Christmas outfit) who walks along
+   the bottom of the screen. Frames come from one sprite sheet,
+   assets/img/pet/asuka-walk-sheet.png (7 columns x 5 rows of
+   160x190 cells, shown at half size):
+     row 0 idle   row 1 front walk   row 2 left walk
+     row 3 right walk   row 4 back walk
+   assets/js/pet.js picks the row and drives the walk.
    Motion is switched off for prefers-reduced-motion.
    ========================================================= */
 
@@ -8,12 +13,15 @@
   position: fixed;
   bottom: 6px;
   left: 0;
-  width: 72px;
-  height: 78px;
+  width: 80px;
+  height: 95px;
   z-index: 70;
   will-change: transform;
   pointer-events: none;
 }
+
+/* the button is the hop; the span inside is the walk cycle, so the
+   two animations never fight over the same property */
 .pet__cat {
   position: absolute;
   inset: 0;
@@ -24,26 +32,26 @@
   background: none;
   cursor: pointer;
   pointer-events: auto;
-  transform: scaleX(var(--dir, 1));
 }
 .pet__cat:focus-visible { outline: 2px dashed var(--red); outline-offset: 4px; }
-.pet__cat svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
-/* SVG parts animate around their own centre or top edge */
-.m-tail, .m-arm, .m-head, .m-eye, .m-body {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
+.pet__sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("../img/pet/asuka-walk-sheet.png") 0 0 / 560px 475px no-repeat;
+  image-rendering: auto;
 }
-.m-head { transform-origin: 50% 100%; }
-.m-eye  { transform-origin: 50% 50%; animation: pet-blink 5s infinite; }
-.m-tail--l { transform-origin: 50% 0; }
-.m-tail--r { transform-origin: 50% 0; }
+
+/* row picks: left walk is row 2, right walk is row 3 */
+.pet.is-walk.is-left  .pet__sprite { background-position-y: -190px; animation: pet-walk .7s steps(7) infinite; }
+.pet.is-walk.is-right .pet__sprite { background-position-y: -285px; animation: pet-walk .7s steps(7) infinite; }
 
 /* speech bubble, shown on click */
 .pet__say {
   position: absolute;
-  left: 22px;
-  bottom: 84px;
+  left: 28px;
+  bottom: 88px;
   padding: 4px 9px;
   background: var(--bubble);
   color: var(--ink);
@@ -58,23 +66,24 @@
 }
 .pet__say.is-on { opacity: 1; transform: none; }
 
-/* music notes float up when she sits, z's when she sleeps */
+/* z's float up when she naps */
 .pet__zzz {
   position: absolute;
-  left: 54px;
-  top: 2px;
+  left: 60px;
+  top: 4px;
   font: 700 13px/1 var(--f-body);
   color: var(--ink);
   opacity: 0;
   pointer-events: none;
 }
 .pet.is-sleep .pet__zzz { animation: pet-zzz 2.4s infinite; }
+.pet.is-sleep .pet__cat { transform: scaleY(.9) translateY(4px); transform-origin: 50% 100%; }
 
 /* hide button, visible on hover or focus */
 .pet__hide {
   position: absolute;
-  right: -10px;
-  top: -10px;
+  right: -8px;
+  top: -6px;
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -105,32 +114,12 @@
   cursor: pointer;
 }
 
-/* states */
-.pet.is-walk .m-body     { animation: pet-bob .3s infinite alternate; }
-.pet.is-walk .m-tail     { animation: pet-tail .6s infinite ease-in-out; }
-.pet.is-walk .m-arm--l   { animation: pet-arm .6s infinite alternate; }
-.pet.is-walk .m-arm--r   { animation: pet-arm .6s infinite alternate-reverse; }
-.pet.is-sit .m-tail      { animation: pet-tail 3s infinite ease-in-out; }
-.pet.is-hop .pet__cat    { animation: pet-hop .5s ease-out; }
+/* click: a small hop */
+.pet.is-hop .pet__cat { animation: pet-hop .5s ease-out; }
 
-.pet.is-sleep .m-head    { transform: rotate(10deg); }
-.pet.is-sleep .m-eye     { transform: scaleY(.12); animation: none; }
-.pet.is-sleep .m-arm     { transform: rotate(-8deg); }
-
-@keyframes pet-blink {
-  0%, 94%, 100% { transform: scaleY(1); }
-  96%           { transform: scaleY(.1); }
-}
-@keyframes pet-bob {
-  to { transform: translateY(-2px); }
-}
-@keyframes pet-arm {
-  from { transform: rotate(-14deg); }
-  to   { transform: rotate(14deg); }
-}
-@keyframes pet-tail {
-  0%, 100% { transform: rotate(-6deg); }
-  50%      { transform: rotate(6deg); }
+@keyframes pet-walk {
+  from { background-position-x: 0; }
+  to   { background-position-x: -560px; }
 }
 @keyframes pet-hop {
   0%   { transform: translateY(0); }

@@ -1,44 +1,17 @@
-/* Desktop pet: a small chibi Miku who walks, sits, sometimes naps and
-   sings when clicked. Hidden with the × button; the choice is remembered
-   in localStorage. Reduced-motion visitors get a Miku who sits and naps
-   but does not walk. */
+/* Desktop pet: a chibi Asuka (Christmas outfit) who walks, sits, sometimes
+   naps and says something when clicked. Frames come from the sprite sheet in
+   assets/img/pet/asuka-walk-sheet.png (CSS does the animation).
+   Hidden with the × button; the choice is remembered in localStorage.
+   Reduced-motion visitors get a pet who sits and naps but does not walk. */
 (() => {
-  const KEY = "pet-miku";
+  const KEY = "pet-asuka";
   const SIZE = 72;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (tag, cls) => { const el = document.createElement(tag); if (cls) el.className = cls; return el; };
   const pick = arr => arr[Math.random() * arr.length | 0];
   const rand = (a, b) => a + Math.random() * (b - a);
 
-  const LINES = ["Hatsune Miku! ♪", "Let's sing together~", "Negi? Yes please!", "Yoroshiku~", "♪ ♪ ♪", "Ready for my concert!"];
-
-  /* chibi Miku, original drawing: teal twin-tails, dark shirt, teal tie */
-  const SVG = `
-<svg viewBox="0 0 72 78" aria-hidden="true" focusable="false">
-  <path class="m-tail m-tail--l" d="M24 28 C10 34 8 56 14 70 C18 62 22 52 26 42 Z" fill="#39c5bb"/>
-  <path class="m-tail m-tail--r" d="M48 28 C62 34 64 56 58 70 C54 62 50 52 46 42 Z" fill="#39c5bb"/>
-  <path class="m-body" d="M22 50 Q36 44 50 50 L53 76 L19 76 Z" fill="#2b2e3e"/>
-  <path d="M34 48 L38 48 L39.5 56 L36 60 L32.5 56 Z" fill="#39c5bb"/>
-  <rect class="m-arm m-arm--l" x="15" y="52" width="7" height="17" rx="3.5" fill="#2b2e3e"/>
-  <rect class="m-arm m-arm--r" x="50" y="52" width="7" height="17" rx="3.5" fill="#2b2e3e"/>
-  <g class="m-head">
-    <ellipse cx="36" cy="31" rx="16" ry="15" fill="#ffe3d6"/>
-    <path d="M19 30 Q17 8 36 7 Q55 8 53 30 Q50 20 36 19 Q22 20 19 30 Z" fill="#39c5bb"/>
-    <path d="M19 30 Q22 24 26 25 Q28 22 33 22 L30 33 Q24 30 19 34 Z" fill="#39c5bb"/>
-    <path d="M53 30 Q50 24 46 25 Q44 22 39 22 L42 33 Q48 30 53 34 Z" fill="#39c5bb"/>
-    <g class="m-eye">
-      <ellipse cx="29.5" cy="32" rx="2.8" ry="3.8" fill="#1d2b3f"/>
-      <circle cx="30.6" cy="30.4" r="1.1" fill="#fff"/>
-    </g>
-    <g class="m-eye">
-      <ellipse cx="42.5" cy="32" rx="2.8" ry="3.8" fill="#1d2b3f"/>
-      <circle cx="43.6" cy="30.4" r="1.1" fill="#fff"/>
-    </g>
-    <ellipse cx="24" cy="38" rx="2.8" ry="1.7" fill="#ff8fa8" opacity=".75"/>
-    <ellipse cx="48" cy="38" rx="2.8" ry="1.7" fill="#ff8fa8" opacity=".75"/>
-    <path d="M33.5 40.5 Q36 42.8 38.5 40.5" stroke="#b5476a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-  </g>
-</svg>`;
+  const LINES = ["Hmph, keep up!", "Merry Christmas~", "Sync rate 100%!", "I'm not lonely, baka!", "Don't poke me!", "Ho ho… baka."];
 
   /* build */
   const pet = $("div", "pet");
@@ -46,19 +19,21 @@
   const cat = $("button", "pet__cat");
   cat.type = "button";
   cat.tabIndex = -1; // decorative; the hide button is the keyboard stop
-  cat.innerHTML = SVG;
+  cat.setAttribute("aria-hidden", "true");
+  const sprite = $("span", "pet__sprite");
+  cat.appendChild(sprite);
   const say = $("div", "pet__say");
   const zzz = $("span", "pet__zzz"); zzz.textContent = "z z";
   const hide = $("button", "pet__hide");
   hide.type = "button";
   hide.textContent = "×";
-  hide.title = "Hide Miku";
-  hide.setAttribute("aria-label", "Hide Miku");
+  hide.title = "Hide her";
+  hide.setAttribute("aria-label", "Hide her");
   pet.append(cat, say, zzz, hide);
 
   const show = $("button", "pet-show");
   show.type = "button";
-  show.textContent = "🎤 show Miku";
+  show.textContent = "🎀 show her";
   show.hidden = true;
 
   document.body.append(pet, show);
@@ -76,14 +51,14 @@
   const setState = (next, ms) => {
     state = next;
     until = performance.now() + ms;
-    pet.classList.remove("is-walk", "is-sit", "is-sleep");
+    pet.classList.remove("is-walk", "is-sit", "is-sleep", "is-left", "is-right");
     pet.classList.add("is-" + next);
+    if (next === "walk") pet.classList.add(dir < 0 ? "is-left" : "is-right");
     zzz.style.display = next === "sleep" ? "" : "none";
   };
 
   const place = () => {
     pet.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
-    cat.style.setProperty("--dir", dir);
   };
 
   const chooseNext = () => {
@@ -134,12 +109,12 @@
     hopTimer = setTimeout(() => pet.classList.remove("is-hop"), 500);
   };
 
-  const hideMiku = () => {
+  const hideMe = () => {
     try { localStorage.setItem(KEY, "off"); } catch {}
     pet.hidden = true;
     show.hidden = false;
   };
-  const showMiku = () => {
+  const showMe = () => {
     try { localStorage.removeItem(KEY); } catch {}
     pet.hidden = false;
     show.hidden = true;
@@ -148,8 +123,8 @@
   };
 
   cat.addEventListener("click", sing);
-  hide.addEventListener("click", hideMiku);
-  show.addEventListener("click", showMiku);
+  hide.addEventListener("click", hideMe);
+  show.addEventListener("click", showMe);
 
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch {}
