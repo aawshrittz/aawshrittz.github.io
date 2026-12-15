@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/manga.css">
   <link rel="stylesheet" href="assets/css/osaragi.css">
+  <link rel="stylesheet" href="assets/css/chat.css">
 </head>
 <body class="osaragi-page" data-mode="cute">
   <div class="grain" aria-hidden="true"></div>
@@ -29,7 +30,7 @@
       <a href="#chapters">X who</a>
       <a href="#about">About</a>
       <a href="index.html">Reze</a>
-      <a href="chat.html" class="nav__chat">Chat</a>
+      <a href="#chat" class="nav__chat">Chat</a>
     </nav>
   </header>
 
@@ -117,6 +118,27 @@
         </div>
       </div>
     </section>
+
+    <!-- ============ CHAT TAB ============ -->
+    <section class="section chat-section" id="chat">
+      <header class="section__head">
+        <h2>Chat</h2>
+        <p>Friends only. Sign in with your name and password.</p>
+      </header>
+      <div class="chat-box">
+        <header class="chat__top">
+          <div class="chat__who"><b id="chatWho">Chat</b><small id="chatStatus">sign in to chat</small></div>
+          <button type="button" class="chat__rename" id="chatSignIn">sign in</button>
+          <button type="button" class="chat__rename" id="chatOut" hidden>sign out</button>
+        </header>
+        <p class="chat__note">★ Messages vanish after 24 hours · no personal details ★</p>
+        <main class="chat__log" id="chatLog" aria-live="polite"><p class="chat__empty">!! say hi</p></main>
+        <form class="chat__bar" id="chatForm" autocomplete="off" hidden>
+          <input id="chatText" maxlength="300" placeholder="Message" aria-label="Message">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -124,7 +146,22 @@
     <small>© <span id="year2"></span> Aawshrit · Osaragi is a character from Sakamoto Days by Yuto Suzuki (Shueisha). Fan page, no affiliation.</small>
   </footer>
 
+  <dialog class="signin" id="signin" aria-labelledby="signTitle">
+    <form method="dialog" class="signin__form" id="signForm">
+      <h3 id="signTitle">Sign in</h3>
+      <label>Name <input id="signName" maxlength="20" required autocomplete="username"></label>
+      <label>Password <input id="signPass" type="password" required autocomplete="current-password"></label>
+      <p class="signin__err" id="signErr" aria-live="polite"></p>
+      <div class="signin__row">
+        <button type="button" id="signCancel">cancel</button>
+        <button type="submit">enter</button>
+      </div>
+    </form>
+  </dialog>
   <script src="assets/js/osaragi.js"></script>
+  <script src="assets/js/chat.config.js"></script>
+  <script src="assets/js/chat-members.js"></script>
+  <script src="assets/js/chat.js"></script>
   <script src="assets/js/stage-child.js"></script>
   <script src="assets/js/bgmusic.js"></script>
 </body>
