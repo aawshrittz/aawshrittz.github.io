@@ -3,7 +3,7 @@
      secret  GROQ_API_KEY     = your Groq key (never put it in the website)
      var     ALLOWED_ORIGIN   = https://aawshrittz.github.io
    Then paste the Worker's URL into assets/js/ai.config.js as endpoint. */
-const MODEL = "llama-3.3-70b-versatile";
+const MODEL = "openai/gpt-oss-20b";
 const SYSTEM = "You are a friendly helper on a personal manga-style website. Keep answers short and kind.";
 
 export default {
