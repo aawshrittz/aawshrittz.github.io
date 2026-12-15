@@ -348,10 +348,28 @@
     blocks.forEach(b => io.observe(b));
   }
 
-  /* pause when the tab is hidden or the page is left, so the music doesn't keep going */
-  const pauseWhenLeaving = () => {
-    if (ready && player && player.pauseVideo) { wanted = false; player.pauseVideo(); }
-  };
-  document.addEventListener("visibilitychange", () => { if (document.hidden) pauseWhenLeaving(); });
-  addEventListener("pagehide", pauseWhenLeaving);
+  /* ---------- sections over the music page ----------
+     Chapters, Friends and Story open in a layer on top of this page. This page is
+     never reloaded, so the player keeps going. Closing the layer just hides it. */
+  const stage = $("stage"), stageFrame = $("stageFrame"), stageName = $("stageName");
+  function openStage(href, name) {
+    stageName.textContent = name;
+    stageFrame.src = href;
+    stage.hidden = false;
+  }
+  function closeStage() {
+    stage.hidden = true;
+    stageFrame.src = "about:blank";
+  }
+  document.querySelectorAll(".nav__links a").forEach(a => {
+    if (a.getAttribute("aria-current") === "page") return;
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      openStage(a.getAttribute("href"), a.textContent.trim());
+    });
+  });
+  $("stageClose").addEventListener("click", closeStage);
+  addEventListener("message", e => {
+    if (e.origin === location.origin && e.data === "stage:close") closeStage();
+  });
 })();

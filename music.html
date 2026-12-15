@@ -31,6 +31,7 @@
       <a href="./#gallery">Panels</a>
       <a href="./#about">About</a>
       <a href="friends.html">Friends</a>
+      <a href="osaragi.html">Story</a>
       <a href="music.html" aria-current="page">Music</a>
     </nav>
   </header>
@@ -89,6 +90,15 @@
       <div id="entries"></div>
     </section>
   </main>
+
+  <!-- Sections open here over the music page, so the player keeps playing -->
+  <div class="stage" id="stage" hidden>
+    <div class="stage__bar">
+      <span id="stageName">Section</span>
+      <button type="button" class="stage__close" id="stageClose">✕ back to music</button>
+    </div>
+    <iframe id="stageFrame" title="Section" src="about:blank"></iframe>
+  </div>
 
   <div class="dock" id="dock" hidden>
     <div class="dock__progress"><i id="dockBar"></i></div>
