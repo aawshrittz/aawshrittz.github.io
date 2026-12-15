@@ -1,0 +1,21 @@
+name: Set up chat database
+
+# Runs chat-setup.sql on the Supabase project. Run it by hand: Actions > Set up chat database > Run.
+# Needs the repository secret SUPABASE_ACCESS_TOKEN.
+on:
+  workflow_dispatch:
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Link the project and run the setup SQL
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          supabase link --project-ref raqtwfkukstorvfngoff
+          supabase db query --linked -f chat-setup.sql
