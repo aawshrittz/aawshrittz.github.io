@@ -1,79 +1,21 @@
-/* Osaragi page: a separate theme. Standalone, shares nothing with the Reze pages.
-   data-mode="cute" (default) and data-mode="killer" (after the pin is pulled). */
+/* Osaragi page: layered on top of style.css and manga.css (same layout, new colours).
+   Sweet is the default. body[data-mode="killer"] is the sharp side after the pin is pulled. */
 
 :root {
-  --bg: #ffe9f1; --bg-2: #ffd6e7; --card: #fff7fb;
-  --ink: #5a2a48; --ink-soft: #8a5874;
-  --accent: #ff6fa5; --accent-2: #ffb3d1;
-  --line: 3px dashed var(--accent);
-  --f-head: "Mochiy Pop One", "Zen Maru Gothic", system-ui, sans-serif;
-  --f-body: "Zen Maru Gothic", system-ui, sans-serif;
-  --pad: clamp(18px, 5vw, 64px);
-  --ease: cubic-bezier(.2, .9, .2, 1);
+  --paper: #fff0f6; --paper-2: #ffdcea; --ink: #3b1a2e; --ink-soft: #7a4a66; --osa-ink: #3b1a2e;
+  --red: #ff4f8b; --tone: rgba(59, 26, 46, .14); --bubble: #fff8fc;
+  --pink: #ff8fb8; --pink-2: #ffd1e3; --violet: #b07ad6; --green: #3fbf8a;
 }
 
-[data-mode="killer"] {
-  --bg: #120a10; --bg-2: #2a0f1d; --card: #1d0e17;
-  --ink: #ffe6ef; --ink-soft: #d9a8bf;
-  --accent: #ff2e5b; --accent-2: #5a0f25;
-  --line: 3px solid var(--accent);
+body[data-mode="killer"] {
+  --paper: #140a12; --paper-2: #2a0f1d; --ink: #ffe6ef; --ink-soft: #d9a8bf; --osa-ink: #ffe6ef;
+  --red: #ff2e5b; --tone: rgba(255, 180, 210, .14); --bubble: #241020;
+  --pink: #ff2e5b; --pink-2: #5a0f25;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; min-height: 100vh; overflow-x: hidden;
-  background: linear-gradient(180deg, var(--bg), var(--bg-2));
-  color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.7;
-  transition: background .8s var(--ease), color .8s var(--ease);
-}
-h1, h2 { font-family: var(--f-head); font-weight: 400; line-height: 1.15; margin: 0; }
-a { color: inherit; }
-
-/* ---------- falling petals ---------- */
-.petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-.petal {
-  position: absolute; top: -40px; font-size: 18px; opacity: .8;
-  animation: fall linear infinite;
-}
-[data-mode="killer"] .petal { filter: grayscale(1) brightness(.7) sepia(1) hue-rotate(290deg); }
-@keyframes fall {
-  to { transform: translate3d(var(--drift), 110vh, 0) rotate(540deg); }
-}
-@media (prefers-reduced-motion: reduce) { .petal { display: none; } }
-
-/* ---------- header ---------- */
-.top {
-  position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 8px; padding: 14px var(--pad);
-  background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(6px);
-}
-.top__logo { font-family: var(--f-head); text-decoration: none; font-size: 18px; }
-.top__logo span { color: var(--accent); }
-.top nav { display: flex; gap: 18px; }
-.top nav a { text-decoration: none; font-weight: 700; font-size: 14px; }
-.top nav a:hover { color: var(--accent); }
-
-main, .outro { position: relative; z-index: 1; }
-
-/* ---------- hero ---------- */
-.hero { padding: 64px var(--pad) 40px; text-align: center; }
-.kicker { font-weight: 700; letter-spacing: .15em; color: var(--accent); margin: 0 0 12px; }
-.hero__title { font-size: clamp(34px, 8vw, 84px); transition: color .6s; }
-.hero__lede { max-width: 42ch; margin: 22px auto 30px; color: var(--ink-soft); }
-
-.pin {
-  font: 700 16px var(--f-body); color: var(--card); background: var(--accent);
-  border: 3px solid var(--ink); border-radius: 999px; padding: 12px 26px; cursor: pointer;
-  box-shadow: 4px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s;
-}
-.pin:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-.pin.is-shaking { animation: shake .4s; }
-@keyframes shake { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
-
-/* killer mode: a slash across the screen when she changes */
+/* the sharp side is a slash across the screen */
 .slash {
-  position: fixed; left: -20%; top: 40%; width: 140%; height: 6px; z-index: 5;
+  position: fixed; left: -20%; top: 40%; width: 140%; height: 6px; z-index: 95;
   background: #ff2e5b; transform: rotate(-12deg) scaleX(0); pointer-events: none; opacity: 0;
 }
 .slash.is-on { animation: slash .7s var(--ease); }
@@ -83,55 +25,59 @@ main, .outro { position: relative; z-index: 1; }
   100% { transform: rotate(-12deg) scaleX(1); opacity: 0; }
 }
 
-/* ---------- sections ---------- */
-section { padding: 48px var(--pad); }
-section h2 { font-size: clamp(26px, 5vw, 40px); margin-bottom: 26px; }
-section h2 span { color: var(--accent); }
-section h2 small { font-family: var(--f-body); font-size: 15px; color: var(--ink-soft); letter-spacing: .05em; }
+/* ---------- falling petals (sweet side only) ---------- */
+.petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.petal { position: absolute; top: -40px; font-size: 18px; opacity: .85; animation: fall linear infinite; }
+body[data-mode="killer"] .petal { opacity: 0; }
+@keyframes fall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .petal { display: none; } }
 
-/* life timeline */
-.timeline { list-style: none; margin: 0; padding: 0; max-width: 720px; display: grid; gap: 18px; }
+/* ---------- the girl: two drawings, swapped by the pin ---------- */
+.girl { position: absolute; left: 50%; bottom: 0; height: 92%; width: auto; transform: translateX(-50%); z-index: 2; }
+.girl--killer { display: none; }
+body[data-mode="killer"] .girl--cute { display: none; }
+body[data-mode="killer"] .girl--killer { display: block; }
+
+/* ---------- pin + text states ---------- */
+.pin.is-shaking { animation: shake .4s; }
+@keyframes shake { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+.pin__label { border-bottom-color: var(--red); }
+.bubble { transition: opacity .3s; }
+
+/* life timeline: cards as manga boxes */
+.timeline { list-style: none; margin: 0; padding: 0; max-width: 760px; display: grid; gap: 16px; }
 .timeline li {
-  background: var(--card); border: var(--line); border-radius: 18px; padding: 18px 22px;
-  box-shadow: 0 6px 0 var(--accent-2);
+  background: var(--paper); border: var(--border); border-radius: 18px; padding: 18px 22px;
+  box-shadow: 6px 6px 0 var(--ink);
 }
-.timeline b { display: block; font-family: var(--f-head); font-weight: 400; color: var(--accent); margin-bottom: 4px; }
+.timeline b { display: block; font-family: var(--f-display); font-weight: 400; color: var(--red); margin-bottom: 4px; }
 .timeline p { margin: 0; color: var(--ink-soft); }
 
 /* manga slides */
-.slides { max-width: 720px; }
-.slide { background: var(--card); border: var(--line); border-radius: 18px; padding: 16px; box-shadow: 0 6px 0 var(--accent-2); }
+.slides { max-width: 760px; }
+.slide { background: var(--paper); border: var(--border); border-radius: 18px; padding: 16px; box-shadow: 6px 6px 0 var(--ink); }
 .slide__panel {
-  aspect-ratio: 4 / 3; border-radius: 12px; display: grid; place-items: center;
-  background: repeating-linear-gradient(45deg, var(--accent-2) 0 10px, var(--card) 10px 20px);
-  transition: opacity .3s;
+  aspect-ratio: 4 / 3; border-radius: 12px; display: grid; place-items: center; border: var(--border);
+  background: repeating-linear-gradient(45deg, var(--pink-2) 0 10px, var(--paper) 10px 20px);
 }
-.slide__num { font-family: var(--f-head); font-size: 26px; background: var(--card); padding: 6px 14px; border-radius: 10px; }
+.slide__num { font-family: var(--f-display); font-size: 26px; background: var(--paper); padding: 6px 14px; border: var(--border); }
 .slide__caption { margin: 14px 4px 0; color: var(--ink-soft); }
 .slides__nav { display: flex; align-items: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
 .slides__nav button {
-  font: 700 14px var(--f-body); color: var(--ink); background: var(--card); border: var(--line);
-  border-radius: 999px; padding: 8px 16px; cursor: pointer;
+  font: 700 14px var(--f-body); color: var(--ink); background: var(--paper); border: var(--border);
+  border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
 }
-.slides__nav button:hover { background: var(--accent-2); }
+.slides__nav button:active { transform: translate(3px, 3px); box-shadow: none; }
 .dots { display: flex; gap: 8px; }
-.dots button { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent); background: transparent; padding: 0; cursor: pointer; }
-.dots button[aria-current="true"] { background: var(--accent); }
+.dots button { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; padding: 0; cursor: pointer; }
+.dots button[aria-current="true"] { background: var(--red); }
 
-/* ---------- footer / outro ---------- */
-.outro { text-align: center; padding: 56px var(--pad) 40px; }
-.tbc {
-  display: inline-block; font-family: var(--f-head); font-size: clamp(20px, 4vw, 30px);
-  color: var(--accent); text-decoration: none; padding: 10px 6px; border-bottom: 3px dashed var(--accent);
-}
-.tbc:hover { color: var(--ink); }
-.outro p { font-size: 13px; color: var(--ink-soft); max-width: 60ch; margin: 22px auto 0; }
+/* footer "to be continued" in this theme */
+.footer__tbc { color: var(--paper); background: var(--ink); }
+.footer__tbc::after { color: var(--pink); }
 
-/* the page fades when moving in from the Reze page */
-body.enter { animation: enter .6s var(--ease); }
-@keyframes enter { from { opacity: 0; } to { opacity: 1; } }
-
-@media (max-width: 600px) {
-  .top nav { gap: 12px; }
-  .top nav a { font-size: 13px; }
+/* the shared dark band becomes a soft band in this theme */
+.osaragi-page .section--dark {
+  background: var(--paper-2); color: var(--ink); border-color: var(--ink);
+  --ink: var(--osa-ink);
 }

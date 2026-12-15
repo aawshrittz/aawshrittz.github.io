@@ -9,16 +9,17 @@
   ];
 
   const $ = s => document.querySelector(s);
-  const root = document.documentElement;
+  const body = document.body;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   $("#year").textContent = new Date().getFullYear();
+  $("#year2").textContent = new Date().getFullYear();
 
   /* ---------- falling petals ---------- */
   const petals = $("#petals");
   if (!reduce) {
     const glyphs = ["🌸", "🌷", "✿", "❀"];
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 22; i++) {
       const p = document.createElement("span");
       p.className = "petal";
       p.textContent = glyphs[i % glyphs.length];
@@ -30,25 +31,37 @@
     }
   }
 
-  /* ---------- cute <-> killer ---------- */
-  const pin = $("#pin"), label = $("#pinLabel"), slash = document.querySelector(".slash");
-  const lede = $("#lede");
-  const LEDE = {
-    cute: "Hi, I'm Aawshrit. I like flowers, code, and drawing stories. Pull the pin and see the other side.",
-    killer: "Hm. You pulled it. Now you see the sharp side. Pull it again and I'll be sweet.",
+  /* ---------- sweet <-> sharp, switched by the pin ---------- */
+  const pin = $("#pin"), pinLabel = $("#pinLabel"), slash = $("#slash");
+  const TEXT = {
+    cute: {
+      title: "Sweet on the outside.",
+      lede: "Hi, I'm Aawshrit. I like flowers, code, and drawing stories. Pull the pin and see the other side.",
+      label: "pull the pin",
+      bubble: "Kawaii? Yes. Harmless? Pull the pin and find out.",
+      sfx: "キラ",
+    },
+    killer: {
+      title: "Sharp on the inside.",
+      lede: "Hm. You pulled it. Now you see the sharp side. Pull it again and I'll be sweet.",
+      label: "pull it back",
+      bubble: "Don't look at me like that. Pull it again if you dare.",
+      sfx: "ザン",
+    },
   };
-  const TITLE = { cute: "Sweet on the outside.", killer: "Sharp on the inside." };
-  const LABEL = { cute: "pull the pin ♡", killer: "pull it back ♡" };
 
   function setMode(mode) {
-    root.dataset.mode = mode;
-    label.textContent = LABEL[mode];
-    lede.textContent = LEDE[mode];
-    document.querySelector(".hero__title span").textContent = TITLE[mode];
+    const t = TEXT[mode];
+    body.dataset.mode = mode;
+    $("#heroTitle").textContent = t.title;
+    $("#lede").textContent = t.lede;
+    pinLabel.textContent = t.label;
+    $("#bubbleText").textContent = t.bubble;
+    $("#sfx").textContent = t.sfx;
   }
 
   pin.addEventListener("click", () => {
-    const next = root.dataset.mode === "killer" ? "cute" : "killer";
+    const next = body.dataset.mode === "killer" ? "cute" : "killer";
     pin.classList.remove("is-shaking");
     void pin.offsetWidth; // restart the shake
     pin.classList.add("is-shaking");
@@ -82,6 +95,17 @@
   $("#next").addEventListener("click", () => show(i + 1));
   show(0);
 
-  /* fade in when arriving from the Reze page */
-  document.body.classList.add("enter");
+  /* ---------- scroll reveal (same as the home page) ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: .15, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  /* ---------- header shadow on scroll ---------- */
+  const nav = document.querySelector(".nav");
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 30);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 })();

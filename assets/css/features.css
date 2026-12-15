@@ -12,7 +12,7 @@
   .xmas .hero .lights { top: 86px; }
 }
 
-a.footer__tbc { color: inherit; text-decoration: none; }
+a.footer__tbc { text-decoration: none; }
 
 /* ---------- pull the pin: Reze turns into the Bomb Devil ---------- */
 .bomb-img, .panel--char .char-wrap--bomb { display: none; }

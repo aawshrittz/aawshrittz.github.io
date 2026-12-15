@@ -1,72 +1,161 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="cute">
+<html lang="en" data-theme="paper">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Continued — Aawshrit</title>
-  <meta name="description" content="The next chapter: a softer side, and a sharper one.">
-  <meta name="theme-color" content="#ffe9f1">
+  <meta name="description" content="The next chapter: a sweet side, and a sharp one.">
+  <meta name="theme-color" content="#fff0f6">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🌸</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/manga.css">
   <link rel="stylesheet" href="assets/css/osaragi.css">
 </head>
-<body>
+<body class="osaragi-page" data-mode="cute">
+  <div class="grain" aria-hidden="true"></div>
   <div class="petals" id="petals" aria-hidden="true"></div>
-  <div class="slash" aria-hidden="true"></div>
+  <div class="slash" id="slash" aria-hidden="true"></div>
 
-  <header class="top">
-    <a href="#top" class="top__logo">Aawshrit <span>✿</span></a>
-    <nav>
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#top" class="nav__logo">
+      <span class="nav__logo-main">AAWSHRIT</span>
+      <span class="nav__logo-jp">つづき</span>
+    </a>
+    <nav class="nav__links">
       <a href="#life">My life</a>
       <a href="#pages">Manga</a>
-      <a href="#outro">Next</a>
+      <a href="#about">About</a>
+      <a href="index.html">Reze</a>
     </nav>
   </header>
 
   <main id="top">
+
+    <!-- ============ HERO: manga page ============ -->
     <section class="hero">
-      <p class="kicker">chapter two · <span lang="ja">つづく</span></p>
-      <h1 class="hero__title">
-        <span data-cute="Sweet on the outside." data-killer="Sharp on the inside.">Sweet on the outside.</span>
-      </h1>
-      <p class="hero__lede" id="lede">Hi, I'm Aawshrit. I like flowers, code, and drawing stories. Pull the pin and see the other side.</p>
-      <button class="pin" id="pin" type="button">
-        <span class="pin__label" id="pinLabel">pull the pin ♡</span>
-      </button>
+      <div class="page">
+        <figure class="panel panel--char">
+          <div class="speedlines"></div>
+          <svg class="girl girl--cute" viewBox="0 0 400 520" role="img" aria-label="A girl with a flower in her hair, smiling">
+            <path d="M80 250 Q70 110 200 90 Q330 110 320 250 L330 360 L70 360 Z" fill="#3b1a2e"/>
+            <ellipse cx="200" cy="230" rx="110" ry="125" fill="#ffe3d6"/>
+            <path d="M92 200 Q110 110 200 105 Q290 110 308 200 Q270 150 200 150 Q130 150 92 200 Z" fill="#3b1a2e"/>
+            <circle cx="160" cy="240" r="13" fill="#3b1a2e"/><circle cx="240" cy="240" r="13" fill="#3b1a2e"/>
+            <circle cx="165" cy="235" r="4" fill="#fff"/><circle cx="245" cy="235" r="4" fill="#fff"/>
+            <circle cx="138" cy="270" r="13" fill="#ff8fb8" opacity=".6"/><circle cx="262" cy="270" r="13" fill="#ff8fb8" opacity=".6"/>
+            <path d="M180 275 Q200 292 220 275" stroke="#3b1a2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <g transform="translate(262 130)"><circle r="12" fill="#ff6fa5"/><circle cx="14" r="10" fill="#ffb3d1"/><circle cx="-14" r="10" fill="#ffb3d1"/><circle cy="-12" r="9" fill="#ffb3d1"/><circle cy="12" r="9" fill="#ffb3d1"/></g>
+          </svg>
+          <svg class="girl girl--killer" viewBox="0 0 400 520" aria-hidden="true">
+            <path d="M80 250 Q70 110 200 90 Q330 110 320 250 L330 360 L70 360 Z" fill="#0c0509"/>
+            <ellipse cx="200" cy="230" rx="110" ry="125" fill="#f4d8cf"/>
+            <path d="M92 200 Q110 110 200 105 Q290 110 308 200 Q270 150 200 150 Q130 150 92 200 Z" fill="#0c0509"/>
+            <path d="M140 236 L178 246 L140 250 Z" fill="#ff2e5b"/><path d="M260 236 L222 246 L260 250 Z" fill="#ff2e5b"/>
+            <path d="M172 292 Q200 270 228 292" stroke="#0c0509" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M60 120 L340 420" stroke="#ff2e5b" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+          </svg>
+          <div class="halftone halftone--corner"></div>
+          <span class="vertical-jp">ゆめ・おさらぎ</span>
+        </figure>
+
+        <div class="panel panel--title">
+          <p class="eyebrow">CHAPTER 02 — <span id="year"></span></p>
+          <h1 class="title">
+            <span class="title__line" id="heroTitle">Sweet on the outside.</span>
+          </h1>
+          <p class="lede" id="lede">Hi, I'm Aawshrit. I like flowers, code, and drawing stories. Pull the pin and see the other side.</p>
+          <div class="hero__actions">
+            <a href="#pages" class="btn btn--ink" data-magnetic>See my manga →</a>
+            <button class="pin" id="pin" type="button" data-magnetic>
+              <span class="pin__ring"></span><span class="pin__label" id="pinLabel">pull the pin</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel panel--bubble">
+          <div class="bubble" id="bubble">
+            <span id="bubbleText">Kawaii? Yes. Harmless? Pull the pin and find out.</span>
+          </div>
+        </div>
+
+        <div class="panel panel--sfx">
+          <div class="halftone"></div>
+          <span class="sfx" id="sfx">キラ</span>
+          <span class="sfx sfx--2">♡</span>
+        </div>
+      </div>
     </section>
 
-    <section class="life" id="life">
-      <h2><span>My life</span> <small>so far</small></h2>
-      <ol class="timeline">
+    <!-- ============ TAPE ============ -->
+    <div class="tape" aria-hidden="true">
+      <div class="tape__track">
+        <span>SWEET ✦ かわいい ✦ AAWSHRIT ✦ MY LIFE ✦ 花 ✦ NEW PAGES ✦ 刃 ✦ PULL THE PIN ✦ </span>
+        <span>SWEET ✦ かわいい ✦ AAWSHRIT ✦ MY LIFE ✦ 花 ✦ NEW PAGES ✦ 刃 ✦ PULL THE PIN ✦ </span>
+      </div>
+    </div>
+
+    <!-- ============ MY LIFE ============ -->
+    <section class="section" id="life">
+      <header class="section__head reveal">
+        <span class="section__num">01</span>
+        <h2 class="section__title" data-cap="ふわ">My life</h2>
+        <span class="section__jp">人生</span>
+      </header>
+      <ol class="timeline reveal">
         <li><b>Little years</b><p>Xavier Child Development Center, then Nursery, Junior KG and Senior KG at St. Xavier's, Ratan Nagar.</p></li>
-        <li><b>1st to 10th</b><p>St. Xavier High School. Ten years is a long chapter. You walk in very small and walk out with opinions.</p></li>
-        <li><b>Atal Lab</b><p>From 8th standard, I was let into the Atal Lab with a borrowed Arduino and a team called ASK.</p></li>
-        <li><b>First project</b><p>A smart dustbin. It wasn't perfect, but it worked, and that was the best feeling.</p></li>
+        <li><b>Standards 1 to 10</b><p>St. Xavier High School in Ratan Nagar. Ten years is a long chapter. You walk in very small and walk out with opinions.</p></li>
+        <li><b>Atal Lab</b><p>From 8th standard I was let into the Atal Lab with a borrowed Arduino and a team called ASK.</p></li>
+        <li><b>First project</b><p>A smart dustbin. It wasn't perfect, but it worked, and seeing my code move a real box was the best feeling.</p></li>
         <li><b>Now</b><p>I code because I love when something that refused to run finally does. And I'm starting to draw my own manga.</p></li>
       </ol>
     </section>
 
-    <section class="pages" id="pages">
-      <h2><span>My manga</span> <small>work in progress</small></h2>
-      <div class="slides" id="slides">
-        <div class="slide" aria-live="polite">
+    <!-- ============ MY MANGA (slides) ============ -->
+    <section class="section section--dark" id="pages">
+      <header class="section__head reveal">
+        <span class="section__num">02</span>
+        <h2 class="section__title" data-cap="ページ">My manga</h2>
+        <span class="section__jp">漫画</span>
+      </header>
+      <div class="slides reveal">
+        <div class="slide">
           <div class="slide__panel"><span class="slide__num" id="slideNum">1 / 3</span></div>
           <p class="slide__caption" id="slideCap"></p>
         </div>
+        <div class="slides__nav">
+          <button type="button" id="prev" aria-label="Previous page">← prev</button>
+          <div class="dots" id="dots"></div>
+          <button type="button" id="next" aria-label="Next page">next →</button>
+        </div>
       </div>
-      <div class="slides__nav">
-        <button type="button" id="prev" aria-label="Previous page">← prev</button>
-        <div class="dots" id="dots"></div>
-        <button type="button" id="next" aria-label="Next page">next →</button>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <header class="section__head reveal">
+        <span class="section__num">03</span>
+        <h2 class="section__title" data-cap="シーン">About</h2>
+        <span class="section__jp">私</span>
+      </header>
+      <div class="about">
+        <div class="about__text reveal">
+          <p class="about__big bubble-box">I'm Aawshrit, a Class 12 student, an otaku and an aspiring programmer who likes making up worlds.</p>
+          <p>Soft on the outside, sharp about my work. I love flowers, anime, code and writing stories in manga style.</p>
+          <div class="links">
+            <a href="https://github.com/aawshrittz" target="_blank" rel="noopener" class="btn btn--ghost" data-magnetic>GitHub</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="outro" id="outro">
-    <a href="index.html" class="tbc">to be continued <span>♡</span></a>
-    <p>© <span id="year"></span> Aawshrit · Osaragi is a character from Sakamoto Days by Yuto Suzuki (Shueisha). Fan page, no affiliation.</p>
+  <footer class="footer">
+    <a class="footer__tbc" href="index.html">つづく <em>to be continued</em> <span class="arrow">➜</span></a>
+    <small>© <span id="year2"></span> Aawshrit · Osaragi is a character from Sakamoto Days by Yuto Suzuki (Shueisha). Fan page, no affiliation.</small>
   </footer>
 
   <script src="assets/js/osaragi.js"></script>
