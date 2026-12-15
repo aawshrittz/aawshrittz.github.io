@@ -397,11 +397,12 @@
     stage.hidden = true;
     stageFrame.src = "about:blank";
   }
-  document.querySelectorAll(".nav__links a").forEach(a => {
+  // The logo links to the home page too, so it opens in the layer rather than reloading this page.
+  document.querySelectorAll(".nav__links a, .nav__logo").forEach(a => {
     if (a.getAttribute("aria-current") === "page") return;
     a.addEventListener("click", e => {
       e.preventDefault();
-      openStage(a.getAttribute("href"), a.textContent.trim());
+      openStage(a.getAttribute("href"), a.classList.contains("nav__logo") ? "Home" : a.textContent.trim());
     });
   });
   $("stageClose").addEventListener("click", closeStage);
