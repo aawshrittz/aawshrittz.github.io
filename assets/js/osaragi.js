@@ -74,6 +74,8 @@
       body.classList.remove("girl-flip");
       void body.offsetWidth; // restart the twitch
       body.classList.add("girl-flip");
+      // remove it after the twitch, or its one-off animation would freeze the idle loop
+      setTimeout(() => body.classList.remove("girl-flip"), 600);
     }
     setTimeout(() => setMode(next), reduce ? 0 : 350);
   });
