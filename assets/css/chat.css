@@ -86,3 +86,8 @@ html, body.chat-page { height: 100%; }
 .chat__bar button:active { transform: rotate(-2deg) translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 
 @media (prefers-reduced-motion: reduce) { .chat__bar button { transform: none; } }
+.chat__pick {
+  font: inherit; font-size: 13px; font-weight: 700; padding: 7px 10px; max-width: 150px;
+  border: 2px solid var(--paper); border-radius: 999px; background: var(--paper); color: var(--ink);
+  box-shadow: 3px 3px 0 var(--red); cursor: pointer;
+}

@@ -16,10 +16,16 @@
   <header class="chat__top">
     <a href="index.html" class="chat__back" aria-label="Back">‹</a>
     <div class="chat__who"><b>Ask AI</b><small id="aiStatus">ready</small></div>
+    <select id="character" class="chat__pick" aria-label="Choose a character">
+      <option value="osaragi-cute">Osaragi · sweet</option>
+      <option value="osaragi-killer">Osaragi · sharp</option>
+      <option value="reze">Reze</option>
+      <option value="asuka">Asuka</option>
+    </select>
   </header>
   <p class="chat__note">AI can be wrong. Don't share personal details.</p>
   <main class="chat__log" id="log" aria-live="polite">
-    <div class="msg"><small>AI</small><p>Hi! Ask me anything.</p></div>
+    <div class="msg"><small>AI</small><p>Hi! Pick a character above, then ask me anything.</p></div>
   </main>
   <form class="chat__bar" id="form" autocomplete="off">
     <input id="text" maxlength="500" placeholder="Ask something" aria-label="Ask something">

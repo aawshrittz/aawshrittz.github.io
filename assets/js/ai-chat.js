@@ -5,6 +5,8 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const history = [];
   let busy = false;
+  const picker = $("character");
+  const character = () => picker.value;
 
   const status = text => { $("aiStatus").textContent = text; };
   function add(who, text) {
@@ -20,7 +22,7 @@
     const res = await fetch(cfg.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: history.slice(-12) }),
+      body: JSON.stringify({ character: character(), messages: history.slice(-12) }),
     });
     if (!res.ok) throw new Error(`status ${res.status}`);
     const data = await res.json();
@@ -50,3 +52,10 @@
     }
   });
 })();
+
+// changing character starts a fresh conversation with that character
+picker.addEventListener("change", () => {
+  history.length = 0;
+  $("log").innerHTML = "";
+  add("ai", `Hi! I'm ${picker.options[picker.selectedIndex].text}. What's up?`);
+});
