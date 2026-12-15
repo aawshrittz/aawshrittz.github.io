@@ -111,3 +111,6 @@ body[data-mode="killer"] .girl--killer { display: block; }
   position: absolute; right: 8px; bottom: 6px; font-size: 11px; font-weight: 700;
   background: var(--paper); color: var(--ink); padding: 2px 8px; border: 2px solid var(--ink);
 }
+
+/* keep the portrait at its own proportions on every screen */
+.about__img img { height: auto; }
