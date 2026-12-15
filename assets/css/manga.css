@@ -203,3 +203,9 @@ body { font-family: var(--f-body); background-image: radial-gradient(rgba(255, 1
 
 /* pages swapped by router.js */
 .pane[hidden] { display: none !important; }
+
+/* ---------- 13. nav and mini player on their own layers ----------
+   While the Music player runs, the video can sit above parts of the page in Chrome.
+   Giving the nav and the mini player their own layer keeps their taps working. */
+.nav { z-index: 80; transform: translateZ(0); isolation: isolate; }
+.dock { transform: translateZ(0); isolation: isolate; }
