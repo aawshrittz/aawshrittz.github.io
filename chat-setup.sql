@@ -28,3 +28,37 @@ exception when others then null;
 end $$;
 select cron.schedule('chat-cleanup', '0 * * * *',
   $$ delete from messages where created_at < now() - interval '24 hours' $$);
+
+-- ---------- voice notes, photos and replies ----------
+alter table messages add column if not exists kind text not null default 'text';
+alter table messages drop constraint if exists messages_kind_check;
+alter table messages add constraint messages_kind_check check (kind in ('text', 'voice', 'photo'));
+alter table messages add column if not exists media_url text;
+alter table messages add column if not exists reply_name text;
+alter table messages add column if not exists reply_preview text;
+alter table messages alter column text set default '';
+alter table messages drop constraint if exists messages_text_check;
+alter table messages add constraint messages_text_len check (char_length(text) <= 300);
+
+-- a public bucket for voice notes and photos, limited to 5 MB and to media types only
+insert into storage.buckets (id, name, public) values ('chat-media', 'chat-media', true)
+  on conflict (id) do nothing;
+update storage.buckets set file_size_limit = 5242880,
+  allowed_mime_types = array['image/jpeg','image/png','image/webp','audio/webm','audio/ogg','audio/mp4','audio/mpeg']
+  where id = 'chat-media';
+
+drop policy if exists "chat media read" on storage.objects;
+drop policy if exists "chat media upload" on storage.objects;
+create policy "chat media read" on storage.objects for select to anon using (bucket_id = 'chat-media');
+create policy "chat media upload" on storage.objects for insert to anon with check (bucket_id = 'chat-media');
+grant select, insert on storage.objects to anon;
+
+-- the hourly cleanup also removes the media files from the last 24 hours' messages
+do $$ begin
+  perform cron.unschedule('chat-cleanup');
+exception when others then null;
+end $$;
+select cron.schedule('chat-cleanup', '0 * * * *', $$
+  delete from messages where created_at < now() - interval '24 hours';
+  delete from storage.objects where bucket_id = 'chat-media' and created_at < now() - interval '24 hours';
+$$);

@@ -1,15 +1,17 @@
-/* Osaragi page chat tab. Friends sign in with their name and password (see chat-members.js),
-   then chat. Messages vanish after 24 hours. With a Supabase project set in chat.config.js,
-   everyone sees the same messages; without one, they stay on this device. */
+/* Osaragi page chat tab. Friends sign in with name and password (chat-members.js).
+   Messages: text, voice notes, photos, replies and emoji. Everything vanishes after 24 hours.
+   With Supabase set in chat.config.js, everyone sees the same messages; otherwise they stay on this device. */
 (() => {
   const cfg = window.CHAT_CONFIG || {};
   const LIVE = !!(cfg.url && cfg.anonKey);
   const TABLE = cfg.table || "messages";
+  const BUCKET = "chat-media";
   const DAY = 24 * 60 * 60 * 1000;
-  const MAX = 300;
+  const MAX_TEXT = 300;
+  const MAX_VOICE_MS = 60000;
   const members = window.CHAT_MEMBERS || [];
   const $ = id => document.getElementById(id);
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
@@ -18,13 +20,16 @@
 
   let me = store.get("chat-me");
   if (!me) { me = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set("chat-me", me); }
-  let user = null;            // the signed-in member's name
+  let user = null;
   let messages = [];
+  let replyTo = null;      // the message being replied to
   let lastSend = 0;
+  let recorder = null, chunks = [], recStart = 0, recTimer = null;
 
   const status = text => { $("chatStatus").textContent = text; };
   const time = iso => new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   const member = name => members.find(m => m.name.toLowerCase() === String(name).trim().toLowerCase());
+  const busy = () => !!recorder;
 
   async function sha256(text) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -39,6 +44,7 @@
     $("chatSignIn").hidden = !!name;
     $("chatOut").hidden = !name;
     $("chatForm").hidden = !name;
+    if (!name) closeEmoji();
     status(name ? (LIVE ? "live" : "this device only") : "sign in to chat");
   }
 
@@ -65,11 +71,11 @@
 
   /* ---------- storage ---------- */
   const headers = () => ({ apikey: cfg.anonKey, Authorization: `Bearer ${cfg.anonKey}` });
+  const SELECT = "select=id,name,text,sender,created_at,kind,media_url,reply_name,reply_preview";
 
   async function fetchLive() {
     const since = new Date(Date.now() - DAY).toISOString();
-    const url = `${cfg.url}/rest/v1/${TABLE}?select=name,text,sender,created_at`
-      + `&created_at=gte.${encodeURIComponent(since)}&order=created_at.asc&limit=300`;
+    const url = `${cfg.url}/rest/v1/${TABLE}?${SELECT}&created_at=gte.${encodeURIComponent(since)}&order=created_at.asc&limit=300`;
     const res = await fetch(url, { headers: headers() });
     if (!res.ok) throw new Error(`read ${res.status}`);
     return res.json();
@@ -84,6 +90,25 @@
     if (!res.ok) throw new Error(`post ${res.status}`);
   }
 
+  async function uploadLive(blob, ext) {
+    const path = `${me}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const res = await fetch(`${cfg.url}/storage/v1/object/${BUCKET}/${path}`, {
+      method: "POST",
+      headers: { ...headers(), "Content-Type": blob.type, "x-upsert": "false" },
+      body: blob,
+    });
+    if (!res.ok) throw new Error(`upload ${res.status}`);
+    return `${cfg.url}/storage/v1/object/public/${BUCKET}/${path}`;
+  }
+
+  // on this device only: media is kept as a data URL (small, so it fits in local storage)
+  const blobToDataURL = blob => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(blob);
+  });
+
   function localMessages() {
     let list = [];
     try { list = JSON.parse(store.get("chat-local") || "[]"); } catch {}
@@ -94,18 +119,29 @@
 
   function addLocal(row) {
     const list = localMessages();
-    list.push(row);
-    store.set("chat-local", JSON.stringify(list));
+    list.push({ ...row, id: Math.random().toString(36).slice(2) });
+    try { store.set("chat-local", JSON.stringify(list)); }
+    catch { throw new Error("storage full"); }
   }
 
   /* ---------- screen ---------- */
+  function bodyOf(m) {
+    if (m.kind === "voice" && m.media_url) return `<audio controls preload="none" src="${esc(m.media_url)}"></audio>`;
+    if (m.kind === "photo" && m.media_url) return `<img class="msg__photo" loading="lazy" src="${esc(m.media_url)}" alt="photo from ${esc(m.name)}">`;
+    return "";
+  }
+
   function render() {
     const log = $("chatLog");
     const now = Date.now();
     const shown = messages.filter(m => now - Date.parse(m.created_at) < DAY);
     log.innerHTML = shown.length
-      ? shown.map(m => `<div class="msg${m.sender === me ? " msg--me" : ""}">
-          <small>${esc(m.name)}</small><p>${esc(m.text)}</p><time>${esc(time(m.created_at))}</time>
+      ? shown.map(m => `<div class="msg${m.sender === me ? " msg--me" : ""}" data-id="${esc(m.id)}">
+          <small>${esc(m.name)}</small>
+          ${m.reply_preview ? `<blockquote class="msg__reply"><b>${esc(m.reply_name)}</b> ${esc(m.reply_preview)}</blockquote>` : ""}
+          ${bodyOf(m)}${m.text ? `<p>${esc(m.text)}</p>` : ""}
+          <time>${esc(time(m.created_at))}</time>
+          <button type="button" class="msg__reply-btn" data-reply="${esc(m.id)}" aria-label="Reply">↩</button>
         </div>`).join("")
       : `<p class="chat__empty">!! say hi</p>`;
     log.scrollTop = log.scrollHeight;
@@ -113,6 +149,7 @@
 
   async function refresh() {
     if (!user) return;
+    if (busy()) return;   // do not redraw while a voice note is being recorded
     try {
       messages = LIVE ? await fetchLive() : localMessages();
       status(LIVE ? "live" : "this device only");
@@ -122,27 +159,156 @@
     render();
   }
 
+  /* ---------- replies ---------- */
+  function setReply(m) {
+    replyTo = m;
+    $("chatReplying").hidden = !m;
+    if (m) {
+      const preview = m.kind === "voice" ? "🎤 voice note" : m.kind === "photo" ? "📷 photo" : m.text;
+      $("chatReplyTxt").textContent = `replying to ${m.name}: ${String(preview).slice(0, 60)}`;
+      $("chatText").focus();
+    }
+  }
+  $("chatReplyX").addEventListener("click", () => setReply(null));
+  $("chatLog").addEventListener("click", e => {
+    const b = e.target.closest("[data-reply]");
+    if (!b) return;
+    setReply(messages.find(m => String(m.id) === b.dataset.reply) || null);
+  });
+
+  // what gets stored with a reply, so the quote still shows after the original is gone
+  const replyFields = () => replyTo ? {
+    reply_name: replyTo.name,
+    reply_preview: replyTo.kind === "voice" ? "🎤 voice note" : replyTo.kind === "photo" ? "📷 photo" : String(replyTo.text).slice(0, 120),
+  } : {};
+
+  async function send(fields) {
+    const row = { name: user, sender: me, text: "", kind: "text", ...replyFields(), ...fields };
+    try {
+      if (LIVE) await postLive(row);
+      else addLocal({ ...row, created_at: new Date().toISOString() });
+      setReply(null);
+      await refresh();
+    } catch (err) {
+      status(err.message === "storage full" ? "too much on this device, try later" : "could not send · try again");
+      throw err;
+    }
+  }
+
+  /* ---------- text ---------- */
   $("chatForm").addEventListener("submit", async e => {
     e.preventDefault();
     if (!user) { openSignIn(); return; }
-    const text = $("chatText").value.trim().slice(0, MAX);
+    const text = $("chatText").value.trim().slice(0, MAX_TEXT);
     if (!text) return;
     if (Date.now() - lastSend < 2000) { status("slow down a little"); return; }
     lastSend = Date.now();
+    const keep = $("chatText").value;
     $("chatText").value = "";
+    try { await send({ text }); }
+    catch { $("chatText").value = keep; }
+  });
+
+  /* ---------- emoji panel: emoji plus anime-style kaomoji ---------- */
+  const KAOMOJI = ["(｡♥‿♥｡)", "(≧▽≦)", "(•‿•)", "ヽ(>∀<☆)ノ", "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧", "٩(◕‿◕｡)۶", "(*^▽^*)", "(✿◠‿◠)", "ヾ(＠^∇^＠)ノ", "(╯✧▽✧)╯", "(⁄ ⁄•⁄ω⁄•⁄ ⁄)", "(ノ≧∀≦)ノ", "(｡•̀ᴗ-)✧", "(T_T)", "(；ω；)", "(ＴωＴ)", "＼(^o^)／", "(￣▽￣)ノ", "(｀・ω・´)", "(≧◡≦)", "˚₊· ͟͟͟͟͟͟➳❥", "✧*｡٩(ˊᗜˋ*)و✧*｡"];
+  const EMOJI = ["🌸", "🎀", "💖", "✨", "🍡", "🐱", "🌙", "🎵", "🥺", "😭", "🔥", "👀", "🫶", "🌟", "🍓", "🧸", "💌", "🎤", "🥰", "😤", "🍵", "🌈"];
+
+  function buildEmoji() {
+    const panel = $("chatEmoji");
+    panel.innerHTML = `<div class="chat__emoji-grid">${EMOJI.map(e => `<button type="button" data-ins="${e}">${e}</button>`).join("")}</div>
+      <div class="chat__emoji-grid chat__emoji-kao">${KAOMOJI.map(k => `<button type="button" data-ins="${esc(k)}">${esc(k)}</button>`).join("")}</div>`;
+  }
+  buildEmoji();
+  function closeEmoji() { $("chatEmoji").hidden = true; }
+  $("chatEmojiBtn").addEventListener("click", () => { $("chatEmoji").hidden = !$("chatEmoji").hidden; });
+  $("chatEmoji").addEventListener("click", e => {
+    const b = e.target.closest("[data-ins]");
+    if (!b) return;
+    const input = $("chatText");
+    input.value = (input.value + b.dataset.ins).slice(0, MAX_TEXT);
+    input.focus();
+  });
+
+  /* ---------- photos ---------- */
+  // shrink to 1280 px and JPEG so phones send quickly and the file stays small
+  async function shrinkPhoto(file) {
+    const url = URL.createObjectURL(file);
     try {
-      if (LIVE) await postLive({ name: user, text, sender: me });
-      else addLocal({ name: user, text, sender: me, created_at: new Date().toISOString() });
-      await refresh();
+      const img = await new Promise((resolve, reject) => { const i = new Image(); i.onload = () => resolve(i); i.onerror = reject; i.src = url; });
+      const scale = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * scale);
+      c.height = Math.round(img.naturalHeight * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      return await new Promise(resolve => c.toBlob(resolve, "image/jpeg", 0.8));
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  $("chatPhoto").addEventListener("change", async e => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file || !user) return;
+    status("sending photo…");
+    try {
+      const blob = await shrinkPhoto(file);
+      const media_url = LIVE ? await uploadLive(blob, "jpg") : await blobToDataURL(blob);
+      await send({ kind: "photo", media_url });
     } catch {
-      $("chatText").value = text;
-      status("could not send · try again");
+      status("could not send photo");
     }
+  });
+
+  /* ---------- voice notes ---------- */
+  const micBtn = $("chatMic");
+  const pickMime = () => ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"]
+    .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
+
+  async function startRec() {
+    if (!navigator.mediaDevices || !window.MediaRecorder) { status("voice notes not supported here"); return; }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch { status("allow the microphone to send voice notes"); return; }
+    const type = pickMime();
+    recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+    chunks = [];
+    recorder.ondataavailable = ev => { if (ev.data.size) chunks.push(ev.data); };
+    recorder.onstop = () => finishRec(stream, recorder.mimeType || type || "audio/webm");
+    recorder.start();
+    recStart = Date.now();
+    micBtn.classList.add("is-rec");
+    status("recording… tap 🎤 to send");
+    recTimer = setTimeout(stopRec, MAX_VOICE_MS);
+  }
+
+  function stopRec() {
+    clearTimeout(recTimer);
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+  }
+
+  async function finishRec(stream, mime) {
+    stream.getTracks().forEach(t => t.stop());
+    const blob = new Blob(chunks, { type: mime });
+    const secs = Math.round((Date.now() - recStart) / 1000);
+    recorder = null;
+    micBtn.classList.remove("is-rec");
+    if (blob.size < 1000 || secs < 1) { status("too short, hold it a little longer"); return; }
+    status("sending voice note…");
+    try {
+      const ext = mime.includes("mp4") ? "m4a" : mime.includes("ogg") ? "ogg" : "webm";
+      const media_url = LIVE ? await uploadLive(blob, ext) : await blobToDataURL(blob);
+      await send({ kind: "voice", media_url });
+    } catch {
+      status("could not send voice note");
+    }
+  }
+
+  micBtn.addEventListener("click", () => {
+    if (!user) { openSignIn(); return; }
+    if (recorder) stopRec(); else startRec();
   });
 
   addEventListener("storage", e => { if (!LIVE && e.key === "chat-local") refresh(); });
 
-  // restore the last signed-in member, if still on the list
   const saved = store.get("chat-user");
   setUser(saved && member(saved) ? member(saved).name : null);
   refresh();
