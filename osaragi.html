@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="cute">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continued — Aawshrit</title>
+  <meta name="description" content="The next chapter: a softer side, and a sharper one.">
+  <meta name="theme-color" content="#ffe9f1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🌸</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/osaragi.css">
+</head>
+<body>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="slash" aria-hidden="true"></div>
+
+  <header class="top">
+    <a href="#top" class="top__logo">Aawshrit <span>✿</span></a>
+    <nav>
+      <a href="#life">My life</a>
+      <a href="#pages">Manga</a>
+      <a href="#outro">Next</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="kicker">chapter two · <span lang="ja">つづく</span></p>
+      <h1 class="hero__title">
+        <span data-cute="Sweet on the outside." data-killer="Sharp on the inside.">Sweet on the outside.</span>
+      </h1>
+      <p class="hero__lede" id="lede">Hi, I'm Aawshrit. I like flowers, code, and drawing stories. Pull the pin and see the other side.</p>
+      <button class="pin" id="pin" type="button">
+        <span class="pin__label" id="pinLabel">pull the pin ♡</span>
+      </button>
+    </section>
+
+    <section class="life" id="life">
+      <h2><span>My life</span> <small>so far</small></h2>
+      <ol class="timeline">
+        <li><b>Little years</b><p>Xavier Child Development Center, then Nursery, Junior KG and Senior KG at St. Xavier's, Ratan Nagar.</p></li>
+        <li><b>1st to 10th</b><p>St. Xavier High School. Ten years is a long chapter. You walk in very small and walk out with opinions.</p></li>
+        <li><b>Atal Lab</b><p>From 8th standard, I was let into the Atal Lab with a borrowed Arduino and a team called ASK.</p></li>
+        <li><b>First project</b><p>A smart dustbin. It wasn't perfect, but it worked, and that was the best feeling.</p></li>
+        <li><b>Now</b><p>I code because I love when something that refused to run finally does. And I'm starting to draw my own manga.</p></li>
+      </ol>
+    </section>
+
+    <section class="pages" id="pages">
+      <h2><span>My manga</span> <small>work in progress</small></h2>
+      <div class="slides" id="slides">
+        <div class="slide" aria-live="polite">
+          <div class="slide__panel"><span class="slide__num" id="slideNum">1 / 3</span></div>
+          <p class="slide__caption" id="slideCap"></p>
+        </div>
+      </div>
+      <div class="slides__nav">
+        <button type="button" id="prev" aria-label="Previous page">← prev</button>
+        <div class="dots" id="dots"></div>
+        <button type="button" id="next" aria-label="Next page">next →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="outro" id="outro">
+    <a href="index.html" class="tbc">to be continued <span>♡</span></a>
+    <p>© <span id="year"></span> Aawshrit · Osaragi is a character from Sakamoto Days by Yuto Suzuki (Shueisha). Fan page, no affiliation.</p>
+  </footer>
+
+  <script src="assets/js/osaragi.js"></script>
+</body>
+</html>

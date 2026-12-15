@@ -21,6 +21,16 @@
 
   paint();
   document.querySelectorAll("#year, #year2").forEach(el => { el.textContent = new Date().getFullYear(); });
+  /* "to be continued" on the Reze page fades out, then opens the Osaragi page */
+  const tbc = document.querySelector("a.footer__tbc");
+  if (tbc && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    tbc.addEventListener("click", e => {
+      e.preventDefault();
+      document.body.style.transition = "opacity .5s";
+      document.body.style.opacity = "0";
+      setTimeout(() => { location.href = tbc.href; }, 500);
+    });
+  }
   const updated = document.getElementById("updated");
   if (updated) updated.textContent = new Date(document.lastModified).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
