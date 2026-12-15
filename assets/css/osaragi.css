@@ -114,3 +114,6 @@ body[data-mode="killer"] .girl--killer { display: block; }
 
 /* keep the portrait at its own proportions on every screen */
 .about__img img { height: auto; }
+
+/* the hero title wraps, so both "Sweet" and "Sharp" lines fit inside the panel */
+.osaragi-page .title { white-space: normal; font-size: clamp(30px, 9cqi, 96px); line-height: 1.05; }

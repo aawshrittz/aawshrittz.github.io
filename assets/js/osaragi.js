@@ -37,17 +37,60 @@
       title: "Sweet on the outside.",
       lede: "Hi, I'm Aawshrit. I like flowers, code, and drawing stories. Pull the pin and see the other side.",
       label: "pull the pin",
-      bubble: "Kawaii? Yes. Harmless? Pull the pin and find out.",
       sfx: "キラ",
     },
     killer: {
       title: "Sharp on the inside.",
       lede: "Hm. You pulled it. Now you see the sharp side. Pull it again and I'll be sweet.",
       label: "pull it back",
-      bubble: "Don't look at me like that. Pull it again if you dare.",
       sfx: "ザン",
     },
   };
+
+  /* ---------- speech bubble: lines type out, one after another ---------- */
+  const SPEECH = {
+    cute: [
+      "Hi, I'm Osaragi. Sweet, right?",
+      "Aawshrit drew me. Don't tell him I said that.",
+      "His chapters are just below. Go on, read one.",
+      "I like flowers and quiet afternoons.",
+      "Pull the pin, if you want to see what I'm hiding… ♡",
+    ],
+    killer: [
+      "…you pulled it. Now you see me.",
+      "I'm still smiling. Mostly.",
+      "Don't move. I'm watching.",
+      "I like this side better, honestly.",
+      "Pull it again if you want me sweet back.",
+    ],
+  };
+  const bubbleText = $("#bubbleText");
+  let speechMode = null, speechLine = 0, speechTimer = null, typeTimer = null;
+
+  function typeLine(text) {
+    clearInterval(typeTimer);
+    bubbleText.textContent = "";
+    let k = 0;
+    typeTimer = setInterval(() => {
+      k++;
+      bubbleText.textContent = text.slice(0, k);
+      if (k >= text.length) clearInterval(typeTimer);
+    }, reduce ? 0 : 38);
+  }
+  function nextLine() {
+    const lines = SPEECH[speechMode];
+    typeLine(lines[speechLine % lines.length]);
+    speechLine++;
+    speechTimer = setTimeout(nextLine, reduce ? 6000 : 4200);
+  }
+  function startSpeech(mode) {
+    clearTimeout(speechTimer);
+    speechMode = mode;
+    speechLine = 0;
+    nextLine();
+  }
+
+  startSpeech("cute");
 
   function setMode(mode) {
     const t = TEXT[mode];
@@ -55,7 +98,7 @@
     $("#heroTitle").textContent = t.title;
     $("#lede").textContent = t.lede;
     pinLabel.textContent = t.label;
-    $("#bubbleText").textContent = t.bubble;
+    startSpeech(mode);
     $("#sfx").textContent = t.sfx;
   }
 
