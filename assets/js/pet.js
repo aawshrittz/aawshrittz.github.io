@@ -4,6 +4,8 @@
    Hidden with the × button; the choice is remembered in localStorage.
    Reduced-motion visitors get a pet who sits and naps but does not walk. */
 (() => {
+  // shown inside the section layer on the Music page: that page already has its pet
+  if (window.top !== window) return;
   const KEY = "pet-asuka";
   const SIZE = 72;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
