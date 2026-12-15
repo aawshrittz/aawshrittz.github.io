@@ -52,14 +52,14 @@
 .pet.is-walk.is-left  .pet__sprite { background-position-y: -190px; animation: pet-walk .7s steps(7) infinite; }
 .pet.is-walk.is-right .pet__sprite { background-position-y: -285px; animation: pet-walk .7s steps(7) infinite; }
 
-/* speech bubble, shown on click */
+/* speech bubble, shown on click. Inverted: black on the light theme, white on the dark theme */
 .pet__say {
   position: absolute;
   left: 28px;
   bottom: 88px;
   padding: 4px 9px;
-  background: var(--bubble);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   border: 2px solid var(--ink);
   border-radius: 10px;
   font: 700 12px/1.2 var(--f-body);
