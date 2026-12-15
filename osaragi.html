@@ -26,8 +26,7 @@
       <span class="nav__logo-jp">つづき</span>
     </a>
     <nav class="nav__links">
-      <a href="#life">My life</a>
-      <a href="#pages">Manga</a>
+      <a href="#chapters">X who</a>
       <a href="#about">About</a>
       <a href="index.html">Reze</a>
     </nav>
@@ -53,7 +52,7 @@
           </h1>
           <p class="lede" id="lede">Hi, I'm Aawshrit. I like flowers, code, and drawing stories. Pull the pin and see the other side.</p>
           <div class="hero__actions">
-            <a href="#pages" class="btn btn--ink" data-magnetic>See my manga →</a>
+            <a href="#chapters" class="btn btn--ink" data-magnetic>Read chapters →</a>
             <button class="pin" id="pin" type="button" data-magnetic>
               <span class="pin__ring"></span><span class="pin__label" id="pinLabel">pull the pin</span>
             </button>
@@ -81,51 +80,26 @@
     <!-- ============ TAPE ============ -->
     <div class="tape" aria-hidden="true">
       <div class="tape__track">
-        <span>SWEET ✦ かわいい ✦ AAWSHRIT ✦ MY LIFE ✦ 花 ✦ NEW PAGES ✦ 刃 ✦ PULL THE PIN ✦ </span>
-        <span>SWEET ✦ かわいい ✦ AAWSHRIT ✦ MY LIFE ✦ 花 ✦ NEW PAGES ✦ 刃 ✦ PULL THE PIN ✦ </span>
+        <span>SWEET ✦ かわいい ✦ AAWSHRIT ✦ X WHO ✦ 花 ✦ NEW CHAPTERS ✦ 刃 ✦ PULL THE PIN ✦ </span>
+        <span>SWEET ✦ かわいい ✦ AAWSHRIT ✦ X WHO ✦ 花 ✦ NEW CHAPTERS ✦ 刃 ✦ PULL THE PIN ✦ </span>
       </div>
     </div>
 
-    <!-- ============ MY LIFE ============ -->
-    <section class="section" id="life">
+    <!-- ============ MY MANGA: chapters ============ -->
+    <section class="section section--dark" id="chapters">
       <header class="section__head reveal">
         <span class="section__num">01</span>
-        <h2 class="section__title" data-cap="ふわ">My life</h2>
-        <span class="section__jp">人生</span>
+        <h2 class="section__title" data-cap="連載">X who</h2>
+        <span class="section__jp">連載</span>
       </header>
-      <ol class="timeline reveal">
-        <li><b>Little years</b><p>Xavier Child Development Center, then Nursery, Junior KG and Senior KG at St. Xavier's, Ratan Nagar.</p></li>
-        <li><b>Standards 1 to 10</b><p>St. Xavier High School in Ratan Nagar. Ten years is a long chapter. You walk in very small and walk out with opinions.</p></li>
-        <li><b>Atal Lab</b><p>From 8th standard I was let into the Atal Lab with a borrowed Arduino and a team called ASK.</p></li>
-        <li><b>First project</b><p>A smart dustbin. It wasn't perfect, but it worked, and seeing my code move a real box was the best feeling.</p></li>
-        <li><b>Now</b><p>I code because I love when something that refused to run finally does. And I'm starting to draw my own manga.</p></li>
-      </ol>
-    </section>
-
-    <!-- ============ MY MANGA (slides) ============ -->
-    <section class="section section--dark" id="pages">
-      <header class="section__head reveal">
-        <span class="section__num">02</span>
-        <h2 class="section__title" data-cap="ページ">My manga</h2>
-        <span class="section__jp">漫画</span>
-      </header>
-      <div class="slides reveal">
-        <div class="slide">
-          <div class="slide__panel"><span class="slide__num" id="slideNum">1 / 3</span></div>
-          <p class="slide__caption" id="slideCap"></p>
-        </div>
-        <div class="slides__nav">
-          <button type="button" id="prev" aria-label="Previous page">← prev</button>
-          <div class="dots" id="dots"></div>
-          <button type="button" id="next" aria-label="Next page">next →</button>
-        </div>
-      </div>
+      <p class="chapters__intro reveal">My manga, one chapter at a time. Newest first.</p>
+      <div class="chapters" id="chapterGrid"></div>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about">
       <header class="section__head reveal">
-        <span class="section__num">03</span>
+        <span class="section__num">02</span>
         <h2 class="section__title" data-cap="シーン">About</h2>
         <span class="section__jp">私</span>
       </header>

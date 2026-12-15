@@ -1,11 +1,10 @@
 /* Osaragi page. Standalone: does not use the Reze site's scripts.
-   To add a manga page, add an object to SLIDES below. */
+   To add a chapter, add an object to CHAPTERS below. */
 (() => {
-  /* ---------- your manga pages (edit these) ---------- */
-  const SLIDES = [
-    { caption: "Page 1: the opening panel. Art coming soon." },
-    { caption: "Page 2: a quiet moment in the classroom." },
-    { caption: "Page 3: the first fight. Work in progress." },
+  /* ---------- your chapters (edit these). Newest first. ---------- */
+  const CHAPTERS = [
+    { no: 1, title: "The first chapter", date: "2026-12-15", excerpt: "A short summary of this chapter goes here.", cover: "" },
+    { no: 2, title: "A quiet day", date: "2026-12-14", excerpt: "Another short summary goes here.", cover: "" },
   ];
 
   const $ = s => document.querySelector(s);
@@ -80,27 +79,18 @@
     setTimeout(() => setMode(next), reduce ? 0 : 350);
   });
 
-  /* ---------- manga pages ---------- */
-  let i = 0;
-  const dots = $("#dots");
-  SLIDES.forEach((_, n) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", `Page ${n + 1}`);
-    b.addEventListener("click", () => show(n));
-    dots.appendChild(b);
-  });
-
-  function show(n) {
-    i = (n + SLIDES.length) % SLIDES.length;
-    $("#slideNum").textContent = `${i + 1} / ${SLIDES.length}`;
-    $("#slideCap").textContent = SLIDES[i].caption;
-    [...dots.children].forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
-  }
-
-  $("#prev").addEventListener("click", () => show(i - 1));
-  $("#next").addEventListener("click", () => show(i + 1));
-  show(0);
+  /* ---------- chapters ---------- */
+  const grid = $("#chapterGrid");
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  grid.innerHTML = CHAPTERS.map(c => `
+    <article class="chapter-card reveal">
+      <div class="chapter-card__cover">${c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy">` : `<span>${String(c.no).padStart(2, "0")}</span>`}</div>
+      <div class="chapter-card__body">
+        <p class="chapter-card__meta">Chapter ${c.no} · ${esc(c.date)}</p>
+        <h3>${esc(c.title)}</h3>
+        <p>${esc(c.excerpt)}</p>
+      </div>
+    </article>`).join("");
 
   /* ---------- scroll reveal (same as the home page) ---------- */
   const io = new IntersectionObserver(entries => {
