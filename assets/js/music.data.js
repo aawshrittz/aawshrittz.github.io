@@ -115,7 +115,12 @@ window.MUSIC = {
     {"id":"levels","title":"Levels","artist":"Avicii","album":"","videoId":"_ovdm2yX4MA","official":true,"thumbnail":"https://i.ytimg.com/vi/_ovdm2yX4MA/mqdefault.jpg","playlists":["rave-exe"],"anime":""},
     {"id":"stereo-love","title":"Stereo Love","artist":"Edward Maya & Vika Jigulina","album":"","videoId":"p-Z3YrHJ1sU","official":true,"thumbnail":"https://i.ytimg.com/vi/p-Z3YrHJ1sU/mqdefault.jpg","playlists":["rave-exe"],"anime":""},
     {"id":"caramelldansen","title":"Caramelldansen","artist":"Caramella Girls","album":"","videoId":"6-8E4Nirh9s","official":true,"thumbnail":"https://i.ytimg.com/vi/6-8E4Nirh9s/mqdefault.jpg","playlists":["rave-exe"],"anime":""},
-    {"id":"axel-f","title":"Axel F","artist":"Crazy Frog","album":"","videoId":"k85mRPqvMbE","official":true,"thumbnail":"https://i.ytimg.com/vi/k85mRPqvMbE/mqdefault.jpg","playlists":["rave-exe"],"anime":""}
+    {"id":"axel-f","title":"Axel F","artist":"Crazy Frog","album":"","videoId":"k85mRPqvMbE","official":true,"thumbnail":"https://i.ytimg.com/vi/k85mRPqvMbE/mqdefault.jpg","playlists":["rave-exe"],"anime":""},
+    {"id": "sun-will-never-settle", "title": "The Sun Will Never Settle", "artist": "Kingfishr", "album": "", "videoId": "j9W5YnrtGlc", "official": true, "thumbnail": "https://i.ytimg.com/vi/j9W5YnrtGlc/mqdefault.jpg", "playlists": ["for-aishal"], "anime": ""},
+    {"id": "double-take", "title": "Double Take", "artist": "Dhruv", "album": "", "videoId": "uQiF1yOnzDg", "official": true, "thumbnail": "https://i.ytimg.com/vi/uQiF1yOnzDg/mqdefault.jpg", "playlists": ["for-aishal"], "anime": ""},
+    {"id": "the-pool", "title": "The Pool", "artist": "Stephen Sanchez", "album": "", "videoId": "xx-Xqmmzlk4", "official": true, "thumbnail": "https://i.ytimg.com/vi/xx-Xqmmzlk4/mqdefault.jpg", "playlists": ["for-aishal"], "anime": ""},
+    {"id": "heaven-is-a-place-on-earth", "title": "Heaven Is a Place on Earth", "artist": "Belinda Carlisle", "album": "", "videoId": "NOGEyBeoBGM", "official": true, "thumbnail": "https://i.ytimg.com/vi/NOGEyBeoBGM/mqdefault.jpg", "playlists": ["for-aishal"], "anime": ""},
+    {"id": "somewhere-only-we-know", "title": "Somewhere Only We Know", "artist": "Keane", "album": "", "videoId": "Oextk-If8HQ", "official": true, "thumbnail": "https://i.ytimg.com/vi/Oextk-If8HQ/mqdefault.jpg", "playlists": ["for-aishal"], "anime": ""}
   ],
   playlists: [
     {
@@ -193,6 +198,27 @@ window.MUSIC = {
           "title": "",
           "jp": "",
           "tracks": [ "daddy-dj", "all-i-ever-wanted", "dota", "krushsexx-1", "krushsexx-2", "better-off-alone", "blue", "sandstorm", "boom-boom", "castles-in-the-sky", "everytime-we-touch", "now-youre-gone", "around-the-world", "what-is-love", "rhythm-is-a-dancer", "freed-from-desire", "children", "the-nights", "levels", "stereo-love", "caramelldansen", "axel-f" ]
+        }
+      ]
+    },
+    {
+      "id": "for-aishal",
+      "code": "05",
+      "title": "FOR AISHAL",
+      "jp": "アイシャルへ",
+      "blurb": "Songs for my friend Aishal.",
+      "collections": [
+        {
+          "id": "main",
+          "title": "",
+          "jp": "",
+          "tracks": [
+            "sun-will-never-settle",
+            "double-take",
+            "the-pool",
+            "heaven-is-a-place-on-earth",
+            "somewhere-only-we-know"
+          ]
         }
       ]
     }

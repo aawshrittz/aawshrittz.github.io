@@ -135,3 +135,17 @@
   .animate .block { opacity: 1; clip-path: none; }
   .is-playing .eq i, .is-playing .song.current .song__eq i, .dot { animation: none; }
 }
+
+/* "For Aishal": falling hearts replace the snow while her playlist plays */
+#heartRain { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; display: none; }
+body.hearts-on #heartRain { display: block; }
+body.hearts-on .snow { display: none; }
+.heart-drop {
+  position: absolute; top: -40px; color: #ff6fa5; opacity: .85;
+  animation: heart-fall linear infinite;
+}
+@keyframes heart-fall {
+  0% { transform: translateY(0) rotate(0); }
+  100% { transform: translateY(115vh) rotate(25deg); }
+}
+@media (prefers-reduced-motion: reduce) { #heartRain { display: none !important; } }

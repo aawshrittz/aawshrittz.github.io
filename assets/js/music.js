@@ -96,6 +96,28 @@
   function setPlaying(on) {
     document.body.classList.toggle("is-playing", on);
     document.querySelectorAll('#play, [data-do="play"]').forEach(b => b.setAttribute("aria-label", on ? "Pause" : "Play"));
+    // the "For Aishal" playlist swaps the snow for falling hearts
+    const hearts = !!on && queueList?.id === "for-aishal";
+    document.body.classList.toggle("hearts-on", hearts);
+    if (hearts) ensureHearts();
+  }
+
+  function ensureHearts() {
+    if (document.getElementById("heartRain")) return;
+    const box = document.createElement("div");
+    box.id = "heartRain";
+    box.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement("span");
+      h.className = "heart-drop";
+      h.textContent = i % 3 === 0 ? "♡" : "♥";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = (12 + Math.random() * 16) + "px";
+      h.style.animationDuration = (7 + Math.random() * 7) + "s";
+      h.style.animationDelay = (-Math.random() * 12) + "s";
+      box.appendChild(h);
+    }
+    document.body.appendChild(box);
   }
 
   function progress() {
@@ -325,4 +347,11 @@
     }), { threshold: .1 });
     blocks.forEach(b => io.observe(b));
   }
+
+  /* pause when the tab is hidden or the page is left, so the music doesn't keep going */
+  const pauseWhenLeaving = () => {
+    if (ready && player && player.pauseVideo) { wanted = false; player.pauseVideo(); }
+  };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pauseWhenLeaving(); });
+  addEventListener("pagehide", pauseWhenLeaving);
 })();
