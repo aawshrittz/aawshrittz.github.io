@@ -120,9 +120,18 @@
     document.body.appendChild(box);
   }
 
+  /* remember where the listener is: playlist, song and time, so the next visit picks up there */
+  const RESUME_KEY = "music-resume";
+  function saveResume() {
+    if (!ready || loaded === null) return;
+    const at = Math.floor(player.getCurrentTime?.() || 0);
+    store.set(RESUME_KEY, JSON.stringify({ list: queueList.id, index, time: at }));
+  }
+
   function progress() {
     if (!ready || loaded === null) return;
     const all = player.getDuration?.() || 0, at = player.getCurrentTime?.() || 0;
+    saveResume();
     $("seek").disabled = !all;
     $("timeAll").textContent = all ? time(all) : "--:--";
     if (!seeking) {
@@ -130,6 +139,16 @@
       $("timeNow").textContent = time(at);
     }
     $("dockBar").style.width = all ? `${Math.min(100, at / all * 100)}%` : "0";
+  }
+
+  function restoreResume() {
+    let r = null;
+    try { r = JSON.parse(store.get(RESUME_KEY) || "null"); } catch { r = null; }
+    const list = r && listById(r.list);
+    if (!list || !tracksOf(list)[r.index]) return null;
+    queueList = list; viewing = list; index = r.index;
+    order = [];
+    return { time: Math.max(0, Number(r.time) || 0) };
   }
 
   /* ---------- playback ---------- */
@@ -236,7 +255,21 @@
           player.setVolume(volume);
           if (muted) player.mute();
           if (pending) { pending = false; load(wanted); }
-          else if (loaded === null) { showSong(); status("STANDBY · SELECT A TRACK"); loaded = current().id; player.cueVideoById(current().videoId); mark(); }
+          else if (loaded === null) {
+            const saved = restoreResume();
+            showSong();
+            if (saved) {
+              status("READY · TAP PLAY TO CONTINUE");
+              loaded = current().id;
+              player.cueVideoById({ videoId: current().videoId, startSeconds: saved.time });
+              renderShelves(); renderPlaylist();
+            } else {
+              status("STANDBY · SELECT A TRACK");
+              loaded = current().id;
+              player.cueVideoById(current().videoId);
+            }
+            mark();
+          }
         },
         onStateChange: onState,
         onError,
@@ -347,6 +380,9 @@
     }), { threshold: .1 });
     blocks.forEach(b => io.observe(b));
   }
+
+  addEventListener("pagehide", saveResume);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) saveResume(); });
 
   /* ---------- sections over the music page ----------
      Chapters, Friends and Story open in a layer on top of this page. This page is
