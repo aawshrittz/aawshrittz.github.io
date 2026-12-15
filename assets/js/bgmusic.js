@@ -1,12 +1,13 @@
 /* Background music for the Chapters, Friends and Story pages.
-   7pm to 8am: the Harvey mashup. The rest of the day: mk4.
+   White Reze (paper theme): the Harvey mashup. Bomb Devil (night theme, after the pin): mk4.
    The Music page has its own player, so this does not run there (or in its layer). */
 (() => {
   if (window.top !== window) return;
 
-  const hour = new Date().getHours();
-  const night = hour >= 19 || hour < 8;
-  const audio = new Audio(night ? "assets/audio/harvey-mashup.mp3" : "assets/audio/mk4.m4a");
+  const TRACKS = { paper: "assets/audio/harvey-mashup.mp3", night: "assets/audio/mk4.m4a" };
+  const trackFor = () => TRACKS[document.documentElement.dataset.theme === "night" ? "night" : "paper"];
+  let current = trackFor();
+  const audio = new Audio(current);
   audio.loop = true;
   audio.volume = 0.35;
   audio.preload = "auto";
@@ -40,6 +41,15 @@
     set(muted);
     if (muted) audio.pause(); else start();
     label();
+  });
+
+  // The theme follows Reze: white Reze and the Bomb Devil have different songs.
+  document.addEventListener("themechange", () => {
+    const next = trackFor();
+    if (next === current) return;
+    current = next;
+    audio.src = next;
+    start();
   });
 
   // Browsers only let audio start after the visitor has touched the page, so wait for that.

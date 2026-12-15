@@ -392,9 +392,11 @@
     stageName.textContent = name;
     stageFrame.src = href;
     stage.hidden = false;
+    document.body.classList.add("stage-open");
   }
   function closeStage() {
     stage.hidden = true;
+    document.body.classList.remove("stage-open");
     stageFrame.src = "about:blank";
   }
   // The logo links to the home page too, so it opens in the layer rather than reloading this page.
