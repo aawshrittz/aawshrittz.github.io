@@ -38,7 +38,7 @@
   document.body.append(btn);
 
   const wanted = () => !muted && !away && !musicOn;
-  const start = () => { if (wanted()) audio.play().catch(() => {}); };
+  const start = () => { if (wanted() && audio.paused) audio.play().catch(() => {}); };
   btn.addEventListener("click", () => {
     muted = !muted;
     set(muted);
@@ -58,7 +58,8 @@
     start();
   });
 
-  // Browsers only let audio start after the visitor has touched the page, so wait for that.
-  ["pointerdown", "keydown", "touchstart"].forEach(t => addEventListener(t, start, { once: true, passive: true }));
+  // Phones only let audio start after a tap that counts as a click (pointerup, click, touchend), not a touch start.
+  // Keep trying on each of those until the song is playing.
+  ["pointerup", "click", "keydown", "touchend"].forEach(t => addEventListener(t, start, { passive: true }));
   start();
 })();
