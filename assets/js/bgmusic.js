@@ -1,6 +1,6 @@
 /* Background music for the Chapters, Friends and Story pages.
    White Reze (paper theme): the Harvey mashup. Bomb Devil (night theme, after the pin): mk4.
-   The Music page has its own player, so this does not run there (or in its layer). */
+   It stays quiet on the Music page and while the Music player is playing. */
 (() => {
   if (window.top !== window) return;
 
@@ -8,6 +8,8 @@
   const trackFor = () => TRACKS[document.documentElement.dataset.theme === "night" ? "night" : "paper"];
   let current = trackFor();
   const audio = new Audio(current);
+  let away = document.querySelector('.pane[data-pane="music"]:not([hidden])') !== null; // on the Music page
+  let musicOn = false;                                                                    // the Music player is playing
   audio.loop = true;
   audio.volume = 0.35;
   audio.preload = "auto";
@@ -35,13 +37,17 @@
   label();
   document.body.append(btn);
 
-  const start = () => { if (!muted) audio.play().catch(() => {}); };
+  const wanted = () => !muted && !away && !musicOn;
+  const start = () => { if (wanted()) audio.play().catch(() => {}); };
   btn.addEventListener("click", () => {
     muted = !muted;
     set(muted);
     if (muted) audio.pause(); else start();
     label();
   });
+
+  document.addEventListener("panechange", e => { away = e.detail === "music"; if (away) audio.pause(); else start(); });
+  document.addEventListener("musicplaying", e => { musicOn = e.detail; if (musicOn) audio.pause(); else start(); });
 
   // The theme follows Reze: white Reze and the Bomb Devil have different songs.
   document.addEventListener("themechange", () => {

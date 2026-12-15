@@ -218,6 +218,7 @@
   };
 
   function onState({ data: state }) {
+    document.dispatchEvent(new CustomEvent("musicplaying", { detail: state === 1 }));
     if (state === 1) { failures = 0; clearTimeout(tapTimer); setPlaying(true); status("SIGNAL LOCKED · PLAYING"); }
     else if (state === 2) { setPlaying(false); status("PAUSED"); }
     else if (state === 3) status("BUFFERING…");
@@ -383,32 +384,4 @@
 
   addEventListener("pagehide", saveResume);
   document.addEventListener("visibilitychange", () => { if (document.hidden) saveResume(); });
-
-  /* ---------- sections over the music page ----------
-     Chapters, Friends and Story open in a layer on top of this page. This page is
-     never reloaded, so the player keeps going. Closing the layer just hides it. */
-  const stage = $("stage"), stageFrame = $("stageFrame"), stageName = $("stageName");
-  function openStage(href, name) {
-    stageName.textContent = name;
-    stageFrame.src = href;
-    stage.hidden = false;
-    document.body.classList.add("stage-open");
-  }
-  function closeStage() {
-    stage.hidden = true;
-    document.body.classList.remove("stage-open");
-    stageFrame.src = "about:blank";
-  }
-  // The logo links to the home page too, so it opens in the layer rather than reloading this page.
-  document.querySelectorAll(".nav__links a, .nav__logo").forEach(a => {
-    if (a.getAttribute("aria-current") === "page") return;
-    a.addEventListener("click", e => {
-      e.preventDefault();
-      openStage(a.getAttribute("href"), a.classList.contains("nav__logo") ? "Home" : a.textContent.trim());
-    });
-  });
-  $("stageClose").addEventListener("click", closeStage);
-  addEventListener("message", e => {
-    if (e.origin === location.origin && e.data === "stage:close") closeStage();
-  });
 })();

@@ -60,8 +60,8 @@
   };
   const nav = performance.getEntriesByType?.("navigation")[0];
   const replay = nav && (nav.type === "reload" || nav.type === "back_forward");
-  if (reduce || replay) {
-    intro.classList.add("done");
+  if (!intro || reduce || replay) {
+    intro?.classList.add("done");
     startPage();
   } else {
     document.body.classList.add("loading");

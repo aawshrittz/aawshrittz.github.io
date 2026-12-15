@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=Bangers&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/friends.css">
   <link rel="stylesheet" href="assets/css/music.css">
   <link rel="stylesheet" href="assets/css/manga.css">
   <link rel="stylesheet" href="assets/css/christmas.css">
@@ -20,6 +21,7 @@
 </head>
 <body class="music-page">
   <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor"></div>
 
   <header class="nav">
     <a href="./" class="nav__logo">
@@ -36,6 +38,7 @@
     </nav>
   </header>
 
+  <div class="pane" data-pane="music">
   <main class="deck">
     <header class="deck__head">
       <div class="hazard" aria-hidden="true"></div>
@@ -92,17 +95,18 @@
   </main>
 
   <!-- Sections open here over the music page, so the player keeps playing -->
-  <div class="stage" id="stage" hidden>
-    <div class="stage__bar">
-      <span id="stageName">Section</span>
-      <button type="button" class="stage__close" id="stageClose">✕ back to music</button>
-    </div>
-    <iframe id="stageFrame" title="Section" src="about:blank"></iframe>
+
+  <footer class="footer">
+    <p class="sys">END OF ARCHIVE</p>
+    <small>© <span id="year2"></span> Aawshrit · No audio is hosted here. Songs stream through YouTube's embedded player.</small>
+  </footer>
   </div>
+
+  <div class="sfx-layer" id="sfxLayer" aria-hidden="true"></div>
 
   <div class="dock" id="dock" hidden>
     <div class="dock__progress"><i id="dockBar"></i></div>
-    <a href="#now" class="dock__track">
+    <a href="music.html#now" class="dock__track">
       <img id="dockArt" alt="">
       <span><b id="dockTitle"></b><small id="dockArtist"></small></span>
     </a>
@@ -113,13 +117,10 @@
     </div>
   </div>
 
-  <footer class="footer">
-    <p class="sys">END OF ARCHIVE</p>
-    <small>© <span id="year2"></span> Aawshrit · No audio is hosted here. Songs stream through YouTube's embedded player.</small>
-  </footer>
-
   <script src="assets/js/common.js"></script>
   <script src="assets/js/manga.js"></script>
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/bgmusic.js"></script>
   <script src="assets/js/music.data.js"></script>
   <script src="assets/js/music.js"></script>
   <script src="assets/js/christmas.js"></script>

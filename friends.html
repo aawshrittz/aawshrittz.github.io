@@ -15,11 +15,13 @@
   <link rel="stylesheet" href="assets/css/christmas.css">
   <link rel="stylesheet" href="assets/css/features.css">
   <link rel="stylesheet" href="assets/css/friends.css">
+  <link rel="stylesheet" href="assets/css/music.css">
   <link rel="stylesheet" href="assets/css/manga.css">
   <link rel="stylesheet" href="assets/css/pet.css">
 </head>
 <body class="friends-page">
   <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor"></div>
 
   <header class="nav">
     <a href="./" class="nav__logo">
@@ -35,6 +37,7 @@
     </nav>
   </header>
 
+  <div class="pane" data-pane="friends">
   <main class="friends">
     <header class="friends__head">
       <p class="eyebrow">SIDE CHARACTERS? NEVER. <span lang="ja">脇役じゃない</span></p>
@@ -60,10 +63,27 @@
       <div class="meet__links" id="meetLinks"></div>
     </div>
   </dialog>
+  </div>
+
+  <div class="sfx-layer" id="sfxLayer" aria-hidden="true"></div>
+
+  <div class="dock" id="dock" hidden>
+    <div class="dock__progress"><i id="dockBar"></i></div>
+    <a href="music.html#now" class="dock__track">
+      <img id="dockArt" alt="">
+      <span><b id="dockTitle"></b><small id="dockArtist"></small></span>
+    </a>
+    <div class="ctrl ctrl--dock">
+      <button type="button" data-do="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" data-do="play" class="ctrl__play" aria-label="Play"><svg viewBox="0 0 24 24"><path class="i-play" d="M7 4l13 8-13 8z"/><path class="i-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+      <button type="button" data-do="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+    </div>
+  </div>
 
   <script src="assets/js/christmas.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="assets/js/manga.js"></script>
+  <script src="assets/js/router.js"></script>
   <script src="assets/js/anime.js"></script>
   <script src="assets/js/friends.data.js"></script>
   <script src="assets/js/friends.js"></script>
