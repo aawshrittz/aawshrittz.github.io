@@ -114,3 +114,36 @@ body[data-mode="killer"] .girl--killer { display: block; }
 
 /* keep the portrait at its own proportions on every screen */
 .about__img img { height: auto; }
+
+/* ---------- companion: Osaragi, living at the bottom right ---------- */
+.companion {
+  position: fixed; right: clamp(4px, 1.5vw, 24px); bottom: 0; z-index: 4;
+  width: clamp(104px, 14vw, 180px); pointer-events: none;
+}
+.companion img {
+  display: block; width: 100%; height: auto; object-fit: contain;
+  transform-origin: 50% 100%;
+  animation: breathe 4.2s ease-in-out infinite;
+  transition: opacity .18s ease;
+  filter: drop-shadow(3px 4px 0 rgba(59, 26, 46, .22));
+}
+body[data-mode="killer"] .companion img {
+  animation: breathe-sharp 2.8s ease-in-out infinite;
+  filter: drop-shadow(3px 4px 0 rgba(255, 46, 91, .35));
+}
+.companion img.swap { opacity: .15; }
+/* the body breathes from the feet; nothing rotates */
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, 1.018); }
+}
+@keyframes breathe-sharp {
+  0%, 100% { transform: scale(1, 1) translateY(0); }
+  50% { transform: scale(1.006, 1.01) translateY(-2px); }
+}
+@media (max-width: 600px) {
+  .companion { right: 0; width: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .companion img { animation: none; }
+}
