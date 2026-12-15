@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask AI — Aawshrit</title>
+  <meta name="description" content="Ask the AI helper on Aawshrit's site.">
+  <meta name="theme-color" content="#f4efe6">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "paper"; } catch (e) {}</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='56' r='34' fill='%23111'/><rect x='44' y='10' width='12' height='16' fill='%23111'/><circle cx='50' cy='8' r='6' fill='none' stroke='%23e4002b' stroke-width='4'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/chat.css">
+</head>
+<body class="chat-page">
+  <header class="chat__top">
+    <a href="index.html" class="chat__back" aria-label="Back">‹</a>
+    <div class="chat__who"><b>Ask AI</b><small id="aiStatus">ready</small></div>
+  </header>
+  <p class="chat__note">AI can be wrong. Don't share personal details.</p>
+  <main class="chat__log" id="log" aria-live="polite">
+    <div class="msg"><small>AI</small><p>Hi! Ask me anything.</p></div>
+  </main>
+  <form class="chat__bar" id="form" autocomplete="off">
+    <input id="text" maxlength="500" placeholder="Ask something" aria-label="Ask something">
+    <button type="submit">Send</button>
+  </form>
+  <script src="assets/js/ai.config.js"></script>
+  <script src="assets/js/ai-chat.js"></script>
+</body>
+</html>

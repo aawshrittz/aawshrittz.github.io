@@ -1,0 +1,38 @@
+/* Chat page: a WhatsApp-style layout that fits the site's paper and night colours. */
+html, body.chat-page { height: 100%; }
+.chat-page {
+  margin: 0; display: flex; flex-direction: column; height: 100dvh; height: 100vh;
+  background: var(--paper); color: var(--ink); font-family: "Zen Maru Gothic", "Space Grotesk", system-ui, sans-serif;
+}
+.chat__top {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  background: var(--ink); color: var(--paper); border-bottom: 3px solid var(--red);
+}
+.chat__back { color: inherit; text-decoration: none; font-size: 30px; line-height: 1; padding: 0 6px; }
+.chat__who { flex: 1; display: flex; flex-direction: column; }
+.chat__who b { font-size: 18px; }
+.chat__who small { font-size: 12px; opacity: .75; }
+.chat__rename { font: inherit; font-size: 12px; padding: 6px 10px; border: 2px solid var(--paper); background: transparent; color: inherit; border-radius: 999px; cursor: pointer; }
+.chat__note { margin: 0; padding: 8px 14px; font-size: 12px; text-align: center; background: var(--paper-2); color: var(--ink-soft); }
+.chat__log {
+  flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+  background-image: radial-gradient(rgba(255, 143, 184, .14) 1.5px, transparent 2px); background-size: 22px 22px;
+}
+.chat__empty { margin: auto; color: var(--ink-soft); }
+.msg {
+  max-width: 78%; align-self: flex-start; padding: 8px 12px; border-radius: 14px 14px 14px 4px;
+  background: var(--bubble); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+}
+.msg--me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: var(--pink-2, #ffd1e3); }
+.msg small { display: block; font-size: 12px; font-weight: 700; color: var(--red); }
+.msg p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+.msg time { display: block; text-align: right; font-size: 11px; color: var(--ink-soft); }
+.chat__bar { display: flex; gap: 8px; padding: 10px; background: var(--paper-2); border-top: 3px solid var(--ink); }
+.chat__bar input {
+  flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 10px 14px; border: 2px solid var(--ink);
+  border-radius: 999px; background: var(--bubble); color: var(--ink);
+}
+.chat__bar button {
+  font: inherit; font-weight: 700; padding: 0 18px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--red); color: #fff; cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
+}
