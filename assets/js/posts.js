@@ -5,32 +5,6 @@
 ------------------------------------------------------------------- */
 window.POSTS = [
   {
-    id: "aishal-edits-detox",
-    title: "Aishal Quit Instagram for Her Studies. The Edits App Did Not Get the Memo.",
-    date: "2026-12-15",
-    tag: "life",
-    tags: ["Friends", "Funny", "Reels"],
-    cover: "assets/img/friends/aishal.jpg",
-    excerpt: "Aishal disabled her Instagram to focus on studies. Then she found the Edits app, forgot to change her clothes, and discovered that ten minutes of scrolling is never ten minutes.",
-    body: `
-      <p>Aishal disabled her Instagram for her studies. Very responsible. Very mature. Her plan was simple: study hard, stay focused, and stop scrolling.</p>
-
-      <h3>Plot twist</h3>
-      <p>She didn't stop scrolling. She just changed apps. Now her thumb is on the Edits app, going through reel after reel of edits, one after another, like it's homework she has to finish.</p>
-
-      <h3>She came to school and forgot to change her clothes</h3>
-      <p>This is where it gets worse. She comes to school in the morning, and somewhere between the first edit and the tenth, she forgets she was supposed to change. Her plan was to get ready. Her thumb had other plans.</p>
-      <p>I'm not saying the edits are the reason. I'm only saying nobody has ever seen an edit and a wardrobe change happen in the same minute.</p>
-
-      <h3>Time is an illusion</h3>
-      <p>"Just ten minutes," she says. It is always ten minutes. Then the clock says it's lunch, and she has a new favourite edit.</p>
-
-      <h3>Is there a cure?</h3>
-      <p>Probably not. My best advice: study with the phone in another room. If you're Aishal, study with the phone in your hand, enjoy the edits, and get dressed first. Please.</p>
-      <p>Love you, Aishal. Now go change your clothes.</p>
-    `,
-  },
-  {
     id: "atal-lab-journey",
     title: "My Atal Lab Journey: From a Borrowed Arduino to a Science Exhibition Win",
     date: "2026-12-14",
