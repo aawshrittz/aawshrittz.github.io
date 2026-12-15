@@ -35,6 +35,28 @@ body[data-mode="killer"] .petal { opacity: 0; }
 /* ---------- the girl: two drawings, swapped by the pin ---------- */
 .girl { position: absolute; left: 50%; bottom: 0; height: 92%; width: auto; transform: translateX(-50%); z-index: 2; }
 .girl--killer { display: none; }
+.girl { transform-origin: 50% 100%; animation: girl-idle 3.6s ease-in-out infinite; }
+@keyframes girl-idle {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(0); }
+  25% { transform: translateX(-50%) translateY(-8px) rotate(-.6deg); }
+  50% { transform: translateX(-50%) translateY(-3px) rotate(0); }
+  75% { transform: translateX(-50%) translateY(-9px) rotate(.6deg); }
+}
+/* the sharp side stands still and watches */
+body[data-mode="killer"] .girl--killer { animation: girl-watch 5s ease-in-out infinite; }
+@keyframes girl-watch {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-3px); }
+}
+/* a twitch each time she changes */
+body.girl-flip .girl { animation: girl-flip .5s var(--ease); }
+@keyframes girl-flip {
+  0% { transform: translateX(-50%) scale(1); }
+  30% { transform: translateX(-50%) scale(.94) rotate(-3deg); }
+  60% { transform: translateX(-50%) scale(1.03) rotate(2deg); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .girl, body[data-mode="killer"] .girl--killer { animation: none; } }
 body[data-mode="killer"] .girl--cute { display: none; }
 body[data-mode="killer"] .girl--killer { display: block; }
 

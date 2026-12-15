@@ -70,6 +70,11 @@
       void slash.offsetWidth;
       slash.classList.add("is-on");
     }
+    if (!reduce) {
+      body.classList.remove("girl-flip");
+      void body.offsetWidth; // restart the twitch
+      body.classList.add("girl-flip");
+    }
     setTimeout(() => setMode(next), reduce ? 0 : 350);
   });
 
