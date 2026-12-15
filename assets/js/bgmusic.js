@@ -5,7 +5,11 @@
   if (window.top !== window) return;
 
   const TRACKS = { paper: "assets/audio/harvey-mashup.mp3", night: "assets/audio/mk4.m4a" };
-  const trackFor = () => TRACKS[document.documentElement.dataset.theme === "night" ? "night" : "paper"];
+  // The Osaragi page has its own pin: killer mode is the dark song. Elsewhere the site theme decides.
+  const isDark = () => document.body.dataset.mode
+    ? document.body.dataset.mode === "killer"
+    : document.documentElement.dataset.theme === "night";
+  const trackFor = () => TRACKS[isDark() ? "night" : "paper"];
   let current = trackFor();
   const audio = new Audio(current);
   let away = document.querySelector('.pane[data-pane="music"]:not([hidden])') !== null; // on the Music page
@@ -55,13 +59,15 @@
   document.addEventListener("musicplaying", e => { musicOn = e.detail; if (musicOn) audio.pause(); else start(); });
 
   // The theme follows Reze: white Reze and the Bomb Devil have different songs.
-  document.addEventListener("themechange", () => {
+  const sync = () => {
     const next = trackFor();
     if (next === current) return;
     current = next;
     audio.src = next;
     start();
-  });
+  };
+  document.addEventListener("themechange", sync);
+  if (document.body) new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["data-mode"] });
 
   // Phones only let audio start after a tap that counts as a click (pointerup, click, touchend), not a touch start.
   // Keep trying on each of those until the song is playing.
