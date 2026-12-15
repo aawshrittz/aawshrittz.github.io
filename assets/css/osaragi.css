@@ -42,11 +42,11 @@ body[data-mode="killer"] .petal { opacity: 0; }
   50% { transform: translateX(-50%) translateY(-3px) rotate(0); }
   75% { transform: translateX(-50%) translateY(-9px) rotate(.6deg); }
 }
-/* the sharp side stands still and watches */
-body[data-mode="killer"] .girl--killer { animation: girl-watch 5s ease-in-out infinite; }
+/* the sharp side sways slowly and leans, like she is waiting */
+body[data-mode="killer"] .girl--killer { animation: girl-watch 3s ease-in-out infinite; }
 @keyframes girl-watch {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(-3px); }
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(-1.2deg); }
+  50% { transform: translateX(-50%) translateY(-6px) rotate(1.2deg); }
 }
 /* a twitch each time she changes */
 body.girl-flip .girl { animation: girl-flip .5s var(--ease); }
