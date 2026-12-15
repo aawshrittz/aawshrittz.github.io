@@ -8,4 +8,5 @@ window.CHAT_MEMBERS = [
   { name: "Aishal", hash: "38ba031081c790aac6cffefe3a89bdab24b9fe7e96ee6f50081184e59eeac70d" },
   { name: "Piyush", hash: "789fae855ae6e46b748721ecf93a250ccb51b3b260638b24511311011fb33989" },
   { name: "Krish",  hash: "b06a6b143138934d044ad2cea35b862422703e1dbb83a7a85d1b1701071f2943" },
+  { name: "Aawshrit", hash: "d3a6ea28ac7624611ea3c45e2abdb9c9f75853947c34314ec5717a95185e421b" },
 ];
