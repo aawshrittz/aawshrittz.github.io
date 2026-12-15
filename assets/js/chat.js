@@ -1,5 +1,5 @@
 /* Osaragi page chat tab. Friends sign in with name and password (chat-members.js).
-   Messages: text, voice notes, photos, replies and emoji. Everything vanishes after 24 hours.
+   Messages: text, voice notes, photos and replies. Everything vanishes after 24 hours.
    With Supabase set in chat.config.js, everyone sees the same messages; otherwise they stay on this device. */
 (() => {
   const cfg = window.CHAT_CONFIG || {};
@@ -44,7 +44,6 @@
     $("chatSignIn").hidden = !!name;
     $("chatOut").hidden = !name;
     $("chatForm").hidden = !name;
-    if (!name) closeEmoji();
     status(name ? (LIVE ? "live" : "this device only") : "sign in to chat");
   }
 
@@ -126,7 +125,8 @@
 
   /* ---------- screen ---------- */
   function bodyOf(m) {
-    if (m.kind === "voice" && m.media_url) return `<audio controls preload="none" src="${esc(m.media_url)}"></audio>`;
+    if (m.kind === "voice" && m.media_url) return `<audio controls preload="metadata" src="${esc(m.media_url)}"></audio>
+      <a class="msg__dl" href="${esc(m.media_url)}" target="_blank" rel="noopener">open voice note</a>`;
     if (m.kind === "photo" && m.media_url) return `<img class="msg__photo" loading="lazy" src="${esc(m.media_url)}" alt="photo from ${esc(m.name)}">`;
     return "";
   }
@@ -209,26 +209,6 @@
     catch { $("chatText").value = keep; }
   });
 
-  /* ---------- emoji panel: emoji plus anime-style kaomoji ---------- */
-  const KAOMOJI = ["(｡♥‿♥｡)", "(≧▽≦)", "(•‿•)", "ヽ(>∀<☆)ノ", "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧", "٩(◕‿◕｡)۶", "(*^▽^*)", "(✿◠‿◠)", "ヾ(＠^∇^＠)ノ", "(╯✧▽✧)╯", "(⁄ ⁄•⁄ω⁄•⁄ ⁄)", "(ノ≧∀≦)ノ", "(｡•̀ᴗ-)✧", "(T_T)", "(；ω；)", "(ＴωＴ)", "＼(^o^)／", "(￣▽￣)ノ", "(｀・ω・´)", "(≧◡≦)", "˚₊· ͟͟͟͟͟͟➳❥", "✧*｡٩(ˊᗜˋ*)و✧*｡"];
-  const EMOJI = ["🌸", "🎀", "💖", "✨", "🍡", "🐱", "🌙", "🎵", "🥺", "😭", "🔥", "👀", "🫶", "🌟", "🍓", "🧸", "💌", "🎤", "🥰", "😤", "🍵", "🌈"];
-
-  function buildEmoji() {
-    const panel = $("chatEmoji");
-    panel.innerHTML = `<div class="chat__emoji-grid">${EMOJI.map(e => `<button type="button" data-ins="${e}">${e}</button>`).join("")}</div>
-      <div class="chat__emoji-grid chat__emoji-kao">${KAOMOJI.map(k => `<button type="button" data-ins="${esc(k)}">${esc(k)}</button>`).join("")}</div>`;
-  }
-  buildEmoji();
-  function closeEmoji() { $("chatEmoji").hidden = true; }
-  $("chatEmojiBtn").addEventListener("click", () => { $("chatEmoji").hidden = !$("chatEmoji").hidden; });
-  $("chatEmoji").addEventListener("click", e => {
-    const b = e.target.closest("[data-ins]");
-    if (!b) return;
-    const input = $("chatText");
-    input.value = (input.value + b.dataset.ins).slice(0, MAX_TEXT);
-    input.focus();
-  });
-
   /* ---------- photos ---------- */
   // shrink to 1280 px and JPEG so phones send quickly and the file stays small
   async function shrinkPhoto(file) {
@@ -285,6 +265,31 @@
     if (recorder && recorder.state !== "inactive") recorder.stop();
   }
 
+  // decode whatever was recorded and write 16 kHz mono 16-bit WAV (about 2 MB for a minute)
+  async function toWav(blob) {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
+    ctx.close();
+    const rate = 16000;
+    const off = new OfflineAudioContext(1, Math.ceil(decoded.duration * rate), rate);
+    const src = off.createBufferSource();
+    src.buffer = decoded;
+    src.connect(off.destination);
+    src.start();
+    const pcm = (await off.startRendering()).getChannelData(0);
+    const out = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+    const put = (o, t) => [...t].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+    put(0, "RIFF"); out.setUint32(4, 36 + pcm.length * 2, true); put(8, "WAVE"); put(12, "fmt ");
+    out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+    out.setUint32(24, rate, true); out.setUint32(28, rate * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+    put(36, "data"); out.setUint32(40, pcm.length * 2, true);
+    for (let i = 0; i < pcm.length; i++) {
+      const v = Math.max(-1, Math.min(1, pcm[i]));
+      out.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true);
+    }
+    return new Blob([out], { type: "audio/wav" });
+  }
+
   async function finishRec(stream, mime) {
     stream.getTracks().forEach(t => t.stop());
     const blob = new Blob(chunks, { type: mime });
@@ -294,8 +299,9 @@
     if (blob.size < 1000 || secs < 1) { status("too short, hold it a little longer"); return; }
     status("sending voice note…");
     try {
-      const ext = mime.includes("mp4") ? "m4a" : mime.includes("ogg") ? "ogg" : "webm";
-      const media_url = LIVE ? await uploadLive(blob, ext) : await blobToDataURL(blob);
+      // WAV plays in every browser (iPhone Safari cannot play WebM audio)
+      const wav = await toWav(blob);
+      const media_url = LIVE ? await uploadLive(wav, "wav") : await blobToDataURL(wav);
       await send({ kind: "voice", media_url });
     } catch {
       status("could not send voice note");

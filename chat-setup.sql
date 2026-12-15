@@ -44,7 +44,7 @@ alter table messages add constraint messages_text_len check (char_length(text) <
 insert into storage.buckets (id, name, public) values ('chat-media', 'chat-media', true)
   on conflict (id) do nothing;
 update storage.buckets set file_size_limit = 5242880,
-  allowed_mime_types = array['image/jpeg','image/png','image/webp','audio/webm','audio/ogg','audio/mp4','audio/mpeg']
+  allowed_mime_types = array['image/jpeg','image/png','image/webp','audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/wav']
   where id = 'chat-media';
 
 drop policy if exists "chat media read" on storage.objects;
