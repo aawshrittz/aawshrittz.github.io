@@ -30,35 +30,6 @@
     }
   }
 
-  /* ---------- companion: cycles through the poses ---------- */
-  // Normal poses (row 1) while sweet, weapon poses (row 2) after the pin.
-  // The head is not a separate layer, so the "turn" is the poses cycling.
-  const NORMAL_SEQ = [1, 2, 1, 3, 2, 1, 4, 1];
-  const WEAPON_SEQ = [1, 2, 3, 2];
-  const companion = $("#companionImg");
-  let step = 0, companionTimer = null;
-
-  function companionTick() {
-    const killer = body.dataset.mode === "killer";
-    const seq = killer ? WEAPON_SEQ : NORMAL_SEQ;
-    const n = seq[step % seq.length];
-    step++;
-    const src = `assets/img/osaragi/pose/${killer ? "weapon" : "normal"}-${n}.png`;
-    companion.classList.add("swap");
-    setTimeout(() => { companion.src = src; companion.classList.remove("swap"); }, 180);
-    companionTimer = setTimeout(companionTick, killer ? 1800 : 1500);
-  }
-  function refreshCompanion() {
-    clearTimeout(companionTimer);
-    step = 0;
-    if (reduce) {
-      companion.src = `assets/img/osaragi/pose/${body.dataset.mode === "killer" ? "weapon" : "normal"}-1.png`;
-      return;
-    }
-    companionTick();
-  }
-  refreshCompanion();
-
   /* ---------- sweet <-> sharp, switched by the pin ---------- */
   const pin = $("#pin"), pinLabel = $("#pinLabel"), slash = $("#slash");
   const TEXT = {
@@ -105,7 +76,7 @@
       // remove it after the twitch, or its one-off animation would freeze the idle loop
       setTimeout(() => body.classList.remove("girl-flip"), 600);
     }
-    setTimeout(() => { setMode(next); refreshCompanion(); }, reduce ? 0 : 350);
+    setTimeout(() => setMode(next), reduce ? 0 : 350);
   });
 
   /* ---------- chapters ---------- */
