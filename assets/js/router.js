@@ -78,6 +78,8 @@
     const key = keyOf(href);
     if (!key || key === current || busy) return;
     busy = true;
+    // If a page change stalls, fall back to a normal page load instead of ignoring every tap.
+    const watchdog = setTimeout(() => { location.href = href; }, 8000);
     try {
       if (wipe) await window.Wipe?.cover();
       let pane = paneOf(key);
@@ -97,6 +99,7 @@
       // Anything unexpected: fall back to a normal page load.
       location.href = href;
     } finally {
+      clearTimeout(watchdog);
       busy = false;
     }
   }
@@ -106,8 +109,13 @@
     const a = e.target.closest("a[href]");
     if (!a || a.target || a.hasAttribute("download")) return;
     const key = keyOf(a.href);
-    if (!key || key === current) return; // same page: hash links scroll as normal
+    if (!key) return;
     e.preventDefault();
+    if (key === current) {
+      // Already on this page: scroll instead of reloading it.
+      if (!scrollToHash(new URL(a.href, location.href).hash)) window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     go(a.href);
   });
 
