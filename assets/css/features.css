@@ -8,7 +8,6 @@
   .nav__links { width: 100%; justify-content: space-between; gap: 6px; }
   .nav__links a { font-size: 12px; letter-spacing: .04em; }
   .nav__links a:not(:first-child) { display: inline; }
-  .nav__theme { position: absolute; right: var(--pad); top: 8px; width: 34px; height: 34px; }
   .hero { padding-top: 112px; }
   .xmas .hero .lights { top: 86px; }
 }

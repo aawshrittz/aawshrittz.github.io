@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Aawshrit</title>
+    <link>https://aawshrittz.github.io/</link>
+    <description>Notes, stories and small sparks, drawn in ink.</description>
+    <language>en</language>
+    <item>
+      <title>My Atal Lab Journey: From a Borrowed Arduino to a Science Exhibition Win</title>
+      <link>https://aawshrittz.github.io/#posts</link>
+      <guid isPermaLink="false">atal-lab-journey</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How one request from a teacher, a box of Arduino parts and a team called ASK turned into four years in Atal Lab, a few projects that worked, and a science exhibition trophy.</description>
+    </item>
+    <item>
+      <title>Somewhere Between Code, Dreams and Reality</title>
+      <link>https://aawshrittz.github.io/#posts</link>
+      <guid isPermaLink="false">somewhere-between-code-and-dreams</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Class 12, NEET books, half-built code, manga ideas and a dream that points all the way to Russia. Hi, I&apos;m Aawshrit.</description>
+    </item>
+  </channel>
+</rss>

@@ -20,8 +20,9 @@
   window.Site = { setTheme, toggleTheme };
 
   paint();
-  document.getElementById("themeBtn").addEventListener("click", toggleTheme);
   document.querySelectorAll("#year, #year2").forEach(el => { el.textContent = new Date().getFullYear(); });
+  const updated = document.getElementById("updated");
+  if (updated) updated.textContent = new Date(document.lastModified).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   const nav = document.querySelector(".nav");
   const onScroll = () => nav.classList.toggle("scrolled", scrollY > 30);

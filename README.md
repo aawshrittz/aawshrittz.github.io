@@ -18,3 +18,6 @@ To remove it for good, delete both files and their two lines in `index.html`.
 ## Friends and Music
 - Friends: edit `assets/js/friends.data.js` (introductions, links, your own artwork).
 - Music: edit `assets/js/music.data.js`.
+
+## RSS feed
+After adding a post, regenerate the feed: `node scripts/make-feed.js` (writes `feed.xml`).
