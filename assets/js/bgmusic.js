@@ -30,15 +30,20 @@
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "bg-music";
+  let blocked = false; // the browser refused to start the song
   const label = () => {
-    btn.textContent = muted ? "♪ music off" : "♪ music on";
+    btn.textContent = muted ? "♪ music off" : blocked ? "♪ tap to start" : "♪ music on";
     btn.setAttribute("aria-pressed", String(!muted));
   };
   label();
   document.body.append(btn);
 
   const wanted = () => !muted && !away && !musicOn;
-  const start = () => { if (wanted() && audio.paused) audio.play().catch(() => {}); };
+  const start = () => {
+    if (!wanted() || !audio.paused) return;
+    audio.play().then(() => { blocked = false; label(); }).catch(() => { blocked = true; label(); });
+  };
+  audio.addEventListener("playing", () => { blocked = false; label(); });
   btn.addEventListener("click", () => {
     muted = !muted;
     set(muted);
