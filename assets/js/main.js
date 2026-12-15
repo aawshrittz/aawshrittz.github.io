@@ -254,6 +254,11 @@
     pop(e.clientX, e.clientY, 36 + Math.random() * 24);
   });
 
+  /* ---------- Reze and the Bomb Devil follow the theme: dark = Bomb Devil ---------- */
+  const syncBomb = () => $(".panel--char")?.classList.toggle("is-bomb", document.documentElement.dataset.theme === "night");
+  syncBomb();
+  document.addEventListener("themechange", syncBomb);
+
   /* ---------- pull the pin ---------- */
   const pin = $("#pinBtn");
   pin.addEventListener("click", () => {
@@ -274,7 +279,6 @@
         }
         pop(innerWidth / 2, innerHeight / 2, 120, "BOOM!");
       }
-      $(".panel--char").classList.toggle("is-bomb"); // Reze <-> Bomb Devil
       window.Site.toggleTheme();
     }, 700);
     setTimeout(() => { pin.classList.remove("pulled"); typeBubble(); }, 3000);
