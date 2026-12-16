@@ -201,11 +201,12 @@
     return "";
   }
 
+  let lastHtml = "";
   function render() {
     const log = $("chatLog");
     const now = Date.now();
     const shown = messages.filter(m => now - Date.parse(m.created_at) < WEEK);
-    log.innerHTML = shown.length
+    const html = shown.length
       ? shown.map(m => `<div class="msg${m.sender === me ? " msg--me" : ""}" data-id="${esc(m.id)}">
           <small>${esc(m.name)}</small>
           ${m.reply_preview ? `<blockquote class="msg__reply"><b>${esc(m.reply_name)}</b> ${esc(m.reply_preview)}</blockquote>` : ""}
@@ -214,7 +215,13 @@
           <button type="button" class="msg__reply-btn" data-reply="${esc(m.id)}" aria-label="Reply">↩</button>
         </div>`).join("")
       : `<p class="chat__empty">!! say hi</p>`;
-    log.scrollTop = log.scrollHeight;
+    // redraw only when something changed, and keep the reader's place unless they were at the bottom
+    if (html === lastHtml) return;
+    lastHtml = html;
+    const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+    const keep = log.scrollTop;
+    log.innerHTML = html;
+    log.scrollTop = atBottom ? log.scrollHeight : keep;
   }
 
   async function refresh() {

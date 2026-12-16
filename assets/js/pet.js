@@ -13,13 +13,18 @@
   const pick = arr => arr[Math.random() * arr.length | 0];
   const rand = (a, b) => a + Math.random() * (b - a);
 
-  const LINES = ["Hmph, keep up!", "Merry Christmas~", "Sync rate 100%!", "I'm not lonely, baka!", "Don't poke me!", "Ho ho… baka."];
-
-  /* for 10 minutes after each page load, everything the pet says is for Aishal */
-  const PERSONAL_MS = 10 * 60 * 1000;
-  const personalUntil = Date.now() + PERSONAL_MS;
-  const AISHAL_LINES = ["Hi Aishal, how was your day?", "Hmph, keep up, Aishal!", "Aishal, merry Christmas~", "Sync rate 100%, Aishal!", "Aishal, don't poke me!", "Aishal, I'm not lonely, baka!", "Ho ho… Aishal, baka."];
-  const nextLine = () => Date.now() < personalUntil ? pick(AISHAL_LINES) : pick(LINES);
+  // Miku-style lines, written for this site (not song lyrics)
+  const LINES = [
+    "Hi hi~ Miku here! Let's sing together ♪",
+    "Yahoo! Thanks for visiting my site~",
+    "Ready, set, sing! ♪ Ahaha~",
+    "Hehe, my teal pigtails are ready!",
+    "Don't poke me, I'm a digital idol, ne?",
+    "Peek-a-boo~ I'm right here on the page!",
+    "Sing with me, sing, sing~ ♪",
+    "Sync rate 100%! Let's go, Miku power!",
+  ];
+  const nextLine = () => pick(LINES);
 
   /* build */
   const pet = $("div", "pet");
@@ -147,10 +152,10 @@
     place();
   }, { passive: true });
 
-  /* welcome message for Aishal, shown a few seconds after the page loads */
+  /* welcome message, shown a few seconds after the page loads */
   setTimeout(() => {
     if (pet.hidden) return;
-    say.textContent = "Welcome, Aishal! How was your day? 🎀";
+    say.textContent = "Welcome to my site! Make yourself at home ♪";
     say.classList.add("is-on");
     clearTimeout(sayTimer);
     sayTimer = setTimeout(() => say.classList.remove("is-on"), 7000);
