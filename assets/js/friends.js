@@ -89,7 +89,10 @@
     $("meetArt").innerHTML = avatar(f);
     $("meetName").innerHTML = esc(f.name) + badge(f);
     $("meetTag").textContent = f.tag || "A chapter still being written";
-    $("meetIntro").textContent = f.intro || `${f.name}'s introduction is coming soon. Some pages take a while to ink.`;
+    // a blank line in intro starts a new paragraph
+    const intro = $("meetIntro");
+    intro.replaceChildren(...(f.intro || `${f.name}'s introduction is coming soon. Some pages take a while to ink.`)
+      .split(/\n\s*\n/).map(part => { const p = document.createElement("p"); p.textContent = part.trim(); return p; }));
     const links = Object.entries(f.links || {}).filter(([, url]) => /^https?:\/\//i.test(url));
     showChapters(f);
     $("meetLinks").innerHTML = links.map(([label, url]) => `<a class="btn btn--ghost" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`).join("");
