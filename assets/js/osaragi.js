@@ -97,6 +97,10 @@
   function setMode(mode) {
     const t = TEXT[mode];
     body.dataset.mode = mode;
+    // the pin also sets the site theme (sharp = night, sweet = paper), so the Reze page matches
+    const theme = mode === "killer" ? "night" : "paper";
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("theme", theme); } catch {}
     $("#heroTitle").textContent = t.title;
     $("#lede").textContent = t.lede;
     pinLabel.textContent = t.label;
