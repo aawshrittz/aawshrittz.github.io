@@ -32,10 +32,10 @@ body[data-mode="killer"] {
   100% { transform: rotate(-12deg) scaleX(1); opacity: 0; }
 }
 
-/* ---------- falling petals (sweet side only) ---------- */
+/* ---------- falling petals (both sides; dimmer on the sharp side) ---------- */
 .petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
 .petal { position: absolute; top: -40px; font-size: 18px; opacity: .85; animation: fall linear infinite; }
-body[data-mode="killer"] .petal { opacity: 0; }
+body[data-mode="killer"] .petal { opacity: .45; }  /* stay falling in the sharp side and dim, in both themes */
 @keyframes fall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(540deg); } }
 @media (prefers-reduced-motion: reduce) { .petal { display: none; } }
 
