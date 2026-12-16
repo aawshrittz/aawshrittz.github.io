@@ -1,0 +1,30 @@
+name: Check site navigation
+
+# Runs a real Chrome on the live site and taps the nav links. Start it by hand from Actions.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "page to start on, e.g. friends.html"
+        default: friends.html
+      taps:
+        description: "comma-separated nav hrefs to tap in order"
+        default: "./#posts,./#gallery,./#about,music.html,friends.html,./#about,friends.html"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright and Chrome
+        run: |
+          mkdir -p /tmp/nav && cd /tmp/nav && npm init -y >/dev/null && npm install playwright@1.47.2
+          npx playwright install --with-deps chromium
+      - name: Tap the nav links
+        env:
+          START: ${{ inputs.start }}
+          TAPS: ${{ inputs.taps }}
+        run: cp "$GITHUB_WORKSPACE/tools/nav-check.mjs" /tmp/nav/ && cd /tmp/nav && node nav-check.mjs
