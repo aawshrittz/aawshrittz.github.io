@@ -168,3 +168,18 @@ html, body.chat-page { height: 100%; }
 .pres { color: var(--ink-soft); white-space: nowrap; }
 .pres--on { color: #1f9d6b; font-weight: 700; }
 .pres--typing { color: var(--red); font-weight: 700; font-style: italic; }
+
+/* Chat tab: hidden until its nav link is tapped, then full screen */
+.chat-section:not(.is-open) { display: none; }
+.chat-section.is-open {
+  position: fixed; inset: 0; z-index: 150; margin: 0; padding: 0; background: var(--paper); overflow: hidden;
+}
+.chat-section.is-open .section__head { display: none; }
+.chat-section.is-open .chat-box {
+  height: 100%; max-width: none; border: 0; border-radius: 0; box-shadow: none;
+}
+body.chat-open { overflow: hidden; }
+.chat__close {
+  font: inherit; font-size: 18px; line-height: 1; width: 36px; height: 36px; flex: none; cursor: pointer;
+  border: 2px solid var(--paper); border-radius: 50%; background: transparent; color: inherit;
+}

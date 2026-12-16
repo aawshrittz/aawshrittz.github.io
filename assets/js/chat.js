@@ -385,6 +385,21 @@
 
   addEventListener("storage", e => { if (!LIVE && e.key === "chat-local") refresh(); });
 
+  // The chat opens full screen from the Chat tab (#chat) and closes with ✕.
+  const section = $("chat");
+  const syncFullscreen = () => {
+    const on = location.hash === "#chat";
+    section.classList.toggle("is-open", on);
+    document.body.classList.toggle("chat-open", on);
+    if (on) window.scrollTo(0, 0);
+  };
+  $("chatClose").addEventListener("click", () => {
+    history.replaceState(null, "", location.pathname + location.search);
+    syncFullscreen();
+  });
+  addEventListener("hashchange", syncFullscreen);
+  syncFullscreen();
+
   const saved = store.get("chat-user");
   setUser(saved && member(saved) ? member(saved).name : null);
   refresh();
