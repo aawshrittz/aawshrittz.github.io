@@ -50,6 +50,9 @@
   function openSignIn() {
     $("signErr").textContent = "";
     $("signPass").value = "";
+    $("signPass").type = "password";
+    $("signShow").textContent = "show";
+    $("signShow").setAttribute("aria-pressed", "false");
     $("signin").showModal();
     $("signName").focus();
   }
@@ -57,6 +60,14 @@
   $("chatSignIn").addEventListener("click", openSignIn);
   $("chatOut").addEventListener("click", () => setUser(null));
   $("signCancel").addEventListener("click", () => $("signin").close());
+  // show or hide the password while typing, so a typo is easy to spot
+  $("signShow").addEventListener("click", () => {
+    const show = $("signPass").type === "password";
+    $("signPass").type = show ? "text" : "password";
+    $("signShow").textContent = show ? "hide" : "show";
+    $("signShow").setAttribute("aria-pressed", String(show));
+    $("signPass").focus();
+  });
 
   $("signForm").addEventListener("submit", async e => {
     e.preventDefault();

@@ -90,7 +90,9 @@
     nextLine();
   }
 
-  startSpeech("cute");
+  // Start on the same side as the site theme: dark (night) opens sharp, so the song matches Reze.
+  const START = (() => { try { return localStorage.getItem("theme") === "night" ? "killer" : "cute"; } catch { return "cute"; } })();
+  setMode(START);
 
   function setMode(mode) {
     const t = TEXT[mode];

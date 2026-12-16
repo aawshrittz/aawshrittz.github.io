@@ -159,7 +159,12 @@
     <form method="dialog" class="signin__form" id="signForm">
       <h3 id="signTitle">Sign in</h3>
       <label>Name <input id="signName" maxlength="20" required autocomplete="username"></label>
-      <label>Password <input id="signPass" type="password" required autocomplete="current-password"></label>
+      <label>Password
+        <span class="signin__pass">
+          <input id="signPass" type="password" required autocomplete="current-password">
+          <button type="button" id="signShow" aria-pressed="false" aria-label="Show password">show</button>
+        </span>
+      </label>
       <p class="signin__err" id="signErr" aria-live="polite"></p>
       <div class="signin__row">
         <button type="button" id="signCancel">cancel</button>
