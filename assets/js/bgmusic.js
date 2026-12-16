@@ -28,7 +28,8 @@
     .bg-music { position: fixed; left: 12px; bottom: 12px; z-index: 65; font: 700 12px/1 var(--f-body, system-ui), sans-serif;
       color: var(--paper, #fff); background: var(--ink, #121014); border: 2px solid var(--ink, #121014);
       border-radius: 999px; padding: 7px 12px; cursor: pointer; box-shadow: 3px 3px 0 var(--red, #e4002b); }
-    .bg-music:active { transform: translate(2px, 2px); box-shadow: none; }`;
+    .bg-music:active { transform: translate(2px, 2px); box-shadow: none; }
+    .bg-music.is-tucked { opacity: 0; pointer-events: none; }`;
   document.head.append(style);
 
   const btn = document.createElement("button");
@@ -41,6 +42,13 @@
   };
   label();
   document.body.append(btn);
+
+  // On the Osaragi page the chat sits where this button floats, so hide it while the chat is on screen.
+  const chatBox = document.querySelector(".chat-box");
+  if (chatBox && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => btn.classList.toggle("is-tucked", entry.isIntersecting), { rootMargin: "0px 0px -10% 0px" })
+      .observe(chatBox);
+  }
 
   const wanted = () => !muted && !away && !musicOn;
   const start = () => {
