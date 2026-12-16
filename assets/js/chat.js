@@ -1,12 +1,14 @@
 /* Osaragi page chat tab. Friends sign in with name and password (chat-members.js).
-   Messages: text, voice notes, photos and replies. Everything vanishes after 24 hours.
+   Messages: text, voice notes, photos and replies. Everything is kept for a week.
    With Supabase set in chat.config.js, everyone sees the same messages; otherwise they stay on this device. */
 (() => {
   const cfg = window.CHAT_CONFIG || {};
   const LIVE = !!(cfg.url && cfg.anonKey);
   const TABLE = cfg.table || "messages";
   const BUCKET = "chat-media";
-  const DAY = 24 * 60 * 60 * 1000;
+  const WEEK = 7 * 24 * 60 * 60 * 1000;   // messages and photos are kept for a week
+  const ONLINE_MS = 60 * 1000;            // seen in the last minute = online
+  const TYPING_MS = 5 * 1000;             // typed in the last 5 seconds = typing
   const MAX_TEXT = 300;
   const MAX_VOICE_MS = 60000;
   const members = window.CHAT_MEMBERS || [];
@@ -40,6 +42,7 @@
   function setUser(name) {
     user = name;
     if (name) store.set("chat-user", name); else store.del("chat-user");
+    if (name && LIVE) { touchPresence(); refreshPresence(); }
     $("chatWho").textContent = name ? `hi, ${name}` : "Chat";
     $("chatSignIn").hidden = !!name;
     $("chatOut").hidden = !name;
@@ -84,7 +87,7 @@
   const SELECT = "select=id,name,text,sender,created_at,kind,media_url,reply_name,reply_preview";
 
   async function fetchLive() {
-    const since = new Date(Date.now() - DAY).toISOString();
+    const since = new Date(Date.now() - WEEK).toISOString();
     const url = `${cfg.url}/rest/v1/${TABLE}?${SELECT}&created_at=gte.${encodeURIComponent(since)}&order=created_at.asc&limit=300`;
     const res = await fetch(url, { headers: headers() });
     if (!res.ok) throw new Error(`read ${res.status}`);
@@ -99,6 +102,62 @@
     });
     if (!res.ok) throw new Error(`post ${res.status}`);
   }
+
+  /* ---------- presence: who is online, typing, or last seen ---------- */
+  async function touchPresence(extra = {}) {
+    if (!LIVE || !user) return;
+    try {
+      await fetch(`${cfg.url}/rest/v1/presence?on_conflict=name`, {
+        method: "POST",
+        headers: { ...headers(), "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({ name: user, last_seen: new Date().toISOString(), ...extra }),
+      });
+    } catch {}
+  }
+
+  async function fetchPresence() {
+    const res = await fetch(`${cfg.url}/rest/v1/presence?select=name,last_seen,typing_at`, { headers: headers() });
+    if (!res.ok) throw new Error(`presence ${res.status}`);
+    return res.json();
+  }
+
+  function ago(ms) {
+    const m = Math.round(ms / 60000);
+    if (m < 60) return `${Math.max(m, 1)} min ago`;
+    const h = Math.round(m / 60);
+    if (h < 24) return `${h} h ago`;
+    return `${Math.round(h / 24)} d ago`;
+  }
+
+  let presence = [];
+  function renderPresence() {
+    const el = $("chatPresence");
+    if (!user || !LIVE) { el.hidden = true; return; }
+    const now = Date.now();
+    const byName = Object.fromEntries(presence.map(p => [p.name, p]));
+    const parts = members.map(m => {
+      const p = byName[m.name];
+      if (p && p.typing_at && now - Date.parse(p.typing_at) < TYPING_MS) return `<span class="pres pres--typing">${esc(m.name)} is typing…</span>`;
+      if (p && now - Date.parse(p.last_seen) < ONLINE_MS) return `<span class="pres pres--on">● ${esc(m.name)} online</span>`;
+      if (p) return `<span class="pres">${esc(m.name)} · last seen ${ago(now - Date.parse(p.last_seen))}</span>`;
+      return `<span class="pres">${esc(m.name)} · not seen yet</span>`;
+    });
+    el.innerHTML = parts.join(" ");
+    el.hidden = false;
+  }
+
+  async function refreshPresence() {
+    if (!user || !LIVE) return;
+    try { presence = await fetchPresence(); } catch {}
+    renderPresence();
+  }
+
+  let typingSent = 0;
+  $("chatText").addEventListener("input", () => {
+    if (!user || Date.now() - typingSent < 2000) return;
+    typingSent = Date.now();
+    touchPresence({ typing_at: new Date().toISOString() });
+  });
 
   async function uploadLive(blob, ext) {
     const path = `${me}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
@@ -122,7 +181,7 @@
   function localMessages() {
     let list = [];
     try { list = JSON.parse(store.get("chat-local") || "[]"); } catch {}
-    list = list.filter(m => Date.now() - Date.parse(m.created_at) < DAY);
+    list = list.filter(m => Date.now() - Date.parse(m.created_at) < WEEK);
     store.set("chat-local", JSON.stringify(list));
     return list;
   }
@@ -145,7 +204,7 @@
   function render() {
     const log = $("chatLog");
     const now = Date.now();
-    const shown = messages.filter(m => now - Date.parse(m.created_at) < DAY);
+    const shown = messages.filter(m => now - Date.parse(m.created_at) < WEEK);
     log.innerHTML = shown.length
       ? shown.map(m => `<div class="msg${m.sender === me ? " msg--me" : ""}" data-id="${esc(m.id)}">
           <small>${esc(m.name)}</small>
@@ -330,4 +389,6 @@
   setUser(saved && member(saved) ? member(saved).name : null);
   refresh();
   setInterval(refresh, 3000);
+  setInterval(() => { touchPresence(); refreshPresence(); }, 20000);   // I'm online, every 20 s
+  setInterval(renderPresence, 5000);                                    // keeps "last seen" ages fresh
 })();

@@ -89,7 +89,7 @@
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // phones fire resize when the address bar moves, so only re-seed on a width change
-    if (w !== oldW) flakes = Array.from({ length: Math.min(130, Math.round(w / 9)) }, () => flake());
+    if (w !== oldW) flakes = Array.from({ length: Math.min(60, Math.round(w / 16)) }, () => flake());
   };
   addEventListener("resize", resize);
   resize();
@@ -98,8 +98,8 @@
     const step = Math.min((t - last) / 16.7, 3);
     last = t;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#fff";
-    ctx.strokeStyle = "rgba(70,110,160,.55)"; // outline so flakes show on pale paper
+    // one fill per frame: blue-grey on pale paper, white on night (no outline, which doubled the drawing work)
+    ctx.fillStyle = document.documentElement.dataset.theme === "night" ? "#fff" : "rgba(70,110,160,.75)";
     flakes.forEach((f, i) => {
       f.y += f.v * step;
       f.p += .015 * step;
@@ -108,7 +108,6 @@
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.stroke();
     });
     requestAnimationFrame(tick);
   };

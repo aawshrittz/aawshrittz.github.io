@@ -158,3 +158,13 @@ html, body.chat-page { height: 100%; }
 .signin__pass { display: flex; gap: 8px; align-items: center; }
 .signin__pass input { flex: 1; min-width: 0; }
 .signin__pass button { padding: 6px 10px !important; font-size: 12px !important; }
+
+/* presence line under the chat header */
+.chat__presence {
+  margin: 0; padding: 6px 14px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 6px 12px;
+  background: var(--paper-2); border-bottom: 2px solid var(--ink);
+}
+.chat__presence[hidden] { display: none; }
+.pres { color: var(--ink-soft); white-space: nowrap; }
+.pres--on { color: #1f9d6b; font-weight: 700; }
+.pres--typing { color: var(--red); font-weight: 700; font-style: italic; }

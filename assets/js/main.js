@@ -224,12 +224,17 @@
   if (finePointer) {
     let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
     addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; });
+    // animate only while the pointer is moving; stop once it has caught up
+    let running = false;
     const loop = () => {
       cx += (tx - cx) * .25; cy += (ty - cy) * .25;
       cursor.style.transform = `translate(${cx}px, ${cy}px)`;
-      requestAnimationFrame(loop);
+      if (Math.abs(tx - cx) > .1 || Math.abs(ty - cy) > .1) requestAnimationFrame(loop);
+      else running = false;
     };
-    loop();
+    const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
+    addEventListener("pointermove", kick);
+    kick();
     document.addEventListener("pointerover", e => cursor.classList.toggle("hover", !!e.target.closest("a, button, [data-tilt]")));
   }
 

@@ -20,14 +20,14 @@ create policy "anyone can post"  on messages for insert with check (true);
 grant select, insert on messages to anon;
 grant usage, select on sequence messages_id_seq to anon;
 
--- delete messages older than 24 hours, every hour (Supabase has pg_cron built in)
+-- delete messages older than 7 days, every hour (Supabase has pg_cron built in)
 create extension if not exists pg_cron;
 do $$ begin
   perform cron.unschedule('chat-cleanup');
 exception when others then null;
 end $$;
 select cron.schedule('chat-cleanup', '0 * * * *',
-  $$ delete from messages where created_at < now() - interval '24 hours' $$);
+  $$ delete from messages where created_at < now() - interval '7 days' $$);
 
 -- ---------- voice notes, photos and replies ----------
 alter table messages add column if not exists kind text not null default 'text';
@@ -54,12 +54,28 @@ create policy "chat media read" on storage.objects for select to anon using (buc
 create policy "chat media upload" on storage.objects for insert to anon with check (bucket_id = 'chat-media');
 grant select, insert on storage.objects to anon;
 
--- the hourly cleanup also removes the media files from the last 24 hours' messages
+-- the hourly cleanup also removes the media files from the last 7 days' messages
 do $$ begin
   perform cron.unschedule('chat-cleanup');
 exception when others then null;
 end $$;
 select cron.schedule('chat-cleanup', '0 * * * *', $$
-  delete from messages where created_at < now() - interval '24 hours';
-  delete from storage.objects where bucket_id = 'chat-media' and created_at < now() - interval '24 hours';
+  delete from messages where created_at < now() - interval '7 days';
+  delete from presence where last_seen < now() - interval '7 days';
+  delete from storage.objects where bucket_id = 'chat-media' and created_at < now() - interval '7 days';
 $$);
+
+-- ---------- presence: online, typing and last seen ----------
+create table if not exists presence (
+  name       text primary key check (char_length(name) between 1 and 20),
+  last_seen  timestamptz not null default now(),
+  typing_at  timestamptz
+);
+alter table presence enable row level security;
+drop policy if exists "presence read" on presence;
+drop policy if exists "presence write" on presence;
+drop policy if exists "presence update" on presence;
+create policy "presence read"   on presence for select using (true);
+create policy "presence write"  on presence for insert with check (true);
+create policy "presence update" on presence for update using (true) with check (true);
+grant select, insert, update on presence to anon;
