@@ -76,7 +76,8 @@ window.FRIENDS = [
         "jp": "出会い",
         "body": [
           "Suyash came into my life in 8th standard at St. Xavier's High School. He just appeared, and somehow we became friends.",
-          "We started eating lunch together, and then one day I annoyed him with something he hated so much that he almost choked me. He apologized, and from that day on we were best friends. Our school days ended, but the friendship did not."
+          "We started eating lunch together, and then one day I annoyed him with something he hated so much that he almost choked me. He apologized, and from that day on we were best friends. Our school days ended, but the friendship did not.",
+          "Some friends arrive without warning and stay forever, and Suyash was one of those."
         ]
       },
       {
@@ -85,7 +86,8 @@ window.FRIENDS = [
         "jp": "伝説",
         "body": [
           "Suyash is the best player I have ever seen in Free Fire. He has played it so much that he has defeated Ajju Bhai (Total Gaming) and Raistar, and even White444 is in Grandmaster.",
-          "He has a Prime 6 ID, and he loves that game more than almost anything. He has stopped playing for now because of his HSC boards."
+          "He has a Prime 6 ID, and he loves that game more than almost anything. He has stopped playing for now because of his HSC boards.",
+          "Watching him play, you can tell how much he loves that game, and that passion says a lot about him."
         ]
       },
       {
@@ -94,7 +96,8 @@ window.FRIENDS = [
         "jp": "進路",
         "body": [
           "After 10th, I asked him which college he had chosen on the form. He said he still did not know what career to take. I said science, and he said if I was taking it, then he would too.",
-          "He filled the form with my college, and somehow he got the last seat before the portal closed. He did not even know he had to take science, and he took it because of me. Now he is struggling, because PCMB is too hard, lol."
+          "He filled the form with my college, and somehow he got the last seat before the portal closed. He did not even know he had to take science, and he took it because of me. Now he is struggling, because PCMB is too hard, lol.",
+          "It is funny how one small decision can change the path of two people, and this one still makes me smile."
         ]
       },
       {
@@ -103,7 +106,8 @@ window.FRIENDS = [
         "jp": "事件",
         "body": [
           "One day I invited him to my house, and then we went to Skycity Mall. His phone was kept charging at my house. When we came back, I told a kid named Aakash to bring the phone from upstairs.",
-          "Suyash went up alone, and my dog bit him. Later I took him to a doctor. We refused to take the injection and said we would get it from our family doctor instead. Until today, he has not visited my house again."
+          "Suyash went up alone, and my dog bit him. Later I took him to a doctor. We refused to take the injection and said we would get it from our family doctor instead. Until today, he has not visited my house again.",
+          "That day became a story we tell with a laugh now, though it was not funny at the time."
         ]
       },
       {
@@ -111,7 +115,17 @@ window.FRIENDS = [
         "title": "Still best friends",
         "jp": "親友",
         "body": [
-          "Even after all of that, our bond is still the same. He is my best friend."
+          "Even after all of that, our bond is still the same. He is my best friend.",
+          "Years and distance can change a lot, but some friendships simply hold on."
+        ]
+      },
+      {
+        "icon": "🌟",
+        "title": "What he means to me",
+        "jp": "大切な友",
+        "body": [
+          "Suyash has been there through school, through the laughs and the mistakes, and through every change since.",
+          "No matter where life takes us, he will always be my best friend."
         ]
       }
     ],
