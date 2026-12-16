@@ -7,7 +7,52 @@
           (leave empty to use the drawn avatar described by `look`)
 ------------------------------------------------------------------- */
 window.FRIENDS = [
-  { name: "Arman",  tag: "Brother since we were two", intro: "Arman and I met when we were two years old at the Xavier Child Development Center in Ratan Nagar, and we have been friends ever since. Through school, through the years apart, and through every visit, he has become more like a brother to me than a best friend. He is the best bro I will ever have.\n\nWe went to the same school, Xavier's, until 5th standard. Then life separated us: Arman's family moved to Kalyan, and I cried more than I want to admit that day. Now he comes back to Borivali every year, and we spend the whole day together, laughing and talking like no time has passed.\n\nArman is smart and good at his studies. Before 5th grade we used to study together, and those were some of our best days, along with our friend Saumya Patel, who later worked with me on the Atal Lab team.\n\nHe once wanted to become a doctor, but his plans changed. Now he is doing a BSc and pursuing something in the coding field. Whatever he chooses, I know he will do it well.", links: { instagram: "", github: "" }, image: "assets/img/friends/arman.jpg",
+  { name: "Arman",  tag: "Brother since we were two", intro: "Arman, my brother since we were two. Tap a chapter to read our story.", links: { instagram: "", github: "" }, image: "assets/img/friends/arman.jpg",
+    chapters: [
+      {
+        "icon": "🧸",
+        "title": "How we met",
+        "jp": "出会い",
+        "body": [
+          "Arman and I met when we were two years old at the Xavier Child Development Center in Ratan Nagar, and we have been friends ever since."
+        ]
+      },
+      {
+        "icon": "🤝",
+        "title": "More like brothers",
+        "jp": "兄弟",
+        "body": [
+          "Through school, through the years apart, and through every visit, he has become more like a brother to me than a best friend.",
+          "He is the best bro I will ever have."
+        ]
+      },
+      {
+        "icon": "🏫",
+        "title": "School days",
+        "jp": "学校",
+        "body": [
+          "We went to the same school, Xavier's, until 5th standard. Before 5th grade we used to study together, and those were some of our best days, along with our friend Saumya Patel, who later worked with me on the Atal Lab team."
+        ]
+      },
+      {
+        "icon": "🚉",
+        "title": "The separation",
+        "jp": "別れ",
+        "body": [
+          "Then life separated us: Arman's family moved to Kalyan, and I cried more than I want to admit that day.",
+          "Now he comes back to Borivali every year, and we spend the whole day together, laughing and talking like no time has passed."
+        ]
+      },
+      {
+        "icon": "💻",
+        "title": "From doctor to coder",
+        "jp": "夢",
+        "body": [
+          "Arman is smart and good at his studies. He once wanted to become a doctor, but his plans changed. Now he is doing a BSc and pursuing something in the coding field.",
+          "Whatever he chooses, I know he will do it well."
+        ]
+      }
+    ],
     look: { accent: "#e4472e", style: "spiky", hairTop: "#39406e", hairEnd: "#171a33", hairLine: "#10122a", eye: "#ff6a3d", eyeDark: "#4a0f12", eyeH: 12, brow: "fierce", mouth: "smirk", wear: "gakuran", extra: "scar" } },
   { name: "Suyash", tag: "", intro: "", links: { instagram: "", github: "" }, image: "assets/img/friends/suyash.png",
     look: { accent: "#d99a1e", style: "neat", hairTop: "#8a5536", hairEnd: "#4a2a1c", hairLine: "#321b12", eye: "#f2b134", eyeDark: "#4d2a08", eyeH: 13, mouth: "soft", wear: "shirt", extra: "glasses" } },
