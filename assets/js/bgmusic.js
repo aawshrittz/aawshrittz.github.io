@@ -18,6 +18,23 @@
   audio.volume = 0.35;
   audio.preload = "auto";
 
+  // A new page load starts the song again from zero, so remember where it was and pick up there.
+  const RESUME_KEY = "bg-resume";
+  const saveResume = () => {
+    try {
+      sessionStorage.setItem(RESUME_KEY, JSON.stringify({ src: current, t: audio.currentTime, playing: !audio.paused, at: Date.now() }));
+    } catch {}
+  };
+  try {
+    const r = JSON.parse(sessionStorage.getItem(RESUME_KEY) || "null");
+    if (r && r.src === current && Date.now() - r.at < 60000) {
+      audio.addEventListener("loadedmetadata", () => { audio.currentTime = r.t || 0; }, { once: true });
+      if (r.playing) audio.addEventListener("canplay", () => { if (audio.paused) start(); }, { once: true });
+    }
+  } catch {}
+  addEventListener("pagehide", saveResume);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) saveResume(); });
+
   const KEY = "bg-muted";
   const get = () => { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } };
   const set = v => { try { localStorage.setItem(KEY, v ? "1" : "0"); } catch {} };
