@@ -68,7 +68,53 @@ window.FRIENDS = [
       }
     ],
     look: { accent: "#e4472e", style: "spiky", hairTop: "#39406e", hairEnd: "#171a33", hairLine: "#10122a", eye: "#ff6a3d", eyeDark: "#4a0f12", eyeH: 12, brow: "fierce", mouth: "smirk", wear: "gakuran", extra: "scar" } },
-  { name: "Suyash", tag: "", intro: "", links: { instagram: "", github: "" }, image: "assets/img/friends/suyash.png",
+  { name: "Suyash", tag: "Best friend since 8th standard", intro: "Suyash, my best friend since 8th standard. Tap a chapter to read our story.", links: { instagram: "", github: "" }, image: "assets/img/friends/suyash.png",
+    chapters: [
+      {
+        "icon": "🍱",
+        "title": "How we met",
+        "jp": "出会い",
+        "body": [
+          "Suyash came into my life in 8th standard at St. Xavier's High School. He just appeared, and somehow we became friends.",
+          "We started eating lunch together, and then one day I annoyed him with something he hated so much that he almost choked me. He apologized, and from that day on we were best friends. Our school days ended, but the friendship did not."
+        ]
+      },
+      {
+        "icon": "🎮",
+        "title": "Free Fire legend",
+        "jp": "伝説",
+        "body": [
+          "Suyash is the best player I have ever seen in Free Fire. He has played it so much that he has defeated Ajju Bhai (Total Gaming) and Raistar, and even White444 is in Grandmaster.",
+          "He has a Prime 6 ID, and he loves that game more than almost anything. He has stopped playing for now because of his HSC boards."
+        ]
+      },
+      {
+        "icon": "🎓",
+        "title": "The college choice",
+        "jp": "進路",
+        "body": [
+          "After 10th, I asked him which college he had chosen on the form. He said he still did not know what career to take. I said science, and he said if I was taking it, then he would too.",
+          "He filled the form with my college, and somehow he got the last seat before the portal closed. He did not even know he had to take science, and he took it because of me. Now he is struggling, because PCMB is too hard, lol."
+        ]
+      },
+      {
+        "icon": "🐕",
+        "title": "The day at my house",
+        "jp": "事件",
+        "body": [
+          "One day I invited him to my house, and then we went to Skycity Mall. His phone was kept charging at my house. When we came back, I told a kid named Aakash to bring the phone from upstairs.",
+          "Suyash went up alone, and my dog bit him. Later I took him to a doctor. We refused to take the injection and said we would get it from our family doctor instead. Until today, he has not visited my house again."
+        ]
+      },
+      {
+        "icon": "💛",
+        "title": "Still best friends",
+        "jp": "親友",
+        "body": [
+          "Even after all of that, our bond is still the same. He is my best friend."
+        ]
+      }
+    ],
     look: { accent: "#d99a1e", style: "neat", hairTop: "#8a5536", hairEnd: "#4a2a1c", hairLine: "#321b12", eye: "#f2b134", eyeDark: "#4d2a08", eyeH: 13, mouth: "soft", wear: "shirt", extra: "glasses" } },
   { name: "Jitesh", tag: "", intro: "", links: { instagram: "", github: "" }, image: "assets/img/friends/jitesh.jpg", focus: "center 65%",
     look: { accent: "#2f74d8", style: "messy", hairTop: "#ffa23a", hairEnd: "#c8431c", hairLine: "#6e230f", eye: "#4fd18b", eyeDark: "#0d3b2a", eyeH: 15, mouth: "grin", wear: "hoodie", extra: "none" } },
