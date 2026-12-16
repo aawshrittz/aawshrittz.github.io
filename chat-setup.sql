@@ -38,6 +38,7 @@ alter table messages add column if not exists reply_name text;
 alter table messages add column if not exists reply_preview text;
 alter table messages alter column text set default '';
 alter table messages drop constraint if exists messages_text_check;
+alter table messages drop constraint if exists messages_text_len;
 alter table messages add constraint messages_text_len check (char_length(text) <= 300);
 
 -- a public bucket for voice notes and photos, limited to 5 MB and to media types only
