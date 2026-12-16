@@ -14,7 +14,8 @@ window.FRIENDS = [
         "title": "How we met",
         "jp": "出会い",
         "body": [
-          "Arman and I met when we were two years old at the Xavier Child Development Center in Ratan Nagar, and we have been friends ever since."
+          "Arman and I met when we were two years old at the Xavier Child Development Center in Ratan Nagar, and we have been friends ever since.",
+          "Some friendships start before we can even remember them, and ours is one of those."
         ]
       },
       {
@@ -23,7 +24,8 @@ window.FRIENDS = [
         "jp": "兄弟",
         "body": [
           "Through school, through the years apart, and through every visit, he has become more like a brother to me than a best friend.",
-          "He is the best bro I will ever have."
+          "He is the best bro I will ever have.",
+          "Brothers are the people who stay, even when the distance grows, and he always has."
         ]
       },
       {
@@ -31,7 +33,8 @@ window.FRIENDS = [
         "title": "School days",
         "jp": "学校",
         "body": [
-          "We went to the same school, Xavier's, until 5th standard. Before 5th grade we used to study together, and those were some of our best days, along with our friend Saumya Patel, who later worked with me on the Atal Lab team."
+          "We went to the same school, Xavier's, until 5th standard. Before 5th grade we used to study together, and those were some of our best days, along with our friend Saumya Patel, who later worked with me on the Atal Lab team.",
+          "Those days taught me that studying with someone you trust makes the work feel lighter."
         ]
       },
       {
@@ -40,7 +43,8 @@ window.FRIENDS = [
         "jp": "別れ",
         "body": [
           "Then life separated us: Arman's family moved to Kalyan, and I cried more than I want to admit that day.",
-          "Now he comes back to Borivali every year, and we spend the whole day together, laughing and talking like no time has passed."
+          "Now he comes back to Borivali every year, and we spend the whole day together, laughing and talking like no time has passed.",
+          "The day he left was hard, but every visit since has made the goodbye easier to bear and the reunion sweeter."
         ]
       },
       {
@@ -49,7 +53,17 @@ window.FRIENDS = [
         "jp": "夢",
         "body": [
           "Arman is smart and good at his studies. He once wanted to become a doctor, but his plans changed. Now he is doing a BSc and pursuing something in the coding field.",
-          "Whatever he chooses, I know he will do it well."
+          "Whatever he chooses, I know he will do it well.",
+          "Watching him find his own path has taught me that dreams can change, and that is okay."
+        ]
+      },
+      {
+        "icon": "💛",
+        "title": "What he means to me",
+        "jp": "大切な人",
+        "body": [
+          "Arman is the friend who knows me from the very beginning, and that makes him irreplaceable.",
+          "Whatever comes next, I hope we keep meeting every year, talking until the sun goes down, and being the brothers we already are."
         ]
       }
     ],
