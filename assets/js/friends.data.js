@@ -268,6 +268,57 @@ window.FRIENDS = [
       }
     ],
     look: { accent: "#7c4fe0", style: "sweep", hairTop: "#eef1fa", hairEnd: "#9aa2bd", hairLine: "#545a74", eye: "#7fc4ff", eyeDark: "#14314f", eyeH: 10, mouth: "calm", wear: "coat", extra: "none" } },
-  { name: "Krish",  tag: "", intro: "", links: { instagram: "", github: "" }, image: "assets/img/friends/krish.png",
+  { name: "Krish",  tag: "Nimbu from Aishal's VR, the friend who sends sad reels", intro: "Krish, also known as Nimbu. Tap a chapter to read our story.", links: { instagram: "", github: "" }, image: "assets/img/friends/krish.png",
+    chapters: [
+      {
+        "icon": "💔",
+        "title": "The broken hearts",
+        "jp": "失恋",
+        "body": [
+          "Krish, also known as Nimbu, came into Aishal's VR and began sending broken heart emojis in the chatbox, the same ones I used to send. I asked him who had broken his heart, and he became even sadder.",
+          "I told him that I understood how he felt. I sent him a follow request and asked if he had a breakup. After a while, he opened up and told me things.",
+          "That was the moment our story really began, though neither of us knew it yet."
+        ]
+      },
+      {
+        "icon": "🤍",
+        "title": "From stranger to friend",
+        "jp": "仲間",
+        "body": [
+          "After that conversation, Krish slowly became good friends with Aishal and Kirito. Little by little, we all became friends, and the VR felt more like a group than a place to visit.",
+          "It is a funny way for people to find each other: through sad emojis and a hard conversation. But that is exactly how it happened.",
+          "Now the four of us are friends, and I am grateful that a sad chatbox moment turned into something warm."
+        ]
+      },
+      {
+        "icon": "📱",
+        "title": "Sad reels and cringe",
+        "jp": "共感",
+        "body": [
+          "I sent Krish a friend request on Instagram, and now we both send each other cringe and sad reels, lol. Our feeds are basically a mix of heartbreak and jokes.",
+          "No wonder we get along so well. We both know what it feels like to be let down by people we trusted, so we understand each other without many words.",
+          "We have been betrayed in different ways, but laughing about it together helps more than it should."
+        ]
+      },
+      {
+        "icon": "🌧️",
+        "title": "Holding on, letting go",
+        "jp": "別れ",
+        "body": [
+          "Krish is a very nice person. In his old social life, he tried to hold back many people, but no one stayed. That kind of hurt stays with you, even when you laugh about it.",
+          "He taught me something I still think about: if someone has made up their mind to leave, let them go. Otherwise they will hurt you later.",
+          "Hearing that from him helped me see that letting go can be a way to protect yourself, not just a loss."
+        ]
+      },
+      {
+        "icon": "💚",
+        "title": "What he means to me",
+        "jp": "大切な友",
+        "body": [
+          "Krish is kind, honest about his feelings, and always there for the people he cares about. He has become someone I can talk to when things feel heavy.",
+          "Whatever happens next, I am glad he came into Aishal's VR, and I hope we keep sharing reels and stories for a long time."
+        ]
+      }
+    ],
     look: { accent: "#1f9e66", style: "under", hairTop: "#2f6f74", hairEnd: "#10242b", hairLine: "#08161a", eye: "#ffd23f", eyeDark: "#503500", eyeH: 12, brow: "fierce", mouth: "smirk", wear: "bomber", extra: "phones" } },
 ];
