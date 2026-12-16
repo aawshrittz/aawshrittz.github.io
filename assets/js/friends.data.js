@@ -195,7 +195,78 @@ window.FRIENDS = [
     look: { accent: "#2f74d8", style: "messy", hairTop: "#ffa23a", hairEnd: "#c8431c", hairLine: "#6e230f", eye: "#4fd18b", eyeDark: "#0d3b2a", eyeH: 15, mouth: "grin", wear: "hoodie", extra: "none" } },
   { name: "Aishal", tag: "Yaps a lot online, quiet offline", intro: "I met her on HelloTalk in a voice room, where she was telling everyone about the strange things happening to her every day. I sent a request, and we've been talking on voice almost every day since. She's become one of my best friends.", links: { instagram: "", github: "" }, image: "assets/img/friends/aishal-camomile.jpg", special: true, chapters: [{"icon": "🙄", "title": "Acts tough", "jp": "素直じゃない", "body": ["She acts like she doesn't care about anyone. I know she does.", "She's loud and annoying on purpose, and she's careful with people online. She doesn't think everyone is the same, and that's something I respect about her."]}, {"icon": "☕", "title": "How we met", "jp": "出会い", "body": ["I first heard her in a HelloTalk voice room, telling everyone about the spooky things happening around her. I sent a friend request, and we've been on voice chat almost every day since.", "She's loud and talkative online, and quiet offline. Somewhere in between, she became one of my best friends. Even though she annoys me on purpose, I love talking to her."]}, {"icon": "🥟", "title": "Food & hobbies", "jp": "趣味", "body": ["Her favourite things to eat are momos, chowmein, kurkure, biscuits and namkeen. Ask her what she's eating and expect a full review. Since she's from Himachal Pradesh, momos probably win. At this rate, she'll turn into a momo herself one day.", "She doesn't even like coffee, but she drinks it every day anyway. She loves walking and jogging, even during holidays.", "She reads a lot, and her names in voice rooms are always taken from the books she's read. Romance films are her thing, and Call Me By Your Name is one of her favourites. She listens to sad songs, which I'm not much of a fan of, but I still end up listening.", "Her favourite hobby, as far as I can tell, is annoying me and talking nonstop. When she turns on Pahadi songs in a voice room, I disappear, because I hate Pahadi songs now."]}, {"icon": "🎓", "title": "Right now", "jp": "近況", "body": ["She's in Class 12, in the commerce stream, and dreams of studying abroad. At the moment she's busy getting her passport sorted out.", "She's enjoying Christmas, and she wants to go trick-or-treating in India."]}, {"icon": "📱", "title": "Edits app", "jp": "編集", "body": ["Aishal disabled her Instagram for her studies. Very responsible. Very mature. Her plan was simple: study hard, stay focused, and stop scrolling.", "She didn't stop scrolling. She just changed apps. Now her thumb is on the Edits app, going through reel after reel of edits, like it's homework she has to finish.", "She comes to school in the morning, and somewhere between the first edit and the tenth, she forgets she was supposed to change her clothes. Her thumb had other plans.", "\"Just ten minutes,\" she says. It is always ten minutes. Then the clock says it's lunch, and she has a new favourite edit."]}, {"icon": "👻", "title": "Ghost files", "jp": "怪談", "body": ["She stays up late, and some nights she hears knocking on her windows. In a short time she's had more ghost experiences than most people have in a lifetime. It feels like she lives with ghosts.", "The night she still talks about is the one she found out her handkerchief had been cut up, and that it was part of black magic done on her by her classmates. Her mum told her about it, and she was too scared to sleep."]}],
     look: { accent: "#e5628f", style: "long", hairTop: "#c79be8", hairEnd: "#f29ac0", hairLine: "#7a3f78", eye: "#ff7fb0", eyeDark: "#4b1650", eyeH: 17, mouth: "soft", wear: "sailor", extra: "ribbon", blush: true } },
-  { name: "Piyush", tag: "", intro: "", links: { instagram: "", github: "" }, image: "assets/img/friends/piyush.png",
+  { name: "Piyush", tag: "Kirito from Aishal's VR, a straightforward friend", intro: "Piyush, also known as Kirito. Tap a chapter to read our story.", links: { instagram: "", github: "" }, image: "assets/img/friends/piyush.png",
+    chapters: [
+      {
+        "icon": "🥷",
+        "title": "Meeting Kirito",
+        "jp": "出会い",
+        "body": [
+          "The first day I came into Aishal's VR, Piyush was already there. Also known as Kirito, he had been Aishal's friend for a long time, so he was the one who already felt like part of that world.",
+          "He is a very kind person, and that first meeting made the VR feel a little more like home.",
+          "Some first meetings are quiet, but they turn into friendships that last, and this one did."
+        ]
+      },
+      {
+        "icon": "🗣️",
+        "title": "Straightforward",
+        "jp": "率直",
+        "body": [
+          "Piyush is very straightforward. If someone tells him they are going somewhere, he simply says he does not care, lol. It can sound blunt, but it is just the way he is.",
+          "He is also a little narcissistic, lol, and he knows it. Even so, underneath the teasing he is kind, and that is why it is easy to get along with him.",
+          "Being honest with each other is part of what makes our friendship feel real."
+        ]
+      },
+      {
+        "icon": "♟️",
+        "title": "Chess and tic-tac-toe",
+        "jp": "チェス",
+        "body": [
+          "Piyush loves to play chess, and he is currently playing on chess.com with around 1000 to 1200 Elo. He is clearly smart, and he takes the game seriously.",
+          "He also beat me at tic-tac-toe once, and we both had a lot of fun with it. Small games like that are some of the best memories we share.",
+          "Watching him think through a move is a reminder of how sharp his mind is."
+        ]
+      },
+      {
+        "icon": "🌸",
+        "title": "Japanese and songs",
+        "jp": "日本語",
+        "body": [
+          "Piyush loves to learn Japanese, and he also loves to sing. He is curious about the language and enjoys every new word he picks up.",
+          "He hates Pahadi songs, just like Aishal, and just like me, lol. On that one, the three of us are completely in agreement.",
+          "Music and languages are a big part of who he is, and I like seeing him light up when he talks about them."
+        ]
+      },
+      {
+        "icon": "🫶",
+        "title": "The VR days",
+        "jp": "思い出",
+        "body": [
+          "Me, Aishal and Piyush used to talk far too much in Aishal's VR. Those long conversations were some of the best parts of that time.",
+          "When Aishal left the VR, I left too, and the easy hours we used to share slowly became fewer.",
+          "Those days still feel close, and I think of them whenever I remember how much fun we had together."
+        ]
+      },
+      {
+        "icon": "🗺️",
+        "title": "Meeting someday",
+        "jp": "再会",
+        "body": [
+          "Piyush lives in another part of Maharashtra, so we are not close by. Still, we have decided that we will meet someday, once our boards are over.",
+          "That plan keeps us looking forward. Distance is a challenge, but it has not stopped our friendship.",
+          "I can already picture the day we finally sit down together and talk about everything we missed."
+        ]
+      },
+      {
+        "icon": "✨",
+        "title": "What he means to me",
+        "jp": "大切な友",
+        "body": [
+          "Piyush is kind, honest, smart, and always fun to talk to. He is an atheist, and we still get along, which says a lot about how we respect each other.",
+          "Whatever comes next, I am glad our paths crossed in Aishal's VR, and I hope we keep meeting for a long time."
+        ]
+      }
+    ],
     look: { accent: "#7c4fe0", style: "sweep", hairTop: "#eef1fa", hairEnd: "#9aa2bd", hairLine: "#545a74", eye: "#7fc4ff", eyeDark: "#14314f", eyeH: 10, mouth: "calm", wear: "coat", extra: "none" } },
   { name: "Krish",  tag: "", intro: "", links: { instagram: "", github: "" }, image: "assets/img/friends/krish.png",
     look: { accent: "#1f9e66", style: "under", hairTop: "#2f6f74", hairEnd: "#10242b", hairLine: "#08161a", eye: "#ffd23f", eyeDark: "#503500", eyeH: 12, brow: "fierce", mouth: "smirk", wear: "bomber", extra: "phones" } },
