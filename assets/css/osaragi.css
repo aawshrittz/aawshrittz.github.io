@@ -7,6 +7,13 @@
   --pink: #ff8fb8; --pink-2: #ffd1e3; --violet: #b07ad6; --green: #3fbf8a;
 }
 
+/* Night theme (set on the Reze page): dark pink. The sharp side on body still wins over this. */
+html[data-theme="night"] {
+  --paper: #140a12; --paper-2: #2a0f1d; --ink: #ffe6ef; --ink-soft: #d9a8bf; --osa-ink: #ffe6ef;
+  --red: #ff4f8b; --tone: rgba(255, 180, 210, .14); --bubble: #241020;
+  --pink: #ff8fb8; --pink-2: #5a1a36;
+}
+
 body[data-mode="killer"] {
   --paper: #140a12; --paper-2: #2a0f1d; --ink: #ffe6ef; --ink-soft: #d9a8bf; --osa-ink: #ffe6ef;
   --red: #ff2e5b; --tone: rgba(255, 180, 210, .14); --bubble: #241020;
