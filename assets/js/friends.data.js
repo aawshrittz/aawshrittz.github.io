@@ -233,7 +233,7 @@ window.FRIENDS = [
         "jp": "日本語",
         "body": [
           "Piyush loves to learn Japanese, and he also loves to sing. He is curious about the language and enjoys every new word he picks up.",
-          "He hates Pahadi songs, just like Aishal, and just like me, lol. On that one, the three of us are completely in agreement.",
+          "Aishal used to play boring Pahadi songs, and Kirito and I used to hate them, lol. On that one, we were completely in agreement.",
           "Music and languages are a big part of who he is, and I like seeing him light up when he talks about them."
         ]
       },
