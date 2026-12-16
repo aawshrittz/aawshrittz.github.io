@@ -130,7 +130,68 @@ window.FRIENDS = [
       }
     ],
     look: { accent: "#d99a1e", style: "neat", hairTop: "#8a5536", hairEnd: "#4a2a1c", hairLine: "#321b12", eye: "#f2b134", eyeDark: "#4d2a08", eyeH: 13, mouth: "soft", wear: "shirt", extra: "glasses" } },
-  { name: "Jitesh", tag: "", intro: "", links: { instagram: "", github: "" }, image: "assets/img/friends/jitesh.jpg", focus: "center 65%",
+  { name: "Jitesh", tag: "My first neighbour friend, a big brother to me", intro: "Jitesh, my first neighbour friend and my big brother. Tap a chapter to read our story.", links: { instagram: "", github: "" }, image: "assets/img/friends/jitesh.jpg",
+    chapters: [
+      {
+        "icon": "🏠",
+        "title": "My first friend",
+        "jp": "最初の友",
+        "body": [
+          "Jitesh is the first neighbour friend I ever made. He is one year older than me, and from the very beginning he felt less like a friend and more like a big brother.",
+          "Some bonds begin right next door and grow into something much bigger. Ours did exactly that, one ordinary day at a time.",
+          "Looking back, I think it was the start of a friendship that would shape a lot of who I am today."
+        ]
+      },
+      {
+        "icon": "📚",
+        "title": "Libraries and growing up",
+        "jp": "図書館",
+        "body": [
+          "We used to go to the library in Borivali East together, and we enjoyed it far too much. Those quiet afternoons between the shelves are some of my favourite memories of us.",
+          "When he passed his 12th standard, he left going to the library, and so did I. Life moved on in its own direction, but those days still feel very close.",
+          "Sometimes I miss those calm afternoons, when the biggest question was which book to pick next."
+        ]
+      },
+      {
+        "icon": "🤝",
+        "title": "A big brother",
+        "jp": "兄",
+        "body": [
+          "Jitesh helps me with my studies and with the difficulties I face in life. Whenever something feels heavy, I know I can talk to him, and he always listens.",
+          "We talk offline and online, and we share almost everything. He tells me about his life, and I tell him about mine. That honest back-and-forth is what makes our friendship so strong.",
+          "Having someone who understands you without needing a long explanation is a rare gift, and he is that person for me."
+        ]
+      },
+      {
+        "icon": "🏋️",
+        "title": "Looks and habits",
+        "jp": "身体",
+        "body": [
+          "Jitesh is a very athletic person with a great gym personality. His facial symmetry is really good, and honestly, he is majestic in looks.",
+          "He could pull any girl he wanted, but he still does not even try. He focuses on his diet, and he has a fast metabolism: he does not get fat even after eating too much, lol.",
+          "He works hard for the way he looks and feels, and that discipline is something I respect a lot."
+        ]
+      },
+      {
+        "icon": "🛍️",
+        "title": "Outings",
+        "jp": "お出かけ",
+        "body": [
+          "We go out together a lot, to the markets of Devipada, and we enjoy every trip. Walking around with him always turns an ordinary day into a good one.",
+          "We planned to go to Skycity Mall together after our holidays and have McDonald's there. Some plans are just as much fun to look forward to as they are to live through.",
+          "Those small outings are the moments I remember most, because they were simply us, having a good time."
+        ]
+      },
+      {
+        "icon": "💛",
+        "title": "What he means to me",
+        "jp": "大切な兄",
+        "body": [
+          "Jitesh is my first friend and my big brother in every way that counts. He has been there for my studies, my worries, and my everyday laughs.",
+          "Whatever comes next, he will always have a place in my life, and I am grateful that our friendship started right next door."
+        ]
+      }
+    ],
     look: { accent: "#2f74d8", style: "messy", hairTop: "#ffa23a", hairEnd: "#c8431c", hairLine: "#6e230f", eye: "#4fd18b", eyeDark: "#0d3b2a", eyeH: 15, mouth: "grin", wear: "hoodie", extra: "none" } },
   { name: "Aishal", tag: "Yaps a lot online, quiet offline", intro: "I met her on HelloTalk in a voice room, where she was telling everyone about the strange things happening to her every day. I sent a request, and we've been talking on voice almost every day since. She's become one of my best friends.", links: { instagram: "", github: "" }, image: "assets/img/friends/aishal-camomile.jpg", special: true, chapters: [{"icon": "🙄", "title": "Acts tough", "jp": "素直じゃない", "body": ["She acts like she doesn't care about anyone. I know she does.", "She's loud and annoying on purpose, and she's careful with people online. She doesn't think everyone is the same, and that's something I respect about her."]}, {"icon": "☕", "title": "How we met", "jp": "出会い", "body": ["I first heard her in a HelloTalk voice room, telling everyone about the spooky things happening around her. I sent a friend request, and we've been on voice chat almost every day since.", "She's loud and talkative online, and quiet offline. Somewhere in between, she became one of my best friends. Even though she annoys me on purpose, I love talking to her."]}, {"icon": "🥟", "title": "Food & hobbies", "jp": "趣味", "body": ["Her favourite things to eat are momos, chowmein, kurkure, biscuits and namkeen. Ask her what she's eating and expect a full review. Since she's from Himachal Pradesh, momos probably win. At this rate, she'll turn into a momo herself one day.", "She doesn't even like coffee, but she drinks it every day anyway. She loves walking and jogging, even during holidays.", "She reads a lot, and her names in voice rooms are always taken from the books she's read. Romance films are her thing, and Call Me By Your Name is one of her favourites. She listens to sad songs, which I'm not much of a fan of, but I still end up listening.", "Her favourite hobby, as far as I can tell, is annoying me and talking nonstop. When she turns on Pahadi songs in a voice room, I disappear, because I hate Pahadi songs now."]}, {"icon": "🎓", "title": "Right now", "jp": "近況", "body": ["She's in Class 12, in the commerce stream, and dreams of studying abroad. At the moment she's busy getting her passport sorted out.", "She's enjoying Christmas, and she wants to go trick-or-treating in India."]}, {"icon": "📱", "title": "Edits app", "jp": "編集", "body": ["Aishal disabled her Instagram for her studies. Very responsible. Very mature. Her plan was simple: study hard, stay focused, and stop scrolling.", "She didn't stop scrolling. She just changed apps. Now her thumb is on the Edits app, going through reel after reel of edits, like it's homework she has to finish.", "She comes to school in the morning, and somewhere between the first edit and the tenth, she forgets she was supposed to change her clothes. Her thumb had other plans.", "\"Just ten minutes,\" she says. It is always ten minutes. Then the clock says it's lunch, and she has a new favourite edit."]}, {"icon": "👻", "title": "Ghost files", "jp": "怪談", "body": ["She stays up late, and some nights she hears knocking on her windows. In a short time she's had more ghost experiences than most people have in a lifetime. It feels like she lives with ghosts.", "The night she still talks about is the one she found out her handkerchief had been cut up, and that it was part of black magic done on her by her classmates. Her mum told her about it, and she was too scared to sleep."]}],
     look: { accent: "#e5628f", style: "long", hairTop: "#c79be8", hairEnd: "#f29ac0", hairLine: "#7a3f78", eye: "#ff7fb0", eyeDark: "#4b1650", eyeH: 17, mouth: "soft", wear: "sailor", extra: "ribbon", blush: true } },
