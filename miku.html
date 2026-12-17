@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="assets/css/manga.css">
   <link rel="stylesheet" href="assets/css/miku.css">
       <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/pet.css">
   <style>
     .miku-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
     .miku-grid figure { margin: 0; background: #fff; border: 3px solid var(--ink); border-radius: 10px; padding: 8px; box-shadow: 5px 5px 0 var(--ink); }
@@ -120,7 +121,7 @@
         <h2 class="section__title" data-cap="動画">Video</h2>
         <span class="section__jp">動画</span>
       </header>
-      <video class="miku-video" id="vid" playsinline loop muted controls preload="auto" src="assets/video/ep01.mp4"></video>
+      <video class="miku-video" id="vid" playsinline loop controls preload="auto" src="assets/video/ep01.mp4"></video>
       <div class="miku-row">
         <button class="miku-sound" id="sound" type="button" aria-pressed="false">Sound: off</button>
         <span>Around the world · Episode 01 (5 min) · MMD by @heirol_v</span>
@@ -195,18 +196,49 @@
     <small>© <span id="year2"></span> Aawshrit · Video: MMD by @heirol_v. <a href="continue.html">Choose a world →</a></small>
   </footer>
 
+  <script>
+    window.PET_WELCOME = "Hey, I am Miku! I'm a coder and I make songs ♪";
+    window.PET_LINES = [
+      "Hey, I am Miku! I'm a coder and I make songs ♪",
+      "Yahoo~ Welcome to my Miku side!",
+      "I write code by day and make songs by night, ne?",
+      "Pull the ring and I'll change colours for you~",
+      "Sing with me, sing, sing~ ♪",
+      "Peek-a-boo~ I'm right here on the page!",
+    ];
+  </script>
   <script src="assets/js/miku.js"></script>
   <script>
     (() => {
       const vid = document.getElementById("vid"), sound = document.getElementById("sound");
-      sound.addEventListener("click", () => {
-        vid.muted = !vid.muted;
+      const setLabel = () => {
         sound.textContent = vid.muted ? "Sound: off" : "Sound: on";
         sound.setAttribute("aria-pressed", String(!vid.muted));
+      };
+      sound.addEventListener("click", () => {
+        vid.muted = !vid.muted;
+        setLabel();
         vid.play().catch(() => {});
       });
-      vid.play().catch(() => {});
+
+      // play with sound straight away; browsers only allow that after a first touch or click,
+      // so if they refuse, the first tap anywhere on the page starts the song with sound
+      vid.muted = false;
+      vid.play().then(setLabel).catch(() => {
+        vid.muted = true;
+        setLabel();
+        vid.play().catch(() => {});
+        const start = () => {
+          vid.muted = false;
+          setLabel();
+          vid.play().catch(() => {});
+          ["pointerdown", "keydown", "touchstart"].forEach(t => removeEventListener(t, start));
+        };
+        ["pointerdown", "keydown", "touchstart"].forEach(t => addEventListener(t, start, { passive: true }));
+      });
+      setLabel();
     })();
   </script>
+  <script src="assets/js/pet.js"></script>
 </body>
 </html>

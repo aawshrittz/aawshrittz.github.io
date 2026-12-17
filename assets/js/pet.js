@@ -24,7 +24,10 @@
     "Sing with me, sing, sing~ ♪",
     "Sync rate 100%! Let's go, Miku power!",
   ];
-  const nextLine = () => pick(LINES);
+  // a page can set its own lines and welcome before this script loads (the Miku page does)
+  const LINE_SET = window.PET_LINES || LINES;
+  const WELCOME = window.PET_WELCOME || "Welcome to my site! Make yourself at home ♪";
+  const nextLine = () => pick(LINE_SET);
 
   /* build */
   const pet = $("div", "pet");
@@ -155,7 +158,7 @@
   /* welcome message, shown a few seconds after the page loads */
   setTimeout(() => {
     if (pet.hidden) return;
-    say.textContent = "Welcome to my site! Make yourself at home ♪";
+    say.textContent = WELCOME;
     say.classList.add("is-on");
     clearTimeout(sayTimer);
     sayTimer = setTimeout(() => say.classList.remove("is-on"), 7000);
