@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700;900&family=VT323&display=swap" rel="stylesheet">
   <style>
     :root { --ink: #2b1a33; --paper: #fff6fb; --card: #ffffff; --pink: #ff8fb8; --red: #ff4f8b; --sq1: #ffe6f2; --sq2: #bdeee8; --hl: #ffd86b; --dot: rgba(255, 79, 139, .55); }
-    body.dark { --ink: #f3e6ff; --paper: #120c18; --card: #1f1629; --sq1: #3a2a4a; --sq2: #1d4a4d; --hl: #f2c94c; --pink: #5fd7cc; --red: #5fd7cc; --dot: rgba(95, 215, 204, .75); }
+    body.dark { --ink: #f3e6ff; --paper: #120c18; --card: #1f1629; --sq1: #3a2a4a; --sq2: #1d4a4d; --hl: #f2c94c; --pink: #ff4d6d; --red: #ff4d6d; --dot: rgba(255, 77, 109, .75); }
     body.dark .pc.b { color: #f3e6ff; text-shadow: 0 0 2px #000; }
     body.dark .pc.w { color: #ffffff; }
     * { box-sizing: border-box; }
@@ -72,6 +72,9 @@
     body.playing header { display: none; }
     body.playing #game { position: fixed; inset: 0; z-index: 40; overflow-y: auto; background: var(--paper); margin: 0; padding: 10px 10px 92px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     body.playing #game .boardwrap { width: min(94vw, 64vh, 560px); max-width: none; }
+    .fsbtn { display: block; margin: 0 0 8px auto; box-shadow: none; }
+    body.expanded #game .boardwrap { width: min(100vw, 96vh, 760px); }
+    body.expanded #game .board { border-width: 3px; }
     body.playing #game > div:last-child { width: min(94vw, 560px); }
     body.playing .hint, body.playing #game > div:last-child, body.playing #game .opp, body.playing #game .me { display: none !important; }
     body.playing .gamebar { justify-content: space-between; }
@@ -165,6 +168,7 @@
     <!-- game -->
     <section id="game" class="game hidden">
       <div class="boardwrap">
+        <button class="btn fsbtn" id="expand" type="button">⛶ Full screen</button>
         <div class="board" id="boardEl" role="grid" aria-label="Chess board"></div>
         <p class="hint">Tap your piece: pink dots are where it can go. Red-striped squares are where it cannot.</p>
       </div>
@@ -660,6 +664,15 @@
       }
 
       $("#newGame").addEventListener("click", () => { stopClock(); show("picker"); });
+      $("#expand").addEventListener("click", () => {
+        const on = !document.body.classList.contains("expanded");
+        document.body.classList.toggle("expanded", on);
+        $("#expand").textContent = on ? "⤡ Exit full screen" : "⛶ Full screen";
+        try {
+          if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+          if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        } catch (e) {}
+      });
       $("#resign").addEventListener("click", () => {
         if (over) return;
         endGame({ over: true, result: "0-1", text: "resigned" });
