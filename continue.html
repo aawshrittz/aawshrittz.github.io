@@ -26,6 +26,14 @@
     .choice__jp { font-weight: 700; color: var(--red); margin: 0; }
     .choice__desc { margin: 0; font-size: 15px; line-height: 1.5; }
     .choice--miku { background: var(--miku); }
+    .choice--reze { background: #e4002b; color: #fff; border-color: #111; box-shadow: 6px 6px 0 #111; }
+    .choice--reze .choice__jp, .choice--reze .choice__num { color: #fff; }
+    .choice--osaragi { background: #ff8fb8; }
+    .choice--osaragi .choice__jp, .choice--osaragi .choice__num { color: #7a1a3d; }
+    .choice--miku .choice__jp, .choice--miku .choice__num { color: #0f3d3a; }
+    .choice--reze .choice__desc, .choice--reze .choice__name { color: #fff; }
+    .choice--here { outline: 4px dashed var(--ink); outline-offset: 5px; }
+    .here-tag { align-self: flex-start; font-weight: 900; font-size: 12px; letter-spacing: .12em; background: var(--ink); color: #fff; padding: 4px 10px; border-radius: 999px; }
     .back { font-weight: 700; color: var(--ink); }
   </style>
 </head>
@@ -37,21 +45,21 @@
     <p class="lede">Pick one world. You can always come back.</p>
 
     <nav class="choices" aria-label="Where to go">
-      <a class="choice" href="index.html">
+      <a class="choice choice--reze" href="index.html" data-world="reze">
         <span class="choice__num">1</span>
         <p class="choice__jp">爆弾の悪魔</p>
         <h2 class="choice__name">Reze</h2>
         <p class="choice__desc">Friends and music. Christmas snow, the friend stories, and the song player.</p>
       </a>
 
-      <a class="choice" href="osaragi.html">
+      <a class="choice choice--osaragi" href="osaragi.html" data-world="osaragi">
         <span class="choice__num">2</span>
         <p class="choice__jp">おさらぎ</p>
         <h2 class="choice__name">Osaragi</h2>
         <p class="choice__desc">Chat box and profile. Sweet or sharp, pull the pin.</p>
       </a>
 
-      <a class="choice choice--miku" href="miku.html">
+      <a class="choice choice--miku" href="miku.html" data-world="miku">
         <span class="choice__num">3</span>
         <p class="choice__jp">写真と未来</p>
         <h2 class="choice__name">Miku</h2>
@@ -61,5 +69,18 @@
 
     <a class="back" href="index.html">← Back to start</a>
   </main>
+  <script>
+    (() => {
+      const from = new URLSearchParams(location.search).get("from") || "reze";
+      document.querySelectorAll(".choice[data-world]").forEach(a => {
+        if (a.dataset.world !== from) return;
+        a.classList.add("choice--here");
+        const tag = document.createElement("span");
+        tag.className = "here-tag";
+        tag.textContent = "YOU ARE HERE";
+        a.prepend(tag);
+      });
+    })();
+  </script>
 </body>
 </html>
