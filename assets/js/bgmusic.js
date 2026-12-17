@@ -1,15 +1,22 @@
-/* Background music for the Chapters, Friends and Story pages.
-   White Reze (paper theme): the Harvey mashup. Bomb Devil (night theme, after the pin): mk4.
+/* Background music for the Reze, Friends, Osaragi and Profile pages. One song at a time.
+   Reze light: Last Christmas. Reze dark (Bomb Devil): the Harvey mashup.
+   Osaragi light (sweet): Night Dancer. Osaragi dark (sharp): mk4.
    It stays quiet on the Music page and while the Music player is playing. */
 (() => {
   if (window.top !== window) return;
 
-  const TRACKS = { paper: "assets/audio/harvey-mashup.mp3", night: "assets/audio/mk4.m4a" };
-  // The Osaragi page has its own pin: killer mode is the dark song. Elsewhere the site theme decides.
-  const isDark = () => document.body.dataset.mode
-    ? document.body.dataset.mode === "killer"
-    : document.documentElement.dataset.theme === "night";
-  const trackFor = () => TRACKS[isDark() ? "night" : "paper"];
+  const TRACKS = {
+    "reze-light": "assets/audio/last-christmas.mp3",
+    "reze-dark": "assets/audio/harvey-mashup.mp3",
+    "osaragi-light": "assets/audio/night-dancer.mp3",
+    "osaragi-dark": "assets/audio/mk4.m4a",
+  };
+  // The Osaragi page has its own pin (body data-mode: cute = light, killer = dark).
+  // Elsewhere the site theme decides (paper = light, night = dark).
+  const trackFor = () => {
+    if (document.body.dataset.mode) return TRACKS[document.body.dataset.mode === "killer" ? "osaragi-dark" : "osaragi-light"];
+    return TRACKS[document.documentElement.dataset.theme === "night" ? "reze-dark" : "reze-light"];
+  };
   let current = trackFor();
   const audio = new Audio(current);
   let away = document.querySelector('.pane[data-pane="music"]:not([hidden])') !== null; // on the Music page
