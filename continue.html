@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Continued — Choose a world · Aawshrit</title>
+  <meta name="description" content="Pick a world to continue: Reze, Osaragi or Miku.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>続</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/features.css">
+  <style>
+    .continue { min-height: 100vh; padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px); }
+    .continue__head { text-align: center; margin-bottom: clamp(24px, 4vw, 48px); }
+    .continue__kicker { font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; letter-spacing: .2em; color: var(--red); margin: 0 0 8px; }
+    .continue__title { font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; font-size: clamp(36px, 7vw, 88px); line-height: 1; margin: 0; text-transform: uppercase; }
+    .continue__sub { color: var(--ink-soft, #666); margin: 14px auto 0; max-width: 46ch; }
+    .worlds { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(16px, 2.5vw, 28px); max-width: 1100px; margin: 0 auto; }
+    .world { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s; box-shadow: 6px 6px 0 var(--ink); }
+    .world:hover, .world:focus-visible { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--red); }
+    .world__jp { font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; color: var(--red); font-size: 22px; margin: 0; }
+    .world__name { font-family: "Dela Gothic One", system-ui, sans-serif; font-size: clamp(24px, 3vw, 34px); margin: 0; line-height: 1.05; text-transform: uppercase; }
+    .world__desc { margin: 0; font-size: 15px; line-height: 1.5; }
+    .world__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding: 0; list-style: none; }
+    .world__tags li { font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 999px; }
+    .world--soon { opacity: .6; pointer-events: none; }
+    .world__now { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: var(--red); }
+    .continue__back { display: block; text-align: center; margin-top: 40px; color: var(--ink); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="continue">
+    <header class="continue__head">
+      <p class="continue__kicker">つづく ✦ TO BE CONTINUED</p>
+      <h1 class="continue__title">Choose your world</h1>
+      <p class="continue__sub">Three worlds, one site. Pick where you want to go next.</p>
+    </header>
+
+    <section class="worlds" aria-label="Worlds">
+      <a class="world" href="index.html">
+        <span class="world__now">CURRENT</span>
+        <p class="world__jp">爆弾の悪魔</p>
+        <h2 class="world__name">Reze</h2>
+        <p class="world__desc">The Bomb Devil side: Christmas snow, Friends, Music and the stories.</p>
+        <ul class="world__tags"><li>Friends</li><li>Music</li><li>Christmas</li></ul>
+      </a>
+
+      <a class="world" href="osaragi.html">
+        <p class="world__jp">おさらぎ</p>
+        <h2 class="world__name">Osaragi</h2>
+        <p class="world__desc">Sweet or sharp, pull the pin. Profile and the chat box are here.</p>
+        <ul class="world__tags"><li>Profile</li><li>Chat</li><li>Pin theme</li></ul>
+      </a>
+
+      <a class="world" href="miku.html">
+        <span class="world__now">NEW</span>
+        <p class="world__jp">初音ミク</p>
+        <h2 class="world__name">Miku</h2>
+        <p class="world__desc">A retro, cute anime world with pastel skies and pixel sparkles.</p>
+        <ul class="world__tags"><li>Retro</li><li>Cute</li><li>Anime</li></ul>
+      </a>
+    </section>
+
+    <a class="continue__back" href="index.html">← Back to start</a>
+  </main>
+</body>
+</html>
