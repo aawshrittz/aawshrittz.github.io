@@ -59,8 +59,8 @@
     .game { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
     @media (min-width: 820px) { .game { grid-template-columns: minmax(320px, 520px) 1fr; } }
     .boardwrap { width: 100%; max-width: 520px; }
-    .board { display: grid; grid-template-columns: repeat(8, 1fr); border: 4px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 6px 6px 0 var(--ink); aspect-ratio: 1; }
-    .sq { display: flex; align-items: center; justify-content: center; font-size: clamp(26px, 7vw, 50px); cursor: pointer; position: relative; user-select: none; }
+    .board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); border: 4px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 6px 6px 0 var(--ink); aspect-ratio: 1; }
+    .sq { min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(26px, 7vw, 50px); cursor: pointer; position: relative; user-select: none; }
     .sq.light { background: var(--sq1); }
     .sq.dark { background: var(--sq2); }
     .sq.last { background: var(--hl) !important; }
@@ -73,7 +73,9 @@
     body.playing #game { position: fixed; inset: 0; z-index: 40; overflow-y: auto; background: var(--paper); margin: 0; padding: 10px 10px 92px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     body.playing #game .boardwrap { width: min(94vw, 64vh, 560px); max-width: none; }
     body.playing #game > div:last-child { width: min(94vw, 560px); }
-    body.playing .hint { font-size: 12px; }
+    body.playing .hint, body.playing #game > div:last-child, body.playing #game .opp, body.playing #game .me { display: none !important; }
+    body.playing .gamebar { justify-content: space-between; }
+    body.playing .gamebar .clock { font-size: 24px; }
     .hint { font-size: 13px; font-weight: 700; margin: 8px 0 0; }
     .sq.target::after { content: ""; position: absolute; width: 26%; height: 26%; border-radius: 50%; background: var(--dot); }
     .sq.target.cap::after { width: 90%; height: 90%; background: transparent; border: 5px solid var(--dot); border-radius: 50%; }
@@ -176,15 +178,15 @@
           <div class="bubble" id="bubble">Let's play!</div>
           <div class="me" style="margin-top:12px">
             <span class="opp__name">You (white)</span>
-            <span class="clock hidden" id="myClock">--</span>
           </div>
           <p class="status" id="status">Your move</p>
           <ol class="moves" id="moves"></ol>
-          <div class="gamebar">
-            <button class="btn" id="resign" type="button">Resign</button>
-            <button class="btn btn--pink" id="newGame" type="button">New game</button>
-          </div>
         </div>
+      </div>
+      <div class="gamebar">
+        <span class="clock hidden" id="myClock">--</span>
+        <button class="btn" id="resign" type="button">Resign</button>
+        <button class="btn btn--pink" id="newGame" type="button">New game</button>
       </div>
     </section>
   </main>
