@@ -68,7 +68,12 @@
     .sq.nomove { background-image: linear-gradient(45deg, transparent 45%, rgba(179, 0, 60, .35) 45%, rgba(179, 0, 60, .35) 55%, transparent 55%); }
     .gamebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: center; gap: 12px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--ink); }
     .gamebar .btn { box-shadow: none; }
-    #game { padding-bottom: 84px; }
+    /* while a game runs, the game fills the whole screen */
+    body.playing header { display: none; }
+    body.playing #game { position: fixed; inset: 0; z-index: 40; overflow-y: auto; background: var(--paper); margin: 0; padding: 10px 10px 92px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    body.playing #game .boardwrap { width: min(94vw, 64vh, 560px); max-width: none; }
+    body.playing #game > div:last-child { width: min(94vw, 560px); }
+    body.playing .hint { font-size: 12px; }
     .hint { font-size: 13px; font-weight: 700; margin: 8px 0 0; }
     .sq.target::after { content: ""; position: absolute; width: 26%; height: 26%; border-radius: 50%; background: var(--dot); }
     .sq.target.cap::after { width: 90%; height: 90%; background: transparent; border: 5px solid var(--dot); border-radius: 50%; }
@@ -388,6 +393,7 @@
 
       /* ---------- picker ---------- */
       function show(which) {
+        document.body.classList.toggle("playing", which === "game");
         ["picker", "board", "game"].forEach(id => $("#" + id).classList.toggle("hidden", id !== which));
         window.scrollTo(0, 0);
         if (which === "board") loadBoard();
