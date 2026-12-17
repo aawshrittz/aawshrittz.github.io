@@ -81,16 +81,6 @@ window.FRIENDS = [
         ]
       },
       {
-        "icon": "🎮",
-        "title": "Free Fire legend",
-        "jp": "伝説",
-        "body": [
-          "Suyash is the best Free Fire player I have ever seen. He has played it so much that he has defeated Ajju Bhai (Total Gaming) and Raistar, and even White444 is in Grandmaster.",
-          "He has a Prime 6 ID, and he loves that game more than almost anything. He has stopped playing for now because of his HSC boards.",
-          "Watching him play, you can tell how much he loves the game, and that passion says a lot about who he is."
-        ]
-      },
-      {
         "icon": "🎓",
         "title": "The college choice",
         "jp": "進路",
