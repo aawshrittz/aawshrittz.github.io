@@ -124,3 +124,6 @@ body[data-mode="killer"] .girl--killer { display: block; }
   text-transform: uppercase; letter-spacing: .01em; line-height: .98;
   border-left: .12em solid var(--red); padding-left: .22em;
 }
+
+/* the To be continued button takes the mint of this page */
+.miku-page .footer__tbc { background: var(--red); color: var(--ink); }

@@ -597,7 +597,7 @@ mark { background: linear-gradient(transparent 55%, var(--red) 55%); color: inhe
 .footer__tbc {
   font-family: var(--f-display); font-size: clamp(28px, 4vw, 48px);
   display: inline-flex; align-items: center; gap: 14px;
-  background: var(--ink); color: var(--paper); padding: 8px 18px;
+  background: var(--red); color: #fff; padding: 8px 18px;
   clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%);
   padding-right: 46px;
 }
