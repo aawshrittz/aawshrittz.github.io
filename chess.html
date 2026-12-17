@@ -49,6 +49,8 @@
     .sq.dark { background: var(--sq2); }
     .sq.last { background: var(--hl) !important; }
     .sq.sel { box-shadow: inset 0 0 0 4px var(--pink); }
+    .sq.nomove { background-image: linear-gradient(45deg, transparent 45%, rgba(179, 0, 60, .35) 45%, rgba(179, 0, 60, .35) 55%, transparent 55%); }
+    .hint { font-size: 13px; font-weight: 700; margin: 8px 0 0; }
     .sq.target::after { content: ""; position: absolute; width: 26%; height: 26%; border-radius: 50%; background: rgba(255, 79, 139, .55); }
     .sq.target.cap::after { width: 90%; height: 90%; background: transparent; border: 5px solid rgba(255, 79, 139, .7); border-radius: 50%; }
     .pc { line-height: 1; }
@@ -136,6 +138,7 @@
     <section id="game" class="game hidden">
       <div class="boardwrap">
         <div class="board" id="boardEl" role="grid" aria-label="Chess board"></div>
+        <p class="hint">Tap your piece: pink dots are where it can go. Red-striped squares are where it cannot.</p>
       </div>
       <div>
         <div class="panel">
@@ -410,6 +413,7 @@
           if (selected === i) sq.classList.add("sel");
           const t = targets.find(m => m.t === i);
           if (t) sq.classList.add("target", state.board[i] ? "cap" : "");
+          else if (selected !== null && i !== selected) sq.classList.add("nomove");
           const p = state.board[i];
           if (p) {
             const span = document.createElement("span");
@@ -482,7 +486,7 @@
       function botTurn() {
         thinking = true;
         setStatus(bot[1] + " is thinking… (~" + think(bot[0]) + " s)");
-        setTimeout(() => {
+        setTimeout(() => { try {
           const m = E.botMove(state, bot[0]);
           if (!m) { thinking = false; checkEnd(); return; }
           const capture = !!state.board[m.t] || m.ep;
@@ -498,7 +502,11 @@
             setStatus("Your move");
             say(E.inCheck(state, "w") ? "Check! Careful~" : "Your turn!");
           }
-        }, think(bot[0]) * 1000);
+        } catch (err) {
+          thinking = false;
+          setStatus("Something went wrong: " + err.message);
+          render();
+        } }, think(bot[0]) * 1000);
       }
 
       function checkEnd() {

@@ -1,0 +1,20 @@
+name: Check the chess page
+
+# Opens the live chess page in a phone-sized Chrome and tries one pawn move. Start it by hand from Actions.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright and Chrome
+        run: |
+          mkdir -p /tmp/chess && cd /tmp/chess && npm init -y >/dev/null && npm install playwright@1.47.2
+          npx playwright install --with-deps chromium
+      - name: Try a pawn move on the live chess page
+        run: cp "$GITHUB_WORKSPACE/tools/chess-check.mjs" /tmp/chess/ && cd /tmp/chess && node chess-check.mjs
