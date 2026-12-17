@@ -79,3 +79,22 @@ create policy "presence read"   on presence for select using (true);
 create policy "presence write"  on presence for insert with check (true);
 create policy "presence update" on presence for update using (true) with check (true);
 grant select, insert, update on presence to anon;
+
+-- ===== Anime chess leaderboard =====
+-- One row per friend. beaten = the bot numbers (0-29) they have defeated.
+create table if not exists chess_players (
+  name text primary key,
+  beaten smallint[] not null default '{}',
+  games integer not null default 0,
+  wins integer not null default 0,
+  top_elo integer not null default 0,
+  updated_at timestamptz not null default now()
+);
+alter table chess_players enable row level security;
+drop policy if exists "chess read" on chess_players;
+drop policy if exists "chess write" on chess_players;
+drop policy if exists "chess update" on chess_players;
+create policy "chess read"   on chess_players for select using (true);
+create policy "chess write"  on chess_players for insert with check (true);
+create policy "chess update" on chess_players for update using (true) with check (true);
+grant select, insert, update on chess_players to anon;

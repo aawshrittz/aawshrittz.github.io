@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Chess · Aawshrit</title>
+  <meta name="description" content="Play chess against 30 anime bots, from 100 to 3000 Elo. Bullet and blitz clocks, and a friends leaderboard.">
+  <meta name="theme-color" content="#ffe6f2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>♞</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700;900&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #2b1a33; --paper: #fff6fb; --pink: #ff8fb8; --red: #ff4f8b; --sq1: #ffe6f2; --sq2: #bdeee8; --hl: #ffd86b; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); font-family: "Zen Maru Gothic", system-ui, sans-serif; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px; background: var(--ink); color: #fff; }
+    header a, header button { color: #fff; font: inherit; font-weight: 900; text-decoration: none; background: none; border: 0; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+    header a:hover, header button:hover { background: var(--pink); }
+    .title { font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; margin: 0; font-size: 22px; }
+    .who { font-size: 14px; font-weight: 900; }
+    main { max-width: 1040px; margin: 0 auto; padding: 16px; }
+    .hidden { display: none !important; }
+    h2.sec { font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; margin: 6px 0 10px; font-size: 26px; }
+
+    .btn { font: inherit; font-weight: 900; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+    .btn--pink { background: var(--pink); }
+    .btn--on { background: var(--hl); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+    /* picker */
+    .modes { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 16px; }
+    .intro { margin: 4px 0 12px; font-weight: 700; }
+    .bots { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .bot { border: 3px solid var(--ink); border-radius: 16px; padding: 12px; text-align: left; font: inherit; color: var(--ink); cursor: pointer; box-shadow: 4px 4px 0 var(--ink); transition: transform .12s; }
+    .bot:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .bot__avatar { font-size: 34px; line-height: 1; }
+    .bot__name { display: block; font-weight: 900; font-size: 16px; margin-top: 6px; }
+    .bot__elo { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 900; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; }
+    .bot__think { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; }
+    .bot__line { display: block; margin-top: 6px; font-size: 12px; line-height: 1.4; }
+
+    /* game */
+    .game { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 820px) { .game { grid-template-columns: minmax(320px, 520px) 1fr; } }
+    .boardwrap { width: 100%; max-width: 520px; }
+    .board { display: grid; grid-template-columns: repeat(8, 1fr); border: 4px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 6px 6px 0 var(--ink); aspect-ratio: 1; }
+    .sq { display: flex; align-items: center; justify-content: center; font-size: clamp(26px, 7vw, 50px); cursor: pointer; position: relative; user-select: none; }
+    .sq.light { background: var(--sq1); }
+    .sq.dark { background: var(--sq2); }
+    .sq.last { background: var(--hl) !important; }
+    .sq.sel { box-shadow: inset 0 0 0 4px var(--pink); }
+    .sq.target::after { content: ""; position: absolute; width: 26%; height: 26%; border-radius: 50%; background: rgba(255, 79, 139, .55); }
+    .sq.target.cap::after { width: 90%; height: 90%; background: transparent; border: 5px solid rgba(255, 79, 139, .7); border-radius: 50%; }
+    .pc { line-height: 1; }
+    .pc.w { color: #fff; text-shadow: -1px -1px 0 var(--ink), 1px -1px 0 var(--ink), -1px 1px 0 var(--ink), 1px 1px 0 var(--ink), 0 3px 0 rgba(0,0,0,.2); }
+    .pc.b { color: #2b1a33; text-shadow: 0 0 2px #fff; }
+
+    .panel { border: 3px solid var(--ink); border-radius: 18px; background: #fff; padding: 14px; box-shadow: 5px 5px 0 var(--ink); }
+    .opp, .me { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+    .opp__av { font-size: 40px; }
+    .opp__name { font-weight: 900; font-size: 18px; }
+    .clock { font-family: "VT323", monospace; font-size: 30px; background: var(--ink); color: #fff; border-radius: 10px; padding: 2px 10px; min-width: 96px; text-align: center; }
+    .clock.low { background: var(--red); }
+    .bubble { margin-top: 10px; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; padding: 10px 12px; font-weight: 700; min-height: 48px; }
+    .status { margin: 12px 0; font-weight: 900; }
+    .moves { margin: 8px 0 0; padding: 0; max-height: 200px; overflow: auto; font-family: "VT323", monospace; font-size: 20px; line-height: 1.2; columns: 2; list-style: none; }
+
+    /* overlays */
+    .overlay { position: fixed; inset: 0; background: rgba(43, 26, 51, .55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .box { background: var(--paper); border: 4px solid var(--ink); border-radius: 22px; padding: 20px; max-width: 560px; width: 100%; max-height: 90vh; overflow: auto; box-shadow: 8px 8px 0 var(--ink); }
+    .box h2 { font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; margin: 0 0 6px; font-size: 28px; }
+    .box label { display: block; font-weight: 900; margin: 10px 0 4px; }
+    .box input { width: 100%; font: inherit; padding: 10px; border: 3px solid var(--ink); border-radius: 12px; }
+    .err { color: #b3003c; font-weight: 900; min-height: 1.2em; margin: 8px 0 0; }
+    .review { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+    .review li { display: flex; justify-content: space-between; gap: 10px; background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; font-weight: 700; }
+    .tag { font-weight: 900; border-radius: 999px; padding: 0 8px; border: 2px solid var(--ink); white-space: nowrap; }
+    .tag--Brilliant { background: #7ff0e2; }
+    .tag--Excellent { background: #bff7c9; }
+    .tag--Great { background: #d9f2ff; }
+    .tag--Good { background: #fff; }
+    .tag--Mistake { background: #ffe39a; }
+    .tag--Blunder { background: #ff9fb8; }
+    .promo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+    .promo button { font-size: 44px; background: #fff; border: 3px solid var(--ink); border-radius: 14px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+
+    /* leaderboard */
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 2px solid var(--ink); }
+    th { background: var(--pink); }
+    td.num { font-family: "VT323", monospace; font-size: 22px; }
+    .note { font-size: 13px; opacity: .8; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="title">♞ ANIME CHESS</p>
+    <nav style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <button type="button" id="navBots">Bots</button>
+      <button type="button" id="navBoard">Leaderboard</button>
+      <span class="who" id="who"></span>
+      <button type="button" id="signBtn">Sign in</button>
+      <a href="continue.html">← Worlds</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- bot picker -->
+    <section id="picker">
+      <h2 class="sec">Pick a bot</h2>
+      <p class="intro">You play white. Bots get stronger from 100 to 3000 Elo. Sign in first; your wins go on the leaderboard.</p>
+      <div class="modes" id="modes">
+        <button class="btn btn--on" type="button" data-mode="none">No clock</button>
+        <button class="btn" type="button" data-mode="bullet">Bullet 1+0</button>
+        <button class="btn" type="button" data-mode="blitz">Blitz 3+2</button>
+      </div>
+      <div class="bots" id="bots"></div>
+    </section>
+
+    <!-- leaderboard -->
+    <section id="board" class="hidden">
+      <h2 class="sec">Leaderboard</h2>
+      <p class="intro">Bots beaten, bots left, and the highest Elo each friend has beaten.</p>
+      <table>
+        <thead><tr><th>Friend</th><th>Beaten</th><th>Left</th><th>Approx. Elo</th><th>Wins / games</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="5">Loading…</td></tr></tbody>
+      </table>
+      <p class="note" id="boardNote"></p>
+    </section>
+
+    <!-- game -->
+    <section id="game" class="game hidden">
+      <div class="boardwrap">
+        <div class="board" id="boardEl" role="grid" aria-label="Chess board"></div>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="opp">
+            <div style="display:flex;gap:10px;align-items:center"><span class="opp__av" id="oppAv">♟</span>
+              <div><div class="opp__name" id="oppName">Bot</div><small id="oppElo">Elo 100</small></div></div>
+            <span class="clock hidden" id="oppClock">--</span>
+          </div>
+          <div class="bubble" id="bubble">Let's play!</div>
+          <div class="me" style="margin-top:12px">
+            <span class="opp__name">You (white)</span>
+            <span class="clock hidden" id="myClock">--</span>
+          </div>
+          <p class="status" id="status">Your move</p>
+          <ol class="moves" id="moves"></ol>
+          <div class="btns">
+            <button class="btn" id="resign" type="button">Resign</button>
+            <button class="btn btn--pink" id="newGame" type="button">New game</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- sign in -->
+  <div class="overlay hidden" id="signIn" role="dialog" aria-modal="true" aria-labelledby="siTitle">
+    <form class="box" id="signForm">
+      <h2 id="siTitle">Sign in</h2>
+      <p class="note">Use the same name and password as the Chat.</p>
+      <label for="siName">Name</label>
+      <input id="siName" autocomplete="username" required>
+      <label for="siPass">Password</label>
+      <input id="siPass" type="password" autocomplete="current-password" required>
+      <p class="err" id="siErr"></p>
+      <div class="btns"><button class="btn btn--pink" type="submit">Sign in</button><button class="btn" type="button" id="siClose">Cancel</button></div>
+    </form>
+  </div>
+
+  <!-- promotion -->
+  <div class="overlay hidden" id="promo">
+    <div class="box">
+      <h2>Promote to…</h2>
+      <div class="promo" id="promoPick"></div>
+    </div>
+  </div>
+
+  <!-- result -->
+  <div class="overlay hidden" id="result" role="dialog" aria-modal="true">
+    <div class="box" id="resultBox"></div>
+  </div>
+
+  <script src="assets/js/chess-engine.js"></script>
+  <script src="assets/js/chat.config.js"></script>
+  <script src="assets/js/chat-members.js"></script>
+  <script>
+    (() => {
+      const E = window.ChessEngine;
+      const CFG = window.CHAT_CONFIG;
+      const GLYPH = { P: "♙", N: "♘", B: "♗", R: "♖", Q: "♕", K: "♔", p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚" };
+
+      // 30 original anime-style bots, 100 to 3000 Elo. "think" = seconds the bot needs per move.
+      const BOTS = [
+        [100, "Pocket Pudding", "🍮", "Chess? Is that a snack?"],
+        [200, "Mochi Kun", "🍡", "Mochi moves are slow, but cute!"],
+        [300, "Tomo-chan", "🌸", "Let's just have fun, ne~"],
+        [400, "Kiyo Blink", "👀", "I think I'll win… maybe."],
+        [500, "Bento Bear", "🐻", "Lunch first, then the king hunt."],
+        [600, "Sora Gakuen", "🏫", "Club captain says: focus!"],
+        [700, "Nyanta", "🐱", "Nyan~ you can't catch my knight."],
+        [800, "Hana Sensei", "🌺", "Let me teach you a lesson."],
+        [900, "Ryu Kawaii", "🐲", "Cute, but my bishops are not."],
+        [1000, "Yuki Frost", "❄️", "Cold moves, cold heart."],
+        [1100, "Akane Blade", "🗡️", "Every move is a cut."],
+        [1200, "Kaito Storm", "⚡", "Thunder on the board!"],
+        [1300, "Miko Moon", "🌙", "I see your plan in the moonlight."],
+        [1400, "Shiro Ninja", "🥷", "You never saw me coming."],
+        [1500, "Rei Pilot", "✈️", "Ready for takeoff, captain."],
+        [1600, "Gen Samurai", "⚔️", "Honour first, then checkmate."],
+        [1700, "Luna Mage", "🔮", "My spell is almost ready."],
+        [1800, "Taka Shadow", "🦅", "From the shadows, I strike."],
+        [1900, "Hikari Knight", "🛡️", "Light guards the king!"],
+        [2000, "Aoi Wizard", "🧙", "Abracadabra, checkmate!"],
+        [2100, "Kurai Prince", "👑", "Kneel before the strategy."],
+        [2200, "Shinobu Cool", "🧊", "Calm, quiet, precise."],
+        [2300, "Ren Wolf", "🐺", "I hunt in packs and in silence."],
+        [2400, "Mio Crown", "💎", "Only the sharpest win here."],
+        [2500, "Tetsu Titan", "🤖", "My calculations never sleep."],
+        [2600, "Ember Fox", "🦊", "Playing with fire, literally."],
+        [2700, "Yami Queen", "🖤", "Darkness is my favourite colour."],
+        [2800, "Sakura Oracle", "🌸", "I already saw the ending."],
+        [2900, "Dragon Ace", "🐉", "Fire, wings and endgame."],
+        [3000, "Eclipse Sensei", "🌑", "The final teacher. Show me."],
+      ];
+      const think = elo => Math.round((1 + elo / 750) * 10) / 10; // seconds per move
+      const MODES = {
+        none: { name: "No clock", ms: 0, inc: 0 },
+        bullet: { name: "Bullet 1+0", ms: 60000, inc: 0 },
+        blitz: { name: "Blitz 3+2", ms: 180000, inc: 2000 },
+      };
+
+      const $ = s => document.querySelector(s);
+      const boardEl = $("#boardEl");
+      let mode = "none";
+      let user = null;                 // signed-in friend's name
+      let state, bot, botIdx, selected = null, targets = [], last = null, over = false, thinking = false;
+      let history = [], keys = [], halfmoves = 0, sans = [];
+      let clockMs = 0, clockTimer = null, lastTick = 0, pendingPromo = null;
+
+      /* ---------- sign in (same hashes as the Chat) ---------- */
+      const sha256 = async text => {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+      };
+      const setUser = n => { user = n; try { n ? localStorage.setItem("chess-user", n) : localStorage.removeItem("chess-user"); } catch {} renderWho(); };
+      function renderWho() { $("#who").textContent = user ? "● " + user : ""; $("#signBtn").textContent = user ? "Sign out" : "Sign in"; }
+      function askSignIn(then) {
+        $("#siErr").textContent = "";
+        $("#signIn").classList.remove("hidden");
+        $("#siName").value = ""; $("#siPass").value = "";
+        $("#siName").focus();
+        pendingAfterSignIn = then || null;
+      }
+      let pendingAfterSignIn = null;
+      $("#siClose").addEventListener("click", () => $("#signIn").classList.add("hidden"));
+      $("#signForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = $("#siName").value.trim();
+        const hash = await sha256($("#siPass").value);
+        const m = (window.CHAT_MEMBERS || []).find(x => x.name.toLowerCase() === name.toLowerCase() && x.hash === hash);
+        if (!m) { $("#siErr").textContent = "Name or password is wrong."; return; }
+        setUser(m.name);
+        $("#signIn").classList.add("hidden");
+        if (pendingAfterSignIn) { const f = pendingAfterSignIn; pendingAfterSignIn = null; f(); }
+      });
+      $("#signBtn").addEventListener("click", () => { if (user) setUser(null); else askSignIn(null); });
+      try { const saved = localStorage.getItem("chess-user"); if (saved) setUser(saved); else renderWho(); } catch { renderWho(); }
+
+      /* ---------- leaderboard (Supabase table chess_players) ---------- */
+      const sb = (path, opts = {}) => fetch(`${CFG.url}/rest/v1/${path}`, Object.assign({
+        headers: { apikey: CFG.anonKey, Authorization: "Bearer " + CFG.anonKey, "Content-Type": "application/json" },
+      }, opts)).then(r => { if (!r.ok) throw new Error(r.status); return r.status === 204 ? null : r.json(); });
+
+      async function recordResult(name, botNo, result) {
+        const rows = await sb(`chess_players?name=eq.${encodeURIComponent(name)}&select=*`);
+        const row = rows && rows[0] ? rows[0] : { beaten: [], games: 0, wins: 0, top_elo: 0 };
+        const won = result === "win";
+        const beaten = [...new Set([...(row.beaten || []), ...(won ? [botNo] : [])])].sort((a, b) => a - b);
+        const body = {
+          name, beaten,
+          games: row.games + 1,
+          wins: row.wins + (won ? 1 : 0),
+          top_elo: Math.max(row.top_elo || 0, won ? BOTS[botNo][0] : 0),
+          updated_at: new Date().toISOString(),
+        };
+        await sb("chess_players?on_conflict=name", {
+          method: "POST", headers: { apikey: CFG.anonKey, Authorization: "Bearer " + CFG.anonKey, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+          body: JSON.stringify(body),
+        });
+      }
+
+      async function loadBoard() {
+        $("#rows").innerHTML = `<tr><td colspan="5">Loading…</td></tr>`;
+        try {
+          const rows = await sb("chess_players?select=name,beaten,games,wins,top_elo&order=top_elo.desc,games.desc");
+          if (!rows.length) { $("#rows").innerHTML = `<tr><td colspan="5">No games yet. Be the first!</td></tr>`; return; }
+          $("#rows").innerHTML = rows.map(r => {
+            const beaten = (r.beaten || []).length;
+            return `<tr><td><b>${r.name}</b></td><td class="num">${beaten}</td><td class="num">${30 - beaten}</td><td class="num">${r.top_elo || 100}</td><td class="num">${r.wins} / ${r.games}</td></tr>`;
+          }).join("");
+          $("#boardNote").textContent = "Approx. Elo = the strongest bot a friend has beaten.";
+        } catch (err) {
+          $("#rows").innerHTML = `<tr><td colspan="5">Could not load the leaderboard (${err.message}).</td></tr>`;
+        }
+      }
+
+      /* ---------- picker ---------- */
+      function show(which) {
+        ["picker", "board", "game"].forEach(id => $("#" + id).classList.toggle("hidden", id !== which));
+        window.scrollTo(0, 0);
+        if (which === "board") loadBoard();
+      }
+      $("#navBots").addEventListener("click", () => { stopClock(); show("picker"); });
+      $("#navBoard").addEventListener("click", () => show("board"));
+
+      document.querySelectorAll("#modes [data-mode]").forEach(b => b.addEventListener("click", () => {
+        mode = b.dataset.mode;
+        document.querySelectorAll("#modes [data-mode]").forEach(x => x.classList.toggle("btn--on", x === b));
+      }));
+
+      const botsEl = $("#bots");
+      BOTS.forEach((b, i) => {
+        const hue = 330 - i * 2.4;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bot";
+        btn.style.background = `linear-gradient(160deg, hsl(${hue} 90% 92%), hsl(${hue} 70% 82%))`;
+        btn.innerHTML = `<div class="bot__avatar">${b[2]}</div><span class="bot__name">${b[1]}</span><span class="bot__elo">Elo ${b[0]}</span><span class="bot__think">needs ~${think(b[0])} s per move</span><span class="bot__line">${b[3]}</span>`;
+        btn.addEventListener("click", () => {
+          if (!user) return askSignIn(() => startGame(i));
+          startGame(i);
+        });
+        botsEl.appendChild(btn);
+      });
+
+      /* ---------- clocks ---------- */
+      const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+      function paintClock() {
+        const el = $("#myClock");
+        el.textContent = fmt(clockMs);
+        el.classList.toggle("low", clockMs < 10000);
+      }
+      function startClock() {
+        stopClock();
+        if (!MODES[mode].ms) return;
+        lastTick = Date.now();
+        clockTimer = setInterval(() => {
+          if (over || state.turn !== "w") { lastTick = Date.now(); return; }
+          clockMs -= Date.now() - lastTick;
+          lastTick = Date.now();
+          paintClock();
+          if (clockMs <= 0) { clockMs = 0; paintClock(); flagged(); }
+        }, 200);
+      }
+      function stopClock() { clearInterval(clockTimer); clockTimer = null; }
+      function flagged() { stopClock(); endGame({ over: true, result: "0-1", text: "out of time" }); }
+
+      /* ---------- game ---------- */
+      function startGame(i) {
+        botIdx = i;
+        bot = BOTS[i];
+        state = E.start();
+        history = []; sans = []; keys = [E.key(state)]; halfmoves = 0;
+        selected = null; targets = []; last = null; over = false; thinking = false; pendingPromo = null;
+        $("#oppAv").textContent = bot[2];
+        $("#oppName").textContent = bot[1];
+        $("#oppElo").textContent = "Elo " + bot[0] + " · needs ~" + think(bot[0]) + " s per move";
+        $("#resultBox").innerHTML = "";
+        const clock = MODES[mode].ms > 0;
+        clockMs = MODES[mode].ms;
+        $("#myClock").classList.toggle("hidden", !clock);
+        $("#oppClock").classList.add("hidden");
+        if (clock) paintClock();
+        say(bot[3]);
+        setStatus("Your move");
+        $("#moves").innerHTML = "";
+        show("game");
+        render();
+        startClock();
+      }
+
+      function say(t) { $("#bubble").textContent = t; }
+      function setStatus(t) { $("#status").textContent = t; }
+
+      function render() {
+        boardEl.innerHTML = "";
+        for (let i = 0; i < 64; i++) {
+          const [r, c] = E.rc(i);
+          const sq = document.createElement("div");
+          sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
+          if (last && (i === last.f || i === last.t)) sq.classList.add("last");
+          if (selected === i) sq.classList.add("sel");
+          const t = targets.find(m => m.t === i);
+          if (t) sq.classList.add("target", state.board[i] ? "cap" : "");
+          const p = state.board[i];
+          if (p) {
+            const span = document.createElement("span");
+            span.className = "pc " + (p === p.toUpperCase() ? "w" : "b");
+            span.textContent = GLYPH[p];
+            sq.appendChild(span);
+          }
+          sq.addEventListener("click", () => tap(i));
+          boardEl.appendChild(sq);
+        }
+        const ml = $("#moves");
+        ml.innerHTML = sans.map((h, n) => `<li>${n % 2 === 0 ? (n / 2 + 1) + ". " : ""}${h}</li>`).join("");
+        ml.scrollTop = ml.scrollHeight;
+      }
+
+      function tap(i) {
+        if (over || thinking || state.turn !== "w" || pendingPromo) return;
+        const p = state.board[i];
+        if (selected !== null) {
+          const m = targets.find(x => x.t === i);
+          if (m) {
+            const promos = targets.filter(x => x.t === i && x.promo);
+            if (promos.length) return askPromotion(m, promos);
+            return playMove(m);
+          }
+        }
+        if (p && E.color(p) === "w") {
+          selected = i;
+          targets = E.legal(state).filter(m => m.f === i);
+        } else {
+          selected = null; targets = [];
+        }
+        render();
+      }
+
+      function askPromotion(m, promos) {
+        pendingPromo = promos;
+        const pick = $("#promoPick");
+        pick.innerHTML = "";
+        [["q", "♕"], ["r", "♖"], ["b", "♗"], ["n", "♘"]].forEach(([letter, glyph]) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = glyph;
+          b.setAttribute("aria-label", "promote to " + letter);
+          b.addEventListener("click", () => {
+            $("#promo").classList.add("hidden");
+            const chosen = promos.find(x => x.promo === letter);
+            pendingPromo = null;
+            playMove(chosen);
+          });
+          pick.appendChild(b);
+        });
+        $("#promo").classList.remove("hidden");
+      }
+
+      function playMove(m) {
+        const capture = !!state.board[m.t] || m.ep;
+        const pawn = state.board[m.f].toLowerCase() === "p";
+        halfmoves = (capture || pawn) ? 0 : halfmoves + 1;
+        sans.push(E.sqName(m.f) + "–" + E.sqName(m.t) + (m.promo ? "=" + m.promo.toUpperCase() : ""));
+        last = { f: m.f, t: m.t };
+        state = E.make(state, m);
+        keys.push(E.key(state));
+        if (mode !== "none" && MODES[mode].inc) clockMs += MODES[mode].inc;
+        selected = null; targets = [];
+        render();
+        if (!checkEnd()) botTurn();
+      }
+
+      function botTurn() {
+        thinking = true;
+        setStatus(bot[1] + " is thinking… (~" + think(bot[0]) + " s)");
+        setTimeout(() => {
+          const m = E.botMove(state, bot[0]);
+          if (!m) { thinking = false; checkEnd(); return; }
+          const capture = !!state.board[m.t] || m.ep;
+          const pawn = state.board[m.f].toLowerCase() === "p";
+          halfmoves = (capture || pawn) ? 0 : halfmoves + 1;
+          sans.push(E.sqName(m.f) + "–" + E.sqName(m.t) + (m.promo ? "=" + m.promo.toUpperCase() : ""));
+          last = { f: m.f, t: m.t };
+          state = E.make(state, m);
+          keys.push(E.key(state));
+          thinking = false;
+          render();
+          if (!checkEnd()) {
+            setStatus("Your move");
+            say(E.inCheck(state, "w") ? "Check! Careful~" : "Your turn!");
+          }
+        }, think(bot[0]) * 1000);
+      }
+
+      function checkEnd() {
+        const s = E.status(state, keys.slice(0, -1), halfmoves);
+        if (!s.over) return false;
+        endGame(s);
+        return true;
+      }
+
+      function endGame(s) {
+        over = true;
+        stopClock();
+        const youWon = s.result === "1-0";
+        const draw = s.result === "1/2-1/2";
+        const outcome = draw ? "draw" : youWon ? "win" : "loss";
+        const label = draw ? "Draw by " + s.text : youWon ? "You won!" : (s.text === "out of time" ? "You ran out of time" : "You lost");
+        setStatus(label);
+        say(draw ? "A draw. Good game!" : youWon ? "Ah… you beat me. Next time!" : "Checkmate! Good game~");
+        if (user) {
+          recordResult(user, botIdx, outcome).catch(() => {});
+        }
+        showResult(outcome, label);
+      }
+
+      // review: label each of your moves by how much it cost compared with the best move
+      function review() {
+        let s = E.start();
+        const out = [];
+        for (let n = 0; n < sans.length; n++) {
+          const [from, to] = sans[n].split("–").map(x => x.slice(0, 2));
+          const m = E.legal(s).find(x => E.sqName(x.f) === from && E.sqName(x.t) === to && (!x.promo || sans[n].includes("=" + x.promo.toUpperCase())));
+          if (!m) break;
+          if (s.turn === "w") {
+            const ranked = E.scoreMoves(s, 2);
+            const best = ranked[0].v;
+            const mine = ranked.find(r => r.m.f === m.f && r.m.t === m.t && r.m.promo === m.promo);
+            const loss = best - (mine ? mine.v : best);
+            const isBest = mine === ranked[0];
+            const capture = !!s.board[m.t] || m.ep;
+            let label;
+            if (isBest && capture) label = "Brilliant";
+            else if (isBest) label = "Excellent";
+            else if (loss <= 20) label = "Great";
+            else if (loss <= 60) label = "Good";
+            else if (loss <= 200) label = "Mistake";
+            else label = "Blunder";
+            out.push({ san: sans[n], label });
+          }
+          s = E.make(s, m);
+        }
+        return out;
+      }
+
+      function showResult(outcome, label) {
+        const box = $("#resultBox");
+        const again = `<div class="btns"><button class="btn btn--pink" id="again" type="button">New game</button><button class="btn" id="close" type="button">Close</button></div>`;
+        if (outcome !== "win") {
+          box.innerHTML = `<h2>${label}</h2><p>${outcome === "draw" ? "Even match." : "Try again, you can do it!"}</p>` + again;
+        } else {
+          box.innerHTML = `<h2>You won!</h2><p>Reviewing your moves…</p>`;
+        }
+        $("#result").classList.remove("hidden");
+        wireResult();
+        if (outcome === "win") {
+          setTimeout(() => {
+            const labels = review();
+            const counts = {};
+            labels.forEach(l => counts[l.label] = (counts[l.label] || 0) + 1);
+            const order = ["Brilliant", "Excellent", "Great", "Good", "Mistake", "Blunder"];
+            const summary = order.filter(k => counts[k]).map(k => `<span class="tag tag--${k}">${k} ×${counts[k]}</span>`).join(" ");
+            const list = labels.map((l, n) => `<li><span>${n + 1}. ${l.san}</span><span class="tag tag--${l.label}">${l.label}</span></li>`).join("");
+            box.innerHTML = `<h2>You won!</h2><p>Here is how you played:</p><p>${summary}</p><ul class="review">${list}</ul>` + again;
+            wireResult();
+          }, 50);
+        }
+      }
+
+      function wireResult() {
+        const again = document.getElementById("again"), close = document.getElementById("close");
+        if (again) again.onclick = () => { $("#result").classList.add("hidden"); show("picker"); };
+        if (close) close.onclick = () => $("#result").classList.add("hidden");
+      }
+
+      $("#newGame").addEventListener("click", () => { stopClock(); show("picker"); });
+      $("#resign").addEventListener("click", () => {
+        if (over) return;
+        endGame({ over: true, result: "0-1", text: "resigned" });
+      });
+    })();
+  </script>
+</body>
+</html>
