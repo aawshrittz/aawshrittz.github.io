@@ -13,17 +13,8 @@
   const pick = arr => arr[Math.random() * arr.length | 0];
   const rand = (a, b) => a + Math.random() * (b - a);
 
-  // Miku-style lines, written for this site (not song lyrics)
-  const LINES = [
-    "Hi hi~ Miku here! Let's sing together ♪",
-    "Yahoo! Thanks for visiting my site~",
-    "Ready, set, sing! ♪ Ahaha~",
-    "Hehe, my teal pigtails are ready!",
-    "Don't poke me, I'm a digital idol, ne?",
-    "Peek-a-boo~ I'm right here on the page!",
-    "Sing with me, sing, sing~ ♪",
-    "Sync rate 100%! Let's go, Miku power!",
-  ];
+  // the Reze page lines (the Miku lines now live only on the Miku page)
+  const LINES = ["Hmph, keep up!", "Merry Christmas~", "Sync rate 100%!", "I'm not lonely, baka!", "Don't poke me!", "Ho ho… baka."];
   // a page can set its own lines and welcome before this script loads (the Miku page does)
   const LINE_SET = window.PET_LINES || LINES;
   const WELCOME = window.PET_WELCOME || "Welcome to my site! Make yourself at home ♪";
