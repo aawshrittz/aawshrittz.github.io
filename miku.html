@@ -1,214 +1,204 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Miku — Aawshrit</title>
-  <meta name="description" content="Aawshrit's Miku world: photos, goals, ideas and family.">
+  <meta name="description" content="Aawshrit's Miku side: photos, a video, goals, ideas and family.">
+  <meta name="theme-color" content="#effdfb">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>♪</text></svg>">
-  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700;900&family=VT323&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/manga.css">
+  <link rel="stylesheet" href="assets/css/miku.css">
+      <link rel="stylesheet" href="assets/css/features.css">
   <style>
-    :root {
-      --teal: #39c5bb;
-      --mint: #b8f2ea;
-      --leek: #2fbf6a;
-      --ink: #123a40;
-      --paper: #effdfb;
-      --pink: #ff6fb0;
-      --card: #ffffff;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); font-family: "Zen Maru Gothic", system-ui, sans-serif; }
-    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image: linear-gradient(rgba(57,197,187,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(57,197,187,.12) 1px, transparent 1px);
-      background-size: 26px 26px; }
-
-    .nav { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: var(--ink); color: #fff; }
-    .nav a { color: #fff; text-decoration: none; font-weight: 900; font-size: 14px; padding: 4px 10px; border-radius: 999px; }
-    .nav a:hover { background: var(--teal); }
-    .nav__logo { font-family: "VT323", monospace; font-size: 24px; letter-spacing: .05em; }
-
-    main { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 22px 16px 60px; display: flex; flex-direction: column; gap: 22px; }
-
-    .hero { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    @media (min-width: 760px) { .hero { grid-template-columns: 1fr 1fr; align-items: center; } }
-
-    .box { background: var(--card); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 7px 7px 0 var(--ink); padding: 18px; }
-
-    .char { position: relative; padding: 0; overflow: hidden; background: var(--mint); }
-    .char img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-    .char img.is-hidden { display: none; }
-    .char__tag { position: absolute; left: 12px; top: 12px; background: var(--ink); color: #fff; font-weight: 900; font-size: 12px; letter-spacing: .12em; padding: 4px 10px; border-radius: 999px; }
-
-    .title h1 { margin: 0; font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; font-size: clamp(42px, 10vw, 92px); line-height: .95; text-transform: uppercase; color: var(--teal); text-shadow: 4px 4px 0 var(--ink); }
-    .title p { margin: 12px 0 0; font-weight: 700; font-size: 16px; line-height: 1.6; }
-    .eyebrow { margin: 0 0 8px; font-weight: 900; letter-spacing: .15em; font-size: 12px; color: var(--pink); }
-
-    /* pull ring, same idea as Osaragi's pin */
-    .pull { margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--ink); font-weight: 900; }
-    .pull__ring { position: relative; width: 58px; height: 58px; border-radius: 50%; border: 4px solid var(--ink); background: radial-gradient(circle at 35% 30%, #fff, var(--teal) 65%); box-shadow: 0 5px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
-    .pull__ring::after { content: ""; position: absolute; left: 50%; top: -16px; width: 24px; height: 24px; margin-left: -12px; border: 4px solid var(--ink); border-radius: 50%; border-bottom-color: transparent; }
-    .pull:active .pull__ring { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
-    .pull.is-shaking .pull__ring { animation: shake .5s ease; }
-    @keyframes shake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-14deg) translateY(6px); } 60% { transform: rotate(10deg) translateY(4px); } }
-
-    .video { display: flex; flex-direction: column; gap: 12px; }
-    .video video { width: 100%; border-radius: 14px; border: 3px solid var(--ink); background: #000; }
-    .video__row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .btn { font: inherit; font-weight: 900; font-size: 15px; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 9px 16px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
-    .btn--teal { background: var(--teal); }
-    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-    .video small { font-weight: 700; }
-
-    .panel h2 { margin: 0 0 14px; font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; font-size: clamp(24px, 4vw, 34px); text-transform: uppercase; }
-    .panel h2 span { color: var(--pink); }
-
-    .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
-    .photos figure { margin: 0; background: #fff; border: 3px solid var(--ink); border-radius: 8px; padding: 6px 6px 10px; box-shadow: 4px 4px 0 var(--ink); }
-    .photos figure:nth-child(odd) { transform: rotate(-1.5deg); }
-    .photos figure:nth-child(even) { transform: rotate(1.5deg); }
-    .photos img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border: 2px solid var(--ink); }
-    .photos figcaption { font-family: "VT323", monospace; font-size: 20px; text-align: center; margin-top: 4px; }
-
-    .list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-    .list li { background: var(--mint); border: 2px solid var(--ink); border-radius: 14px; padding: 12px 14px; font-weight: 700; }
-    .list li b { display: block; font-size: 13px; letter-spacing: .08em; color: var(--ink); margin-bottom: 2px; }
-    .cols { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    @media (min-width: 760px) { .cols { grid-template-columns: 1fr 1fr; } }
-
-    .family { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
-    .person { background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 14px; box-shadow: 4px 4px 0 var(--teal); text-align: center; }
-    .person__photo { width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid var(--ink); background: var(--mint); display: grid; place-items: center; font-family: "Dela Gothic One", system-ui, sans-serif; font-size: 26px; }
-    .person h3 { margin: 0; font-size: 18px; }
-    .person p { margin: 4px 0 0; font-size: 14px; }
-    .person small { display: block; margin-top: 6px; font-weight: 900; color: var(--pink); letter-spacing: .08em; }
-
-    .foot { font-size: 13px; text-align: center; font-weight: 700; }
-    .foot a { color: var(--ink); font-weight: 900; }
+    .miku-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+    .miku-grid figure { margin: 0; background: #fff; border: 3px solid var(--ink); border-radius: 10px; padding: 8px; box-shadow: 5px 5px 0 var(--ink); }
+    .miku-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border: 2px solid var(--ink); }
+    .miku-cols { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 760px) { .miku-cols { grid-template-columns: 1fr 1fr; } }
+    .miku-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+    .miku-list li { background: var(--paper-2); border: 3px solid var(--ink); border-radius: 14px; padding: 14px 16px; font-weight: 700; color: var(--ink); }
+    .miku-list li b { display: block; font-size: 12px; letter-spacing: .1em; }
+    .miku-video { width: 100%; max-width: 900px; display: block; margin: 0 auto; border: 3px solid var(--ink); border-radius: 14px; background: #000; }
+    .miku-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; margin-top: 14px; }
+    .miku-sound { font: inherit; font-weight: 900; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); border-radius: 999px; padding: 9px 18px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+    .miku-family { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+    .miku-person { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 18px; padding: 16px; text-align: center; box-shadow: 5px 5px 0 var(--red); }
+    .miku-person__photo { width: 96px; height: 96px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper-2); display: grid; place-items: center; font-family: "Dela Gothic One", system-ui, sans-serif; font-size: 28px; }
+    .miku-person h3 { margin: 0; font-size: 19px; }
+    .miku-person p { margin: 4px 0 0; font-size: 14px; }
+    .miku-person small { display: block; margin-top: 8px; font-weight: 900; letter-spacing: .08em; color: var(--red); }
+    .miku-about { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 18px; padding: 20px; box-shadow: 6px 6px 0 var(--ink); }
+    .miku-about img { width: 100%; max-width: 360px; aspect-ratio: 4 / 5; object-fit: cover; border: 3px solid var(--ink); border-radius: 12px; display: block; margin: 0 auto; }
+    .miku-about p { font-size: 17px; line-height: 1.7; margin: 0 0 12px; }
+    .miku-family-link { font-weight: 900; color: var(--ink); }
+    @media (min-width: 760px) { .miku-about { grid-template-columns: 300px 1fr; } }
   </style>
 </head>
-<body>
+<body class="miku-page" data-mode="cute">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="slash" id="slash" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
   <header class="nav">
-    <a class="nav__logo" href="continue.html">♪ MIKU ♪</a>
-    <nav style="display:flex;gap:6px;flex-wrap:wrap">
+    <a href="#top" class="nav__logo">
+      <span class="nav__logo-main">AAWSHRIT</span>
+      <span class="nav__logo-jp">ミク</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#video">Video</a>
       <a href="#photos">Photos</a>
       <a href="#goals">Goals</a>
-      <a href="#ideas">Ideas</a>
-      <a href="#family">Family</a>
+      <a href="#about">About</a>
+      <a href="miku-family.html">Family</a>
       <a href="continue.html">Worlds</a>
     </nav>
   </header>
 
-  <main>
+  <main id="top">
+
+    <!-- ============ HERO: manga page ============ -->
     <section class="hero">
-      <figure class="box char">
-        <span class="char__tag">Aawshrit</span>
-        <img id="char" src="assets/img/miku/miku-user-1.jpeg" alt="Aawshrit, Miku side">
-      </figure>
+      <div class="page">
+        <figure class="panel panel--char">
+          <div class="speedlines"></div>
+          <img class="girl girl--cute" src="assets/img/miku/miku-user-1.jpeg" alt="Aawshrit, green Miku, bright side" width="800" height="1000">
+          <img class="girl girl--killer" src="assets/img/miku/miku-user-2.jpeg" alt="Aawshrit, black Miku, dark side" width="800" height="1000">
+          <div class="halftone halftone--corner"></div>
+          <span class="vertical-jp">初音ミク</span>
+        </figure>
 
-      <div class="box title">
-        <p class="eyebrow">MIKU SIDE · <span id="year"></span></p>
-        <h1>Aawshrit</h1>
-        <p>Photos, goals, ideas and the people who matter. Pull the ring and see the other side of the page.</p>
-        <button class="pull" id="pull" type="button">
-          <span class="pull__ring"></span><span id="pullLabel">pull to change</span>
-        </button>
+        <div class="panel panel--title">
+          <p class="eyebrow">MIKU SIDE — <span id="year"></span></p>
+          <h1 class="title title--sakamoto">
+            <span class="title__line" id="heroTitle">Bright on the outside.</span>
+          </h1>
+          <p class="lede" id="lede">Hi, I'm Aawshrit. Photos, a video, what I'm building and who I belong to. Pull the ring and see the other side.</p>
+          <div class="hero__actions">
+            <a href="#photos" class="btn btn--ink" data-magnetic>See photos →</a>
+            <button class="pin" id="pin" type="button" data-magnetic>
+              <span class="pin__ring"></span><span class="pin__label" id="pinLabel">pull to change</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel panel--bubble">
+          <div class="bubble" id="bubble">
+            <span id="bubbleText">Hi, I'm Miku. Bright, right?</span>
+          </div>
+          <figure class="osa-fanart">
+            <img src="assets/img/gallery/02.jpeg" alt="Miku art" loading="lazy" width="648" height="818">
+            <figcaption>Miku art</figcaption>
+          </figure>
+        </div>
+
+        <div class="panel panel--sfx">
+          <div class="halftone"></div>
+          <span class="sfx" id="sfx">ミク</span>
+          <span class="sfx sfx--2">♪</span>
+        </div>
       </div>
     </section>
 
-    <section class="box video" aria-label="Video">
-      <video id="vid" playsinline loop muted controls preload="auto" src="assets/video/ep01.mp4"></video>
-      <div class="video__row">
-        <button class="btn btn--teal" id="sound" type="button" aria-pressed="false">Sound: off</button>
-        <small>Around the world · Episode 01 (5 min)</small>
+    <!-- ============ TAPE ============ -->
+    <div class="tape" aria-hidden="true">
+      <div class="tape__track">
+        <span>BRIGHT ✦ ミク ✦ AAWSHRIT ✦ VIDEO ✦ PHOTOS ✦ GOALS ✦ 家族 ✦ PULL THE RING ✦ </span>
+        <span>BRIGHT ✦ ミク ✦ AAWSHRIT ✦ VIDEO ✦ PHOTOS ✦ GOALS ✦ 家族 ✦ PULL THE RING ✦ </span>
       </div>
-    </section>
-
-    <section class="box panel" id="photos">
-      <h2>Photos <span>♡</span></h2>
-      <div class="photos">
-        <figure><img src="assets/img/gallery/01.jpeg" alt="Photo 1" loading="lazy"><figcaption>01</figcaption></figure>
-        <figure><img src="assets/img/gallery/02.jpeg" alt="Photo 2" loading="lazy"><figcaption>02</figcaption></figure>
-        <figure><img src="assets/img/gallery/03.jpeg" alt="Photo 3" loading="lazy"><figcaption>03</figcaption></figure>
-        <figure><img src="assets/img/gallery/04.jpeg" alt="Photo 4" loading="lazy"><figcaption>04</figcaption></figure>
-        <figure><img src="assets/img/gallery/05.jpeg" alt="Photo 5" loading="lazy"><figcaption>05</figcaption></figure>
-        <figure><img src="assets/img/gallery/06.jpeg" alt="Photo 6" loading="lazy"><figcaption>06</figcaption></figure>
-        <figure><img src="assets/img/gallery/07.jpeg" alt="Photo 7" loading="lazy"><figcaption>07</figcaption></figure>
-        <figure><img src="assets/img/gallery/08.jpeg" alt="Photo 8" loading="lazy"><figcaption>08</figcaption></figure>
-      </div>
-    </section>
-
-    <div class="cols">
-      <section class="box panel" id="goals">
-        <h2>Future <span>goals</span></h2>
-        <ul class="list">
-          <li><b>GOAL 01</b>Write your first goal here.</li>
-          <li><b>GOAL 02</b>Write your second goal here.</li>
-          <li><b>TRAVEL</b>Write the places you want to go here.</li>
-        </ul>
-      </section>
-
-      <section class="box panel" id="ideas">
-        <h2>Current <span>ideas</span></h2>
-        <ul class="list">
-          <li><b>IDEA 01</b>Write what you are working on now.</li>
-          <li><b>IDEA 02</b>Write the next idea here.</li>
-        </ul>
-      </section>
     </div>
 
-    <section class="box panel" id="family">
-      <h2>Family <span>♡</span></h2>
-      <div class="family">
-        <article class="person">
-          <div class="person__photo">1</div>
-          <h3>Name</h3>
-          <p>Write a line about them here.</p>
-          <small>RELATION</small>
-        </article>
-        <article class="person">
-          <div class="person__photo">2</div>
-          <h3>Name</h3>
-          <p>Write a line about them here.</p>
-          <small>RELATION</small>
-        </article>
-        <article class="person">
-          <div class="person__photo">3</div>
-          <h3>Name</h3>
-          <p>Write a line about them here.</p>
-          <small>RELATION</small>
-        </article>
+    <!-- ============ VIDEO ============ -->
+    <section class="section section--dark" id="video">
+      <header class="section__head reveal">
+        <span class="section__num">01</span>
+        <h2 class="section__title" data-cap="動画">Video</h2>
+        <span class="section__jp">動画</span>
+      </header>
+      <video class="miku-video" id="vid" playsinline loop muted controls preload="auto" src="assets/video/ep01.mp4"></video>
+      <div class="miku-row">
+        <button class="miku-sound" id="sound" type="button" aria-pressed="false">Sound: off</button>
+        <span>Around the world · Episode 01 (5 min) · MMD by @heirol_v</span>
       </div>
     </section>
 
-    <p class="foot">Video: MMD by @heirol_v. <a href="continue.html">Choose a world →</a></p>
+    <!-- ============ PHOTOS ============ -->
+    <section class="section" id="photos">
+      <header class="section__head reveal">
+        <span class="section__num">02</span>
+        <h2 class="section__title" data-cap="写真">Photos</h2>
+        <span class="section__jp">写真</span>
+      </header>
+      <div class="miku-grid">
+        <figure class="reveal"><img src="assets/img/gallery/01.jpeg" alt="Miku art 1" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/img/gallery/02.jpeg" alt="Miku art 2" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/img/gallery/03.jpeg" alt="Miku art 3" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/img/gallery/04.jpeg" alt="Miku art 4" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/img/gallery/05.jpeg" alt="Miku art 5" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/img/gallery/06.jpeg" alt="Miku art 6" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/img/gallery/07.jpeg" alt="Miku art 7" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/img/gallery/08.jpeg" alt="Miku art 8" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- ============ GOALS + IDEAS ============ -->
+    <section class="section section--dark" id="goals">
+      <header class="section__head reveal">
+        <span class="section__num">03</span>
+        <h2 class="section__title" data-cap="目標">Goals</h2>
+        <span class="section__jp">目標</span>
+      </header>
+      <div class="miku-cols">
+        <div class="reveal">
+          <h3>Future goals &amp; travel</h3>
+          <ul class="miku-list">
+            <li><b>GOAL 01</b>Write your first goal here.</li>
+            <li><b>GOAL 02</b>Write your second goal here.</li>
+            <li><b>TRAVEL</b>Write the places you want to go here.</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <h3>Current ideas</h3>
+          <ul class="miku-list">
+            <li><b>IDEA 01</b>Write what you are working on now.</li>
+            <li><b>IDEA 02</b>Write the next idea here.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ME ============ -->
+    <section class="section" id="about">
+      <header class="section__head reveal">
+        <span class="section__num">04</span>
+        <h2 class="section__title" data-cap="自己紹介">About me</h2>
+        <span class="section__jp">自己紹介</span>
+      </header>
+      <div class="miku-about reveal">
+        <figure><img src="assets/img/miku/miku-user-2.jpeg" alt="Aawshrit, black Miku" loading="lazy"></figure>
+        <div>
+          <p>I'm Aawshrit, a Class 12 student, an otaku and an aspiring programmer who likes making up worlds.</p>
+          <p>This is my Miku side: the photos I like, the video I made, what I'm working on and the people who matter. Write more about yourself here.</p>
+          <p><a class="miku-family-link" href="miku-family.html">Meet my family →</a></p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
+  <footer class="footer">
+    <small>© <span id="year2"></span> Aawshrit · Video: MMD by @heirol_v. <a href="continue.html">Choose a world →</a></small>
+  </footer>
+
+  <script src="assets/js/miku.js"></script>
   <script>
     (() => {
-      // pull ring: cycles through your Miku photos
-      const SRCS = [
-        "assets/img/miku/miku-user-1.jpeg",
-        "assets/img/miku/miku-user-2.jpeg",
-        "assets/img/gallery/01.jpeg",
-        "assets/img/gallery/02.jpeg",
-        "assets/img/gallery/03.jpeg",
-        "assets/img/gallery/04.jpeg"
-      ];
-      const pull = document.getElementById("pull");
-      const char = document.getElementById("char");
-      const label = document.getElementById("pullLabel");
-      let k = 0;
-      pull.addEventListener("click", () => {
-        k = (k + 1) % SRCS.length;
-        char.src = SRCS[k];
-        label.textContent = "pull again (" + (k + 1) + "/" + SRCS.length + ")";
-        pull.classList.remove("is-shaking"); void pull.offsetWidth; pull.classList.add("is-shaking");
-      });
-
-      // the 5-minute episode, with sound
-      const vid = document.getElementById("vid");
-      const sound = document.getElementById("sound");
+      const vid = document.getElementById("vid"), sound = document.getElementById("sound");
       sound.addEventListener("click", () => {
         vid.muted = !vid.muted;
         sound.textContent = vid.muted ? "Sound: off" : "Sound: on";
@@ -216,7 +206,6 @@
         vid.play().catch(() => {});
       });
       vid.play().catch(() => {});
-      document.getElementById("year").textContent = new Date().getFullYear();
     })();
   </script>
 </body>

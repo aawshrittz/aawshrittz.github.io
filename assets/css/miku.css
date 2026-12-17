@@ -1,0 +1,126 @@
+/* Miku page: same layout as the Osaragi page, in Miku colours.
+   Light side = green Miku (cute). Dark side = black Miku (killer), turned on by the pull ring. */
+
+:root {
+  --paper: #effdfb; --paper-2: #b8f2ea; --ink: #123a40; --ink-soft: #3d6b70; --osa-ink: #123a40;
+  --red: #39c5bb; --tone: rgba(18, 58, 64, .14); --bubble: #ffffff;
+  --pink: #39c5bb; --pink-2: #b8f2ea; --violet: #2fbf6a; --green: #2fbf6a;
+}
+
+body[data-mode="killer"] {
+  --paper: #05090b; --paper-2: #0b1a1e; --ink: #d8fff9; --ink-soft: #8fd6cf; --osa-ink: #d8fff9;
+  --red: #39c5bb; --tone: rgba(216, 255, 249, .14); --bubble: #0b1a1e;
+  --pink: #39c5bb; --pink-2: #0d2a2f; --violet: #2fbf6a; --green: #2fbf6a;
+}
+
+/* the sharp side is a slash across the screen */
+.slash {
+  position: fixed; left: -20%; top: 40%; width: 140%; height: 6px; z-index: 95;
+  background: #39c5bb; transform: rotate(-12deg) scaleX(0); pointer-events: none; opacity: 0;
+}
+.slash.is-on { animation: slash .7s var(--ease); }
+@keyframes slash {
+  0% { transform: rotate(-12deg) scaleX(0); opacity: 1; }
+  50% { transform: rotate(-12deg) scaleX(1); opacity: 1; }
+  100% { transform: rotate(-12deg) scaleX(1); opacity: 0; }
+}
+
+/* ---------- falling petals (both sides; dimmer on the sharp side) ---------- */
+.petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.petal { position: absolute; top: -40px; font-size: 18px; opacity: .85; animation: fall linear infinite; }
+body[data-mode="killer"] .petal { opacity: .45; }  /* stay falling in the sharp side and dim, in both themes */
+@keyframes fall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .petal { display: none; } }
+
+/* ---------- the girl: two drawings, swapped by the pin ---------- */
+.girl { position: absolute; left: 50%; bottom: 0; height: 92%; width: auto; transform: translateX(-50%); z-index: 2; }
+.girl--killer { display: none; }
+.girl { transform-origin: 50% 100%; animation: girl-idle 3.6s ease-in-out infinite; }
+@keyframes girl-idle {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(0); }
+  25% { transform: translateX(-50%) translateY(-8px) rotate(-.6deg); }
+  50% { transform: translateX(-50%) translateY(-3px) rotate(0); }
+  75% { transform: translateX(-50%) translateY(-9px) rotate(.6deg); }
+}
+/* the sharp side sways slowly and leans, like she is waiting */
+body[data-mode="killer"] .girl--killer { animation: girl-watch 3s ease-in-out infinite; }
+@keyframes girl-watch {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(-1.2deg); }
+  50% { transform: translateX(-50%) translateY(-6px) rotate(1.2deg); }
+}
+/* a twitch each time she changes */
+body.girl-flip .girl { animation: girl-flip .5s var(--ease); }
+@keyframes girl-flip {
+  0% { transform: translateX(-50%) scale(1); }
+  30% { transform: translateX(-50%) scale(.94) rotate(-3deg); }
+  60% { transform: translateX(-50%) scale(1.03) rotate(2deg); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .girl, body[data-mode="killer"] .girl--killer { animation: none; } }
+body[data-mode="killer"] .girl--cute { display: none; }
+body[data-mode="killer"] .girl--killer { display: block; }
+
+/* ---------- pin + text states ---------- */
+.pin.is-shaking { animation: shake .4s; }
+@keyframes shake { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+.pin__label { border-bottom-color: var(--red); }
+.bubble { transition: opacity .3s; }
+
+/* life timeline: cards as manga boxes */
+.timeline { list-style: none; margin: 0; padding: 0; max-width: 760px; display: grid; gap: 16px; }
+.timeline li {
+  background: var(--paper); border: var(--border); border-radius: 18px; padding: 18px 22px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.timeline b { display: block; font-family: var(--f-display); font-weight: 400; color: var(--red); margin-bottom: 4px; }
+.timeline p { margin: 0; color: var(--ink-soft); }
+
+/* manga slides */
+.slides { max-width: 760px; }
+.slide { background: var(--paper); border: var(--border); border-radius: 18px; padding: 16px; box-shadow: 6px 6px 0 var(--ink); }
+.slide__panel {
+  aspect-ratio: 4 / 3; border-radius: 12px; display: grid; place-items: center; border: var(--border);
+  background: repeating-linear-gradient(45deg, var(--pink-2) 0 10px, var(--paper) 10px 20px);
+}
+.slide__num { font-family: var(--f-display); font-size: 26px; background: var(--paper); padding: 6px 14px; border: var(--border); }
+.slide__caption { margin: 14px 4px 0; color: var(--ink-soft); }
+.slides__nav { display: flex; align-items: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
+.slides__nav button {
+  font: 700 14px var(--f-body); color: var(--ink); background: var(--paper); border: var(--border);
+  border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
+}
+.slides__nav button:active { transform: translate(3px, 3px); box-shadow: none; }
+.dots { display: flex; gap: 8px; }
+.dots button { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; padding: 0; cursor: pointer; }
+.dots button[aria-current="true"] { background: var(--red); }
+
+/* footer "to be continued" in this theme */
+.footer__tbc { color: var(--paper); background: var(--ink); }
+.footer__tbc::after { color: var(--pink); }
+
+/* the shared dark band becomes a soft band in this theme */
+.miku-page .section--dark {
+  background: var(--paper-2); color: var(--ink); border-color: var(--ink);
+  --ink: var(--osa-ink);
+}
+
+/* fan art under the speech bubble */
+.osa-fanart { position: absolute; left: 0; right: 0; bottom: 0; top: 40%; margin: 0; z-index: 1; }
+.osa-fanart img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; border-top: var(--border); }
+.osa-fanart figcaption {
+  position: absolute; right: 8px; bottom: 6px; font-size: 11px; font-weight: 700;
+  background: var(--paper); color: var(--ink); padding: 2px 8px; border: 2px solid var(--ink);
+}
+
+/* keep the portrait at its own proportions on every screen */
+.about__img img { height: auto; }
+
+/* the hero title wraps, so both "Sweet" and "Sharp" lines fit inside the panel */
+.miku-page .title { white-space: normal; font-size: clamp(30px, 9cqi, 96px); line-height: 1.05; }
+
+/* Sakamoto Days-style title: clean bold uppercase with a sharp red rule, no shadow */
+.miku-page .title--sakamoto {
+  font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .01em; line-height: .98;
+  border-left: .12em solid var(--red); padding-left: .22em;
+}
