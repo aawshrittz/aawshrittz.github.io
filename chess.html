@@ -9,7 +9,10 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>♞</text></svg>">
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700;900&family=VT323&display=swap" rel="stylesheet">
   <style>
-    :root { --ink: #2b1a33; --paper: #fff6fb; --pink: #ff8fb8; --red: #ff4f8b; --sq1: #ffe6f2; --sq2: #bdeee8; --hl: #ffd86b; }
+    :root { --ink: #2b1a33; --paper: #fff6fb; --card: #ffffff; --pink: #ff8fb8; --red: #ff4f8b; --sq1: #ffe6f2; --sq2: #bdeee8; --hl: #ffd86b; }
+    body.dark { --ink: #f3e6ff; --paper: #120c18; --card: #1f1629; --sq1: #3a2a4a; --sq2: #1d4a4d; --hl: #7a5a12; --pink: #ff6fa8; }
+    body.dark .pc.b { color: #f3e6ff; text-shadow: 0 0 2px #000; }
+    body.dark .pc.w { color: #ffffff; }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); font-family: "Zen Maru Gothic", system-ui, sans-serif; }
     header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px; background: var(--ink); color: #fff; }
@@ -18,10 +21,23 @@
     .title { font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; margin: 0; font-size: 22px; }
     .who { font-size: 14px; font-weight: 900; }
     main { max-width: 1040px; margin: 0 auto; padding: 16px; }
+    @media (max-width: 480px) {
+      main { padding: 12px 10px; }
+      .bots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .bot { padding: 10px 8px; min-width: 0; }
+      .bot__name { font-size: 14px; }
+      .bot__line, .bot__think { font-size: 11px; }
+      .panel { padding: 10px; }
+      .box { padding: 14px; }
+      .modes .btn { padding: 6px 12px; font-size: 14px; }
+      header { padding: 10px; }
+      .title { font-size: 18px; }
+      td, th { padding: 6px 5px; font-size: 13px; }
+    }
     .hidden { display: none !important; }
     h2.sec { font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; margin: 6px 0 10px; font-size: 26px; }
 
-    .btn { font: inherit; font-weight: 900; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+    .btn { font: inherit; font-weight: 900; color: var(--ink); background: var(--card); border: 3px solid var(--ink); border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
     .btn--pink { background: var(--pink); }
     .btn--on { background: var(--hl); }
     .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
@@ -35,7 +51,7 @@
     .bot:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
     .bot__avatar { font-size: 34px; line-height: 1; }
     .bot__name { display: block; font-weight: 900; font-size: 16px; margin-top: 6px; }
-    .bot__elo { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 900; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; }
+    .bot__elo { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 900; background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; }
     .bot__think { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; }
     .bot__line { display: block; margin-top: 6px; font-size: 12px; line-height: 1.4; }
 
@@ -60,7 +76,7 @@
     .pc.w { color: #fff; text-shadow: -1px -1px 0 var(--ink), 1px -1px 0 var(--ink), -1px 1px 0 var(--ink), 1px 1px 0 var(--ink), 0 3px 0 rgba(0,0,0,.2); }
     .pc.b { color: #2b1a33; text-shadow: 0 0 2px #fff; }
 
-    .panel { border: 3px solid var(--ink); border-radius: 18px; background: #fff; padding: 14px; box-shadow: 5px 5px 0 var(--ink); }
+    .panel { border: 3px solid var(--ink); border-radius: 18px; background: var(--card); padding: 14px; box-shadow: 5px 5px 0 var(--ink); }
     .opp, .me { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
     .opp__av { font-size: 40px; }
     .opp__name { font-weight: 900; font-size: 18px; }
@@ -81,19 +97,19 @@
     .pwrow .btn { padding: 6px 12px; font-size: 14px; }
     .err { color: #b3003c; font-weight: 900; min-height: 1.2em; margin: 8px 0 0; }
     .review { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
-    .review li { display: flex; justify-content: space-between; gap: 10px; background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; font-weight: 700; }
+    .review li { display: flex; justify-content: space-between; gap: 10px; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; font-weight: 700; }
     .tag { font-weight: 900; border-radius: 999px; padding: 0 8px; border: 2px solid var(--ink); white-space: nowrap; }
     .tag--Brilliant { background: #7ff0e2; }
     .tag--Excellent { background: #bff7c9; }
     .tag--Great { background: #d9f2ff; }
-    .tag--Good { background: #fff; }
+    .tag--Good { background: var(--card); }
     .tag--Mistake { background: #ffe39a; }
     .tag--Blunder { background: #ff9fb8; }
     .promo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
-    .promo button { font-size: 44px; background: #fff; border: 3px solid var(--ink); border-radius: 14px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+    .promo button { font-size: 44px; background: var(--card); border: 3px solid var(--ink); border-radius: 14px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
 
     /* leaderboard */
-    table { width: 100%; border-collapse: collapse; background: #fff; border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; }
     th, td { padding: 8px 10px; text-align: left; border-bottom: 2px solid var(--ink); }
     th { background: var(--pink); }
     td.num { font-family: "VT323", monospace; font-size: 22px; }
@@ -108,6 +124,8 @@
       <button type="button" id="navBoard">Leaderboard</button>
       <span class="who" id="who"></span>
       <button type="button" id="signBtn">Sign in</button>
+      <button type="button" id="modeBtn" aria-label="Dark mode">🌙</button>
+      <button type="button" id="musicBtn" aria-label="Music">♪ off</button>
       <a href="continue.html">← Worlds</a>
     </nav>
   </header>
@@ -196,6 +214,46 @@
     <div class="box" id="resultBox"></div>
   </div>
 
+  <script>
+    // theme and music: remembered on this phone
+    (() => {
+      const body = document.body;
+      const dark = () => { try { return localStorage.getItem("chess-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch { return "light"; } };
+      const paint = () => { body.classList.toggle("dark", dark() === "dark"); };
+      paint();
+      document.getElementById("modeBtn").addEventListener("click", () => {
+        try { localStorage.setItem("chess-theme", dark() === "dark" ? "light" : "dark"); } catch {}
+        paint();
+      });
+
+      // background music: the four songs in order, then again
+      const SONGS = [
+        "assets/audio/last-christmas.mp3",
+        "assets/audio/night-dancer.mp3",
+        "assets/audio/harvey-mashup.mp3",
+        "assets/audio/mk4.m4a",
+      ];
+      const audio = new Audio();
+      audio.preload = "auto";
+      audio.volume = 0.35;
+      let idx = 0, on = false;
+      try { on = localStorage.getItem("chess-music") !== "0"; } catch {}
+      const label = () => { document.getElementById("musicBtn").textContent = on ? "♪ on" : "♪ off"; };
+      const load = () => { audio.src = SONGS[idx]; };
+      audio.addEventListener("ended", () => { idx = (idx + 1) % SONGS.length; load(); audio.play().catch(() => {}); });
+      const play = () => { if (!on) return; if (!audio.src) load(); audio.play().catch(() => {}); };
+      document.getElementById("musicBtn").addEventListener("click", () => {
+        on = !on;
+        try { localStorage.setItem("chess-music", on ? "1" : "0"); } catch {}
+        label();
+        if (on) play(); else audio.pause();
+      });
+      // browsers only start sound after a tap, so keep trying on the first tap
+      ["pointerup", "keydown"].forEach(t => addEventListener(t, () => { if (on && audio.paused) play(); }, { passive: true }));
+      label();
+      if (on) play();
+    })();
+  </script>
   <script src="assets/js/chess-engine.js"></script>
   <script src="assets/js/chat.config.js"></script>
   <script src="assets/js/chat-members.js"></script>
