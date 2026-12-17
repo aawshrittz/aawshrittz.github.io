@@ -50,6 +50,9 @@
     .sq.last { background: var(--hl) !important; }
     .sq.sel { box-shadow: inset 0 0 0 4px var(--pink); }
     .sq.nomove { background-image: linear-gradient(45deg, transparent 45%, rgba(179, 0, 60, .35) 45%, rgba(179, 0, 60, .35) 55%, transparent 55%); }
+    .gamebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: center; gap: 12px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--ink); }
+    .gamebar .btn { box-shadow: none; }
+    #game { padding-bottom: 84px; }
     .hint { font-size: 13px; font-weight: 700; margin: 8px 0 0; }
     .sq.target::after { content: ""; position: absolute; width: 26%; height: 26%; border-radius: 50%; background: rgba(255, 79, 139, .55); }
     .sq.target.cap::after { width: 90%; height: 90%; background: transparent; border: 5px solid rgba(255, 79, 139, .7); border-radius: 50%; }
@@ -154,7 +157,7 @@
           </div>
           <p class="status" id="status">Your move</p>
           <ol class="moves" id="moves"></ol>
-          <div class="btns">
+          <div class="gamebar">
             <button class="btn" id="resign" type="button">Resign</button>
             <button class="btn btn--pink" id="newGame" type="button">New game</button>
           </div>
