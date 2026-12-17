@@ -3,65 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Continued — Choose a world · Aawshrit</title>
-  <meta name="description" content="Pick a world to continue: Reze, Osaragi or Miku.">
+  <title>To be continued — Where to? · Aawshrit</title>
+  <meta name="description" content="Pick where to go next: Reze, Osaragi or Miku.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>続</text></svg>">
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/features.css">
   <style>
-    .continue { min-height: 100vh; padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px); }
-    .continue__head { text-align: center; margin-bottom: clamp(24px, 4vw, 48px); }
-    .continue__kicker { font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; letter-spacing: .2em; color: var(--red); margin: 0 0 8px; }
-    .continue__title { font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; font-size: clamp(36px, 7vw, 88px); line-height: 1; margin: 0; text-transform: uppercase; }
-    .continue__sub { color: var(--ink-soft, #666); margin: 14px auto 0; max-width: 46ch; }
-    .worlds { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(16px, 2.5vw, 28px); max-width: 1100px; margin: 0 auto; }
-    .world { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s; box-shadow: 6px 6px 0 var(--ink); }
-    .world:hover, .world:focus-visible { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--red); }
-    .world__jp { font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; color: var(--red); font-size: 22px; margin: 0; }
-    .world__name { font-family: "Dela Gothic One", system-ui, sans-serif; font-size: clamp(24px, 3vw, 34px); margin: 0; line-height: 1.05; text-transform: uppercase; }
-    .world__desc { margin: 0; font-size: 15px; line-height: 1.5; }
-    .world__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding: 0; list-style: none; }
-    .world__tags li { font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 999px; }
-    .world--soon { opacity: .6; pointer-events: none; }
-    .world__now { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: var(--red); }
-    .continue__back { display: block; text-align: center; margin-top: 40px; color: var(--ink); font-weight: 700; }
+    :root { --ink: #111; --paper: #fff7f2; --red: #e4002b; --miku: #39c5bb; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); font-family: "Zen Kaku Gothic New", system-ui, sans-serif; }
+    .wrap { min-height: 100vh; padding: 28px 16px 40px; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+    .kicker { font-weight: 700; letter-spacing: .2em; color: var(--red); margin: 0; font-size: 14px; }
+    h1 { font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; font-size: clamp(30px, 7vw, 68px); line-height: 1.02; margin: 0; text-transform: uppercase; }
+    .lede { margin: 0; font-size: 16px; }
+    .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .choice { display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 3px solid var(--ink); border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 6px 6px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+    .choice:hover, .choice:focus-visible { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--red); }
+    .choice__num { font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .15em; color: var(--red); }
+    .choice__name { font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; font-size: 30px; line-height: 1; margin: 0; text-transform: uppercase; }
+    .choice__jp { font-weight: 700; color: var(--red); margin: 0; }
+    .choice__desc { margin: 0; font-size: 15px; line-height: 1.5; }
+    .choice--miku { background: var(--miku); }
+    .back { font-weight: 700; color: var(--ink); }
   </style>
 </head>
 <body>
-  <main class="continue">
-    <header class="continue__head">
-      <p class="continue__kicker">つづく ✦ TO BE CONTINUED</p>
-      <h1 class="continue__title">Choose your world</h1>
-      <p class="continue__sub">Three worlds, one site. Pick where you want to go next.</p>
-    </header>
+  <main class="wrap">
+    <p class="kicker">つづく ✦ TO BE CONTINUED</p>
+    <h1>Where do you<br>want to go?</h1>
+    <p class="lede">Pick one world. You can always come back.</p>
 
-    <section class="worlds" aria-label="Worlds">
-      <a class="world" href="index.html">
-        <span class="world__now">CURRENT</span>
-        <p class="world__jp">爆弾の悪魔</p>
-        <h2 class="world__name">Reze</h2>
-        <p class="world__desc">The Bomb Devil side: Christmas snow, Friends, Music and the stories.</p>
-        <ul class="world__tags"><li>Friends</li><li>Music</li><li>Christmas</li></ul>
+    <nav class="choices" aria-label="Where to go">
+      <a class="choice" href="index.html">
+        <span class="choice__num">1</span>
+        <p class="choice__jp">爆弾の悪魔</p>
+        <h2 class="choice__name">Reze</h2>
+        <p class="choice__desc">Friends and music. Christmas snow, the friend stories, and the song player.</p>
       </a>
 
-      <a class="world" href="osaragi.html">
-        <p class="world__jp">おさらぎ</p>
-        <h2 class="world__name">Osaragi</h2>
-        <p class="world__desc">Sweet or sharp, pull the pin. Profile and the chat box are here.</p>
-        <ul class="world__tags"><li>Profile</li><li>Chat</li><li>Pin theme</li></ul>
+      <a class="choice" href="osaragi.html">
+        <span class="choice__num">2</span>
+        <p class="choice__jp">おさらぎ</p>
+        <h2 class="choice__name">Osaragi</h2>
+        <p class="choice__desc">Chat box and profile. Sweet or sharp, pull the pin.</p>
       </a>
 
-      <a class="world" href="miku.html">
-        <span class="world__now">NEW</span>
-        <p class="world__jp">初音ミク</p>
-        <h2 class="world__name">Miku</h2>
-        <p class="world__desc">A retro, cute anime world with pastel skies and pixel sparkles.</p>
-        <ul class="world__tags"><li>Retro</li><li>Cute</li><li>Anime</li></ul>
+      <a class="choice choice--miku" href="miku.html">
+        <span class="choice__num">3</span>
+        <p class="choice__jp">写真と未来</p>
+        <h2 class="choice__name">Miku</h2>
+        <p class="choice__desc">Photos of Aawshrit, Miku art, two videos and future plans.</p>
       </a>
-    </section>
+    </nav>
 
-    <a class="continue__back" href="index.html">← Back to start</a>
+    <a class="back" href="index.html">← Back to start</a>
   </main>
 </body>
 </html>
