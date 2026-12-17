@@ -386,6 +386,13 @@ body.ready .title .ch {
   animation-delay: calc(var(--i) * 45ms + 100ms);
 }
 @keyframes drop { to { transform: none; opacity: 1; } }
+/* Chainsaw Man-style title: heavy, slanted, hard red offset shadow */
+.title--chainsaw {
+  font-family: "Dela Gothic One", system-ui, sans-serif; text-transform: uppercase;
+  line-height: .95; letter-spacing: -.01em; transform: skewX(-7deg); transform-origin: left bottom;
+  text-shadow: 4px 4px 0 var(--red), 8px 8px 0 var(--ink);
+}
+.title--chainsaw .title__line { -webkit-text-stroke: 1.5px var(--ink); }
 .title__line--outline:hover .ch { animation: none; opacity: 1; transform: none; color: var(--violet); -webkit-text-stroke-color: var(--violet); transition: color .2s; }
 
 .lede { max-width: 46ch; font-size: clamp(16px, 1.5vw, 19px); color: var(--ink-soft); margin: 18px 0 26px; }

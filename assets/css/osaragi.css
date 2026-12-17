@@ -124,3 +124,10 @@ body[data-mode="killer"] .girl--killer { display: block; }
 
 /* the hero title wraps, so both "Sweet" and "Sharp" lines fit inside the panel */
 .osaragi-page .title { white-space: normal; font-size: clamp(30px, 9cqi, 96px); line-height: 1.05; }
+
+/* Sakamoto Days-style title: clean bold uppercase with a sharp red rule, no shadow */
+.osaragi-page .title--sakamoto {
+  font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .01em; line-height: .98;
+  border-left: .12em solid var(--red); padding-left: .22em;
+}
