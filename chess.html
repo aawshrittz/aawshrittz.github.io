@@ -71,6 +71,9 @@
     .box h2 { font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; margin: 0 0 6px; font-size: 28px; }
     .box label { display: block; font-weight: 900; margin: 10px 0 4px; }
     .box input { width: 100%; font: inherit; padding: 10px; border: 3px solid var(--ink); border-radius: 12px; }
+    .pwrow { display: flex; gap: 8px; align-items: stretch; }
+    .pwrow input { flex: 1; min-width: 0; }
+    .pwrow .btn { padding: 6px 12px; font-size: 14px; }
     .err { color: #b3003c; font-weight: 900; min-height: 1.2em; margin: 8px 0 0; }
     .review { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
     .review li { display: flex; justify-content: space-between; gap: 10px; background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; font-weight: 700; }
@@ -165,7 +168,10 @@
       <label for="siName">Name</label>
       <input id="siName" autocomplete="username" required>
       <label for="siPass">Password</label>
-      <input id="siPass" type="password" autocomplete="current-password" required>
+      <div class="pwrow">
+        <input id="siPass" type="password" autocomplete="current-password" required>
+        <button class="btn" type="button" id="siShow" aria-label="Show password">Show</button>
+      </div>
       <p class="err" id="siErr"></p>
       <div class="btns"><button class="btn btn--pink" type="submit">Sign in</button><button class="btn" type="button" id="siClose">Cancel</button></div>
     </form>
@@ -253,11 +259,18 @@
         $("#siErr").textContent = "";
         $("#signIn").classList.remove("hidden");
         $("#siName").value = ""; $("#siPass").value = "";
+        $("#siPass").type = "password"; $("#siShow").textContent = "Show";
         $("#siName").focus();
         pendingAfterSignIn = then || null;
       }
       let pendingAfterSignIn = null;
       $("#siClose").addEventListener("click", () => $("#signIn").classList.add("hidden"));
+      $("#siShow").addEventListener("click", () => {
+        const pw = $("#siPass"), show = pw.type === "password";
+        pw.type = show ? "text" : "password";
+        $("#siShow").textContent = show ? "Hide" : "Show";
+        $("#siShow").setAttribute("aria-label", show ? "Hide password" : "Show password");
+      });
       $("#signForm").addEventListener("submit", async e => {
         e.preventDefault();
         const name = $("#siName").value.trim();
