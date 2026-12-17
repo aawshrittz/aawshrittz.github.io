@@ -412,7 +412,7 @@
           if (last && (i === last.f || i === last.t)) sq.classList.add("last");
           if (selected === i) sq.classList.add("sel");
           const t = targets.find(m => m.t === i);
-          if (t) sq.classList.add("target", state.board[i] ? "cap" : "");
+          if (t) { sq.classList.add("target"); if (state.board[i]) sq.classList.add("cap"); }
           else if (selected !== null && i !== selected) sq.classList.add("nomove");
           const p = state.board[i];
           if (p) {
