@@ -113,6 +113,7 @@
         <button class="btn btn--on" type="button" data-mode="none">No clock</button>
         <button class="btn" type="button" data-mode="bullet">Bullet 1+0</button>
         <button class="btn" type="button" data-mode="blitz">Blitz 3+2</button>
+        <button class="btn" type="button" data-mode="rapid">10 minutes</button>
       </div>
       <div class="bots" id="bots"></div>
     </section>
@@ -230,6 +231,7 @@
         none: { name: "No clock", ms: 0, inc: 0 },
         bullet: { name: "Bullet 1+0", ms: 60000, inc: 0 },
         blitz: { name: "Blitz 3+2", ms: 180000, inc: 2000 },
+        rapid: { name: "10 minutes", ms: 600000, inc: 0 },
       };
 
       const $ = s => document.querySelector(s);
