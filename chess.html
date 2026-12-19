@@ -135,6 +135,7 @@
     .tag--Good { background: var(--card); }
     .tag--Mistake { background: #ffe39a; }
     .tag--Blunder { background: #ff9fb8; }
+    .tag--Book { background: #e6d9ff; }
     .promo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
     .promo button { font-size: 44px; background: var(--card); border: 3px solid var(--ink); border-radius: 14px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
 
@@ -238,6 +239,23 @@
       </div>
     </section>
   </main>
+
+  <!-- review -->
+  <div class="overlay hidden" id="review" role="dialog" aria-modal="true" aria-labelledby="rvTitle">
+    <div class="box" style="max-width:520px;text-align:center">
+      <h2 id="rvTitle" style="margin-top:0">Review</h2>
+      <div class="board" id="rvBoard" style="margin:8px auto;max-width:min(88vw,420px)"></div>
+      <p class="status" id="rvLabel"></p>
+      <p class="intro" id="rvCount" style="margin:4px 0"></p>
+      <div class="btns" style="justify-content:center">
+        <button class="btn" id="rvFirst" type="button" aria-label="First move">⏮</button>
+        <button class="btn" id="rvPrev" type="button" aria-label="Previous move">◀</button>
+        <button class="btn" id="rvNext" type="button" aria-label="Next move">▶</button>
+        <button class="btn" id="rvLast" type="button" aria-label="Last move">⏭</button>
+      </div>
+      <div class="btns" style="justify-content:center"><button class="btn btn--pink" id="rvClose" type="button">Close</button></div>
+    </div>
+  </div>
 
   <!-- sign in -->
   <div class="overlay hidden" id="signIn" role="dialog" aria-modal="true" aria-labelledby="siTitle">
@@ -690,56 +708,87 @@
       }
 
       // review: label each of your moves by how much it cost compared with the best move
-      function review() {
-        let s = E.start();
-        const out = [];
+      // every move of the game with its label, and the board after each move
+      function buildReview() {
+        const snaps = [E.start()], labels = [];
+        let s = snaps[0];
         for (let n = 0; n < sans.length; n++) {
           const [from, to] = sans[n].split("–").map(x => x.slice(0, 2));
           const m = E.legal(s).find(x => E.sqName(x.f) === from && E.sqName(x.t) === to && (!x.promo || sans[n].includes("=" + x.promo.toUpperCase())));
           if (!m) break;
-          if (s.turn === myColor()) {
-            const ranked = E.scoreMoves(s, 2);
-            const best = ranked[0].v;
-            const mine = ranked.find(r => r.m.f === m.f && r.m.t === m.t && r.m.promo === m.promo);
-            const loss = best - (mine ? mine.v : best);
-            const isBest = mine === ranked[0];
-            const capture = !!s.board[m.t] || m.ep;
-            let label;
-            if (isBest && capture) label = "Brilliant";
-            else if (isBest) label = "Excellent";
-            else if (loss <= 20) label = "Great";
-            else if (loss <= 60) label = "Good";
-            else if (loss <= 200) label = "Mistake";
-            else label = "Blunder";
-            out.push({ san: sans[n], label });
-          }
+          const ranked = E.scoreMoves(s, 2);
+          const best = ranked[0].v;
+          const mine = ranked.find(r => r.m.f === m.f && r.m.t === m.t && r.m.promo === m.promo);
+          const loss = best - (mine ? mine.v : best);
+          const isBest = mine === ranked[0];
+          const capture = !!s.board[m.t] || m.ep;
+          let label;
+          if (n < 10 && loss <= 40) label = "Book";
+          else if (isBest && capture) label = "Brilliant";
+          else if (isBest) label = "Excellent";
+          else if (loss <= 20) label = "Great";
+          else if (loss <= 60) label = "Good";
+          else if (loss <= 200) label = "Mistake";
+          else label = "Blunder";
+          labels.push({ san: sans[n], label, by: s.turn, m });
           s = E.make(s, m);
+          snaps.push(s);
         }
-        return out;
+        return { snaps, labels };
       }
+
+      let rv = null, rvIdx = 0;
+      function renderInto(el, st, lastM, flip) {
+        el.innerHTML = "";
+        for (let k = 0; k < 64; k++) {
+          const i = flip ? 63 - k : k;
+          const [r, c] = E.rc(i);
+          const sq = document.createElement("div");
+          sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
+          if (lastM && (i === lastM.f || i === lastM.t)) sq.classList.add("last");
+          const p = st.board[i];
+          if (p) {
+            const span = document.createElement("span");
+            span.className = "pc " + (p === p.toUpperCase() ? "w" : "b");
+            span.textContent = GLYPH[p];
+            sq.appendChild(span);
+          }
+          el.appendChild(sq);
+        }
+      }
+      function drawReview() {
+        const lastL = rvIdx > 0 ? rv.labels[rvIdx - 1] : null;
+        renderInto($("#rvBoard"), rv.snaps[rvIdx], lastL && lastL.m, myColor() === "b");
+        $("#rvCount").textContent = rvIdx + " / " + rv.labels.length;
+        if (!lastL) { $("#rvLabel").textContent = "Start of the game. Press ▶ to go through each move."; return; }
+        const who = lastL.by === myColor() ? "You" : (mp ? mp.opp : (bot ? bot[1] : "Opponent"));
+        $("#rvLabel").innerHTML = `${who} played <b>${lastL.san}</b> <span class="tag tag--${lastL.label}">${lastL.label}</span>`;
+      }
+      function openReview() {
+        $("#review").classList.remove("hidden");
+        $("#rvLabel").textContent = "Looking at every move…";
+        setTimeout(() => { rv = buildReview(); rvIdx = rv.snaps.length - 1; drawReview(); }, 30);
+      }
+      function stepReview(to) {
+        if (!rv) return;
+        rvIdx = Math.max(0, Math.min(rv.snaps.length - 1, to));
+        drawReview();
+      }
+      $("#rvFirst").addEventListener("click", () => stepReview(0));
+      $("#rvPrev").addEventListener("click", () => stepReview(rvIdx - 1));
+      $("#rvNext").addEventListener("click", () => stepReview(rvIdx + 1));
+      $("#rvLast").addEventListener("click", () => stepReview(rv ? rv.snaps.length - 1 : 0));
+      $("#rvClose").addEventListener("click", () => $("#review").classList.add("hidden"));
 
       function showResult(outcome, label) {
         const box = $("#resultBox");
-        const again = `<div class="btns"><button class="btn btn--pink" id="again" type="button">New game</button><button class="btn" id="close" type="button">Close</button></div>`;
-        if (outcome !== "win") {
-          box.innerHTML = `<h2>${label}</h2><p>${outcome === "draw" ? "Even match." : "Try again, you can do it!"}</p>` + again;
-        } else {
-          box.innerHTML = `<h2>You won!</h2><p>Reviewing your moves…</p>`;
-        }
+        const again = `<div class="btns"><button class="btn" id="reviewBtn" type="button">🔍 Review game</button><button class="btn btn--pink" id="again" type="button">New game</button><button class="btn" id="close" type="button">Close</button></div>`;
+        const head = outcome === "win" ? "You won!" : label;
+        const text = outcome === "draw" ? "Even match." : outcome === "win" ? "Well played!" : "Try again, you can do it!";
+        box.innerHTML = `<h2>${head}</h2><p>${text}</p>` + again;
         $("#result").classList.remove("hidden");
         wireResult();
-        if (outcome === "win") {
-          setTimeout(() => {
-            const labels = review();
-            const counts = {};
-            labels.forEach(l => counts[l.label] = (counts[l.label] || 0) + 1);
-            const order = ["Brilliant", "Excellent", "Great", "Good", "Mistake", "Blunder"];
-            const summary = order.filter(k => counts[k]).map(k => `<span class="tag tag--${k}">${k} ×${counts[k]}</span>`).join(" ");
-            const list = labels.map((l, n) => `<li><span>${n + 1}. ${l.san}</span><span class="tag tag--${l.label}">${l.label}</span></li>`).join("");
-            box.innerHTML = `<h2>You won!</h2><p>Here is how you played:</p><p>${summary}</p><ul class="review">${list}</ul>` + again;
-            wireResult();
-          }, 50);
-        }
+        $("#reviewBtn").addEventListener("click", () => { $("#result").classList.add("hidden"); openReview(); });
       }
 
       function wireResult() {
