@@ -234,6 +234,7 @@
       <div class="gamebar">
         <span class="clock hidden" id="myClock">--</span>
         <button class="btn" id="undo" type="button">↶ Undo</button>
+        <button class="btn" id="redo" type="button">↷ Redo</button>
         <button class="btn" id="resign" type="button">Resign</button>
         <button class="btn btn--pink" id="newGame" type="button">New game</button>
       </div>
@@ -532,9 +533,9 @@
         bot = BOTS[i];
         mpStop();
         $(".coach__pic").classList.remove("hidden");
-        $("#undo").classList.remove("hidden");
+        $("#undo").classList.remove("hidden"); $("#redo").classList.remove("hidden");
         state = E.start();
-        history = []; sans = []; keys = [E.key(state)]; halfmoves = 0; undoStack = [];
+        history = []; sans = []; keys = [E.key(state)]; halfmoves = 0; undoStack = []; redoStack = [];
         selected = null; targets = []; last = null; over = false; thinking = false; pendingPromo = null;
         $("#oppAv").textContent = bot[1].charAt(0);
         $("#oppName").textContent = bot[1];
@@ -634,8 +635,12 @@
 
       let undoStack = [];
       let botTimer = null;
+      let redoStack = [];              // moves taken back with Undo, so Redo can bring them back
+      const snapshot = () => ({ state, sans: [...sans], keys: [...keys], halfmoves, last });
+      const restore = snap => { state = snap.state; sans = snap.sans; keys = snap.keys; halfmoves = snap.halfmoves; last = snap.last; selected = null; targets = []; render(); };
       function playMove(m) {
         undoStack.push({ state, sans: [...sans], keys: [...keys], halfmoves, last });
+        redoStack = [];
         const capture = !!state.board[m.t] || m.ep;
         const pawn = state.board[m.f].toLowerCase() === "p";
         halfmoves = (capture || pawn) ? 0 : halfmoves + 1;
@@ -818,7 +823,7 @@
         clearInterval(mpTimer); mpTimer = null; mp = null;
         clearInterval(hostWatch); hostWatch = null;
         $(".coach__pic").classList.remove("hidden");
-        $("#undo").classList.remove("hidden");
+        $("#undo").classList.remove("hidden"); $("#redo").classList.remove("hidden");
       }
       function applyMove(m) {
         const capture = !!state.board[m.t] || m.ep;
@@ -848,14 +853,14 @@
         mode = "none";
         bot = [0, mp.opp, null];
         botIdx = -1;
-        over = false; thinking = false; pendingPromo = null; undoStack = [];
+        over = false; thinking = false; pendingPromo = null; undoStack = []; redoStack = [];
         mpReplay(mp.last);
         $("#oppAv").textContent = "♟";
         $("#oppName").textContent = mp.opp;
         $("#oppElo").textContent = "Friend battle · you play " + (color === "w" ? "white" : "black");
         $(".coach__pic").classList.add("hidden");
         $("#coachName").textContent = mp.opp + " · your friend";
-        $("#undo").classList.add("hidden");
+        $("#undo").classList.add("hidden"); $("#redo").classList.add("hidden");
         $("#myClock").classList.add("hidden"); $("#oppClock").classList.add("hidden");
         $("#resultBox").innerHTML = "";
         say("Friend battle! Good luck, " + mp.opp + ".");
@@ -940,11 +945,16 @@
       $("#newGame").addEventListener("click", () => { stopClock(); mpStop(); show("picker"); });
       $("#undo").addEventListener("click", () => {
         if (mp || !undoStack.length || thinking || over || pendingPromo) return;
+        redoStack.push(snapshot());
         const snap = undoStack.pop();
         clearTimeout(botTimer);
-        state = snap.state; sans = snap.sans; keys = snap.keys; halfmoves = snap.halfmoves; last = snap.last;
-        selected = null; targets = [];
-        render();
+        restore(snap);
+        speak("move");
+      });
+      $("#redo").addEventListener("click", () => {
+        if (mp || !redoStack.length || thinking || over || pendingPromo) return;
+        undoStack.push(snapshot());
+        restore(redoStack.pop());
         speak("move");
       });
       $("#expand").addEventListener("click", () => {
