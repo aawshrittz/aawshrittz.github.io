@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anime Chess · Aawshrit</title>
-  <meta name="description" content="Play chess against 30 anime bots, from 100 to 3000 Elo. Bullet and blitz clocks, and a friends leaderboard.">
+  <meta name="description" content="Play chess against anime characters, from 100 to 3000 Elo. Bullet and blitz clocks, and a friends leaderboard.">
   <meta name="theme-color" content="#ffe6f2">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>♞</text></svg>">
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700;900&family=VT323&display=swap" rel="stylesheet">
@@ -25,7 +25,10 @@
     main { max-width: 1040px; margin: 0 auto; padding: 16px; }
     @media (max-width: 480px) {
       main { padding: 12px 10px; }
-      .bots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .bots { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .bot__name { font-size: 11px; }
+      .bot__elo { font-size: 12px; }
+      .coach__pic { width: 90px; height: 90px; flex-basis: 90px; }
       .bot { padding: 10px 8px; min-width: 0; }
       .bot__name { font-size: 14px; }
       .bot__line, .bot__think { font-size: 11px; }
@@ -48,7 +51,16 @@
     /* picker */
     .modes { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 16px; }
     .intro { margin: 4px 0 12px; font-weight: 700; }
-    .bots { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .bots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .bot__pic { aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: var(--card); border: 2px solid var(--ink); }
+    .bot__pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .bot__name { display: block; font-weight: 900; font-size: 13px; margin-top: 6px; line-height: 1.2; }
+    .bot__elo { display: block; font-weight: 900; font-size: 15px; }
+    .coach { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
+    .coach__pic { width: 120px; height: 120px; flex: 0 0 120px; border: 3px solid var(--ink); border-radius: 16px; background: var(--card); overflow: hidden; }
+    .coach__pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .coach__name { font-weight: 900; font-size: 13px; margin-bottom: 4px; }
+    .coach .bubble { flex: 1; margin-top: 0; }
     .bot { border: 3px solid var(--ink); border-radius: 16px; padding: 12px; text-align: left; font: inherit; color: var(--ink); cursor: pointer; box-shadow: 4px 4px 0 var(--ink); transition: transform .12s; }
     body.dark .bot { background: var(--card); border-color: var(--red); box-shadow: 4px 4px 0 var(--red); color: #f3e6ff; }
     body.dark .bot:hover { box-shadow: 6px 6px 0 var(--red); }
@@ -173,6 +185,10 @@
     <!-- game -->
     <section id="game" class="game hidden">
       <div class="boardwrap">
+        <div class="coach">
+          <div class="coach__pic"><img id="coachImg" alt=""></div>
+          <div style="flex:1;min-width:0"><div class="coach__name" id="coachName"></div><div class="bubble" id="bubble">Let's play!</div></div>
+        </div>
         <button class="btn fsbtn" id="expand" type="button">⛶ Full screen</button>
         <div class="board" id="boardEl" role="grid" aria-label="Chess board"></div>
         <p class="hint">Tap your piece: pink dots are where it can go. Red-striped squares are where it cannot.</p>
@@ -184,7 +200,6 @@
               <div><div class="opp__name" id="oppName">Bot</div><small id="oppElo">Elo 100</small></div></div>
             <span class="clock hidden" id="oppClock">--</span>
           </div>
-          <div class="bubble" id="bubble">Let's play!</div>
           <div class="me" style="margin-top:12px">
             <span class="opp__name">You (white)</span>
           </div>
@@ -280,38 +295,36 @@
       const GLYPH = { P: "♙", N: "♘", B: "♗", R: "♖", Q: "♕", K: "♔", p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚" };
 
       // 30 original anime-style bots, 100 to 3000 Elo. "think" = seconds the bot needs per move.
+      // 12 characters from the uploaded pictures. [Elo, name, picture file in assets/img/bots/]
       const BOTS = [
-        [100, "Pocket Pudding", "🍮", "Chess? Is that a snack?"],
-        [200, "Mochi Kun", "🍡", "Mochi moves are slow, but cute!"],
-        [300, "Tomo-chan", "🌸", "Let's just have fun, ne~"],
-        [400, "Kiyo Blink", "👀", "I think I'll win… maybe."],
-        [500, "Bento Bear", "🐻", "Lunch first, then the king hunt."],
-        [600, "Sora Gakuen", "🏫", "Club captain says: focus!"],
-        [700, "Nyanta", "🐱", "Nyan~ you can't catch my knight."],
-        [800, "Hana Sensei", "🌺", "Let me teach you a lesson."],
-        [900, "Ryu Kawaii", "🐲", "Cute, but my bishops are not."],
-        [1000, "Yuki Frost", "❄️", "Cold moves, cold heart."],
-        [1100, "Akane Blade", "🗡️", "Every move is a cut."],
-        [1200, "Kaito Storm", "⚡", "Thunder on the board!"],
-        [1300, "Miko Moon", "🌙", "I see your plan in the moonlight."],
-        [1400, "Shiro Ninja", "🥷", "You never saw me coming."],
-        [1500, "Rei Pilot", "✈️", "Ready for takeoff, captain."],
-        [1600, "Gen Samurai", "⚔️", "Honour first, then checkmate."],
-        [1700, "Luna Mage", "🔮", "My spell is almost ready."],
-        [1800, "Taka Shadow", "🦅", "From the shadows, I strike."],
-        [1900, "Hikari Knight", "🛡️", "Light guards the king!"],
-        [2000, "Aoi Wizard", "🧙", "Abracadabra, checkmate!"],
-        [2100, "Kurai Prince", "👑", "Kneel before the strategy."],
-        [2200, "Shinobu Cool", "🧊", "Calm, quiet, precise."],
-        [2300, "Ren Wolf", "🐺", "I hunt in packs and in silence."],
-        [2400, "Mio Crown", "💎", "Only the sharpest win here."],
-        [2500, "Tetsu Titan", "🤖", "My calculations never sleep."],
-        [2600, "Ember Fox", "🦊", "Playing with fire, literally."],
-        [2700, "Yami Queen", "🖤", "Darkness is my favourite colour."],
-        [2800, "Sakura Oracle", "🌸", "I already saw the ending."],
-        [2900, "Dragon Ace", "🐉", "Fire, wings and endgame."],
-        [3000, "Eclipse Sensei", "🌑", "The final teacher. Show me."],
+        [100, "Denji", "denji.png"],
+        [300, "Naruto Uzumaki", "naruto.jpg"],
+        [500, "Boruto Uzumaki", "boruto.jpg"],
+        [700, "Aki Hayakawa", "aki.png"],
+        [900, "Sasuke Uchiha", "sasuke.jpg"],
+        [1100, "Kisame Hoshigaki", "kisame.jpg"],
+        [1300, "Ken Kaneki", "kaneki.png"],
+        [1500, "Ichigo Kurosaki", "ichigo.jpg"],
+        [1800, "Pain", "pain.jpg"],
+        [2100, "Obito Uchiha", "obito.jpg"],
+        [2500, "Power", "power.png"],
+        [3000, "Sung Jin-Woo", "jinwoo.jpg"],
       ];
+      // what each character says in the game (one-sided talk, in their own voice)
+      const TRAINERS = {
+        "denji.png": { start: ["Chess? I thought it was a snack. Gimme your queen!", "Pochita, watch this. I'm gonna eat this game!"], move: ["Hmm, that one looks tasty. Hold on, I'm thinking!", "Okay, your move looked good. I'm hungry, I'll take it!"], capture: ["Chainsaw Man sees it. Gotcha!", "Yum. One piece down, one to go."], hit: ["Hey! That was MY piece!", "Okay, that stung. I'm getting my chainsaw."], check: ["Check! Don't get in my way!", "Your king is in trouble, huh?"], win: ["I WON! Pochita would be proud!", "Easy money. Let's eat!"], lose: ["Ugh, you beat me? I'm still hungry.", "Lost this one. I'll train harder tomorrow."] },
+        "naruto.jpg": { start: ["Believe it! I'm gonna win this one!", "Alright, let's do this, dattebayo!"], move: ["Heh, nice move! But my ninja way is better!", "Not bad! I'm thinking really hard, don't rush me!"], capture: ["Got one! That's my ninja way!", "Ha! Take that!"], hit: ["Hey! You can't just take my piece, dattebayo!", "Ahh, you got me. I'll get it back!"], check: ["Check! Hang on, I've got you!", "Your king is trapped, believe it!"], win: ["I did it! Believe it!", "Ha! That's the ninja way!"], lose: ["You beat me! Next time I'll be Hokage-level!", "Ahh, good game. I'll come back stronger!"] },
+        "boruto.jpg": { start: ["Hey, don't underestimate me. I'm not just Naruto's kid!", "Let's go. I've been practising this!"], move: ["Not bad. I'd have taken that faster though.", "Hmm, that's interesting. Let me see..."], capture: ["Got it! That's my style!", "Captured! Nice and clean."], hit: ["That hurt. I'll make you pay for that!", "Okay, you took one. Don't get comfy."], check: ["Check! Time to finish this.", "Your king is cornered. Don't fight it."], win: ["Told you! I'm Boruto, believe it!", "Easy! Now go train harder."], lose: ["Argh, you got me. I'll level up!", "Okay, you're better. I'll remember this."] },
+        "aki.png": { start: ["Hn. Chess. Fine. I'll make it quick.", "Let's get this over with."], move: ["That's a decent move. Don't get used to it.", "Hm. Careful. This is getting interesting."], capture: ["Got it. Consider it a fair trade.", "Taken. Simple."], hit: ["...You took it. Noted.", "That was a good one. I'll remember."], check: ["Check. Don't make me sigh.", "Check. Move your king."], win: ["Good enough. Let's call it.", "Done. I'm going back to sleep."], lose: ["Tch. Not bad, you got me.", "...You win. Fair enough."] },
+        "sasuke.jpg": { start: ["Hn. Show me your strategy.", "Let's see if you're worth my time."], move: ["Predictable. Next.", "That move is not bad. Keep going."], capture: ["Mine.", "Taken. Don't waste my time."], hit: ["...Careless.", "You took one. Be careful now."], check: ["Check. Don't move.", "Check. This ends soon."], win: ["This is what strength looks like.", "Hn. Expected."], lose: ["Tch. You're stronger than I thought. I'll train harder.", "Good match. I'll be back."] },
+        "kisame.jpg": { start: ["Heh, I've been waiting for a good fight.", "Let's see what you've got, kid."], move: ["Interesting. Show me more.", "Heh, that's a sharp move. I like it."], capture: ["Hehehe, that's a bite!", "Got a piece! Tasty."], hit: ["Ohh, you've got some teeth too.", "Heh, you took one. Respect."], check: ["Check. Swim away while you can.", "Check! Your king isn't swimming out of this."], win: ["Heh, that was fun. Good match!", "I win, kid. Now you know what a shark does."], lose: ["Ha! You beat the shark. Respect.", "Heh. Good fight. Let's do it again."] },
+        "kaneki.png": { start: ["...I'll try not to lose myself in this game.", "Okay. Let's play. Please go easy on me."], move: ["That's an interesting move. I'm… not sure about it.", "...I'm thinking. Sorry, it takes me a while."], capture: ["…I took it. Sorry.", "Captured. I didn't want to, really."], hit: ["You took that. That's… okay.", "Oh. That one's gone. It's fine."], check: ["…Check. I'm sorry.", "Check. Please don't be angry."], win: ["…I won. I didn't want to, really.", "I won? Oh. Okay."], lose: ["…You're better. Thanks for the game.", "You beat me. I'm glad it was you."] },
+        "ichigo.jpg": { start: ["I'm not losing this one. Let's go!", "Alright, let's fight this out!"], move: ["Hmm, good move. But I'll protect my king!", "Not bad. I'm not going down easy."], capture: ["I got you!", "One down for you. Let's keep going!"], hit: ["Tch. That's my piece, you know!", "Damn it, you got one. I'll be back for it!"], check: ["Check! I've got you cornered!", "Check! Your king doesn't have a way out!"], win: ["I'm not going down so easy. I won!", "Got it! Yes!"], lose: ["You won? Hmph. Good match.", "Damn. You're stronger than I thought."] },
+        "pain.jpg": { start: ["Pain teaches. Let's see what you learn.", "Come. Show me your path."], move: ["Your path is clear. Yet I see the pain behind it.", "An interesting choice. Let's see where it leads."], capture: ["Pain is the lesson, and I just taught it.", "This is a lesson in loss."], hit: ["Painful. Yet this is part of the path.", "You took one. Learn from it."], check: ["Check. Let me show you what pain truly is.", "Check. Feel the weight of it."], win: ["Pain teaches all. Learn from this.", "This is the way things are."], lose: ["You've shown me something new.", "Your path was stronger than mine today."] },
+        "obito.jpg": { start: ["Heh, you'll see the world my way!", "Let's play. This is my illusion."], move: ["That move is not bad. You're getting somewhere.", "Interesting. Let me think about that one."], capture: ["Got it. Nobody gets in my way.", "Captured. This is how it works."], hit: ["Hmph, I'll make you regret that.", "You took one. That was a mistake."], check: ["Check. Look at my illusion.", "Check. There's no escape from this."], win: ["Sorry, but this is the way things are.", "I win. The world is harsh."], lose: ["You're stronger than I thought.", "You beat me. Interesting."] },
+        "power.png": { start: ["I'm the Blood Fiend, Power! Let's play!", "Chess? Hahaha, I'm the greatest at everything!"], move: ["Hmph, you're decent. Don't make me laugh!", "Not bad. I was going to win anyway."], capture: ["Hahaha! Mine now!", "Got it! Power takes it!"], hit: ["Hey! That was mine, you cheater!", "Ugh, you took one. Fine. I'll get more!"], check: ["Check! Kneel before me!", "Check! Your king is toast!"], win: ["Hahaha! I'm the greatest, obviously!", "Of course I won. I'm Power!"], lose: ["WHAT?! Fine… you're not so bad.", "Ugh. I'll win the rematch, you'll see!"] },
+        "jinwoo.jpg": { start: ["I'm going to level up with every move.", "Let's begin. I'm ready."], move: ["Not bad. I'll study that move.", "Hmm. Your strategy is growing. So am I."], capture: ["Captured. Level up in progress.", "Got it. Another step forward."], hit: ["Taken? Noted. I'll get it back.", "You took one. I'll remember that."], check: ["Check. Kneel before the shadow.", "Check. Your king is mine."], win: ["Level up complete. Next.", "I win. As expected."], lose: ["You have real skill. I'll grow stronger.", "You beat me. That's a first."] },
+      };
       const think = elo => Math.round((1 + elo / 750) * 10) / 10; // seconds per move
       const MODES = {
         none: { name: "No clock", ms: 0, inc: 0 },
@@ -393,8 +406,8 @@
           const rows = await sb("chess_players?select=name,beaten,games,wins,top_elo&order=top_elo.desc,games.desc");
           if (!rows.length) { $("#rows").innerHTML = `<tr><td colspan="5">No games yet. Be the first!</td></tr>`; return; }
           $("#rows").innerHTML = rows.map(r => {
-            const beaten = (r.beaten || []).length;
-            return `<tr><td><b>${r.name}</b></td><td class="num">${beaten}</td><td class="num">${30 - beaten}</td><td class="num">${r.top_elo || 100}</td><td class="num">${r.wins} / ${r.games}</td></tr>`;
+            const beaten = (r.beaten || []).filter(i => i < BOTS.length).length;
+            return `<tr><td><b>${r.name}</b></td><td class="num">${beaten}</td><td class="num">${BOTS.length - beaten}</td><td class="num">${r.top_elo || 100}</td><td class="num">${r.wins} / ${r.games}</td></tr>`;
           }).join("");
           $("#boardNote").textContent = "Approx. Elo = the strongest bot a friend has beaten.";
         } catch (err) {
@@ -424,7 +437,7 @@
         btn.type = "button";
         btn.className = "bot";
         btn.style.setProperty("--hue", hue);
-        btn.innerHTML = `<div class="bot__avatar">${b[2]}</div><span class="bot__name">${b[1]}</span><span class="bot__elo">Elo ${b[0]}</span><span class="bot__think">needs ~${think(b[0])} s per move</span><span class="bot__line">${b[3]}</span>`;
+        btn.innerHTML = `<div class="bot__pic"><img src="assets/img/bots/${b[2]}" alt="${b[1]}"></div><span class="bot__name">${b[1]}</span><span class="bot__elo">Elo ${b[0]}</span>`;
         btn.addEventListener("click", () => {
           if (!user) return askSignIn(() => startGame(i));
           startGame(i);
@@ -461,16 +474,19 @@
         state = E.start();
         history = []; sans = []; keys = [E.key(state)]; halfmoves = 0;
         selected = null; targets = []; last = null; over = false; thinking = false; pendingPromo = null;
-        $("#oppAv").textContent = bot[2];
+        $("#oppAv").textContent = bot[1].charAt(0);
         $("#oppName").textContent = bot[1];
         $("#oppElo").textContent = "Elo " + bot[0] + " · needs ~" + think(bot[0]) + " s per move";
+        $("#coachImg").src = "assets/img/bots/" + bot[2];
+        $("#coachImg").alt = bot[1];
+        $("#coachName").textContent = bot[1] + " · Elo " + bot[0];
         $("#resultBox").innerHTML = "";
         const clock = MODES[mode].ms > 0;
         clockMs = MODES[mode].ms;
         $("#myClock").classList.toggle("hidden", !clock);
         $("#oppClock").classList.add("hidden");
         if (clock) paintClock();
-        say(bot[3]);
+        speak("start");
         setStatus("Your move");
         $("#moves").innerHTML = "";
         show("game");
@@ -479,6 +495,10 @@
       }
 
       function say(t) { $("#bubble").textContent = t; }
+      function speak(kind) {
+        const pool = TRAINERS[bot[2]] && TRAINERS[bot[2]][kind];
+        if (pool && pool.length) say(pool[Math.floor(Math.random() * pool.length)]);
+      }
       function setStatus(t) { $("#status").textContent = t; }
 
       function render() {
@@ -558,7 +578,12 @@
         if (mode !== "none" && MODES[mode].inc) clockMs += MODES[mode].inc;
         selected = null; targets = [];
         render();
-        if (!checkEnd()) botTurn();
+        if (!checkEnd()) {
+          if (E.inCheck(state, "b")) speak("check");
+          else if (capture) speak("hit");
+          else speak("move");
+          botTurn();
+        }
       }
 
       function botTurn() {
@@ -578,7 +603,9 @@
           render();
           if (!checkEnd()) {
             setStatus("Your move");
-            say(E.inCheck(state, "w") ? "Check! Careful~" : "Your turn!");
+            if (E.inCheck(state, "w")) speak("check");
+            else if (capture) speak("capture");
+            else speak("move");
           }
         } catch (err) {
           thinking = false;
@@ -602,7 +629,7 @@
         const outcome = draw ? "draw" : youWon ? "win" : "loss";
         const label = draw ? "Draw by " + s.text : youWon ? "You won!" : (s.text === "out of time" ? "You ran out of time" : "You lost");
         setStatus(label);
-        say(draw ? "A draw. Good game!" : youWon ? "Ah… you beat me. Next time!" : "Checkmate! Good game~");
+        if (draw) say("A draw. Good game!"); else speak(youWon ? "lose" : "win");
         if (user) {
           recordResult(user, botIdx, outcome).catch(() => {});
         }
