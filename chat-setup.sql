@@ -98,3 +98,22 @@ create policy "chess read"   on chess_players for select using (true);
 create policy "chess write"  on chess_players for insert with check (true);
 create policy "chess update" on chess_players for update using (true) with check (true);
 grant select, insert, update on chess_players to anon;
+
+-- Friend battles: a room that two players share through a link (no login needed to join)
+create table if not exists chess_rooms (
+  code text primary key,
+  host text not null,
+  guest text,
+  moves text not null default '',
+  status text not null default 'waiting',
+  result text,
+  updated_at timestamptz not null default now()
+);
+alter table chess_rooms enable row level security;
+drop policy if exists "rooms read" on chess_rooms;
+drop policy if exists "rooms write" on chess_rooms;
+drop policy if exists "rooms update" on chess_rooms;
+create policy "rooms read"   on chess_rooms for select using (true);
+create policy "rooms write"  on chess_rooms for insert with check (true);
+create policy "rooms update" on chess_rooms for update using (true) with check (true);
+grant select, insert, update on chess_rooms to anon;

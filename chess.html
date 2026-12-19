@@ -9,12 +9,14 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>♞</text></svg>">
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700;900&family=VT323&display=swap" rel="stylesheet">
   <style>
-    :root { --ink: #2b1a33; --paper: #fff6fb; --card: #ffffff; --pink: #ff8fb8; --red: #ff4f8b; --sq1: #ffe6f2; --sq2: #bdeee8; --hl: #ffd86b; --dot: rgba(255, 79, 139, .55); }
-    body.dark { --ink: #f3e6ff; --paper: #120c18; --card: #1f1629; --sq1: #3a2a4a; --sq2: #1d4a4d; --hl: #f2c94c; --pink: #ff4d6d; --red: #ff4d6d; --dot: rgba(255, 77, 109, .75); }
+    :root { --star: rgba(255, 143, 184, .45); --star2: rgba(189, 238, 232, .7); --ink: #2b1a33; --paper: #fff6fb; --card: #ffffff; --pink: #ff8fb8; --red: #ff4f8b; --sq1: #ffe6f2; --sq2: #bdeee8; --hl: #ffd86b; --dot: rgba(255, 79, 139, .55); }
+    body.dark { --star: rgba(255, 255, 255, .75); --star2: rgba(243, 230, 255, .45); --ink: #f3e6ff; --paper: #120c18; --card: #1f1629; --sq1: #3a2a4a; --sq2: #1d4a4d; --hl: #f2c94c; --pink: #ff4d6d; --red: #ff4d6d; --dot: rgba(255, 77, 109, .75); }
     body.dark .pc.b { color: #f3e6ff; text-shadow: 0 0 2px #000; }
     body.dark .pc.w { color: #ffffff; }
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); font-family: "Zen Maru Gothic", system-ui, sans-serif; }
+    html, body { margin: 0; min-height: 100%; background-color: var(--paper); color: var(--ink); font-family: "Zen Maru Gothic", system-ui, sans-serif;
+      background-image: radial-gradient(circle, var(--star) 1.2px, transparent 1.8px), radial-gradient(circle, var(--star) 1px, transparent 1.6px), radial-gradient(circle, var(--star2) 1px, transparent 1.5px);
+      background-size: 140px 140px, 210px 210px, 90px 90px; background-position: 0 0, 70px 40px, 25px 60px; background-attachment: fixed; }
     header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px; background: var(--ink); color: #fff; }
     header a, header button { color: #fff; font: inherit; font-weight: 900; text-decoration: none; background: none; border: 0; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
     header a:hover, header button:hover { background: var(--pink); }
@@ -53,14 +55,15 @@
     .intro { margin: 4px 0 12px; font-weight: 700; }
     .bots { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
     .bot__pic { aspect-ratio: 1 / 1; min-height: 200px; border-radius: 12px; overflow: hidden; background: var(--card); border: 2px solid var(--ink); }
-    .bot__pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .bot__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; transform: scale(1.15); }
     .bot__name { display: block; font-weight: 900; font-size: 17px; margin-top: 6px; line-height: 1.2; }
     .bot__elo { display: block; font-weight: 900; font-size: 18px; }
     .coach { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
     .coach__pic { width: 200px; height: 200px; flex: 0 0 200px; border: 3px solid var(--ink); border-radius: 16px; background: var(--card); overflow: hidden; }
-    .coach__pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .coach__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; transform: scale(1.15); }
     .coach__name { font-weight: 900; font-size: 13px; margin-bottom: 4px; }
     .coach .bubble { flex: 1; margin-top: 0; }
+    .friend-box { margin-bottom: 16px; }
     .bot { border: 3px solid var(--ink); border-radius: 16px; padding: 12px; text-align: left; font: inherit; color: var(--ink); cursor: pointer; box-shadow: 4px 4px 0 var(--ink); transition: transform .12s; }
     body.dark .bot { background: var(--card); border-color: var(--red); box-shadow: 4px 4px 0 var(--red); color: #f3e6ff; }
     body.dark .bot:hover { box-shadow: 6px 6px 0 var(--red); }
@@ -170,6 +173,18 @@
         <button class="btn" type="button" data-mode="bullet">Bullet 1+0</button>
         <button class="btn" type="button" data-mode="blitz">Blitz 3+2</button>
         <button class="btn" type="button" data-mode="rapid">10 minutes</button>
+      </div>
+      <div class="panel friend-box">
+        <h2 class="sec" style="font-size:20px;margin:0 0 6px">Friend battle</h2>
+        <p class="intro">Make a link and send it to a friend. They open it and play you straight away, no login needed.</p>
+        <button class="btn btn--pink" id="mkRoom" type="button">⚔ Create friend battle</button>
+        <div id="roomInfo" class="hidden">
+          <p class="intro">Send this link:</p>
+          <input id="roomLink" readonly style="width:100%;font:inherit;padding:8px;border:3px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink)">
+          <div class="btns"><button class="btn" id="copyLink" type="button">Copy link</button></div>
+          <p class="intro" id="roomWait"></p>
+        </div>
+        <p class="err" id="roomErr"></p>
       </div>
       <div class="bots" id="bots"></div>
     </section>
@@ -299,35 +314,55 @@
       const GLYPH = { P: "♙", N: "♘", B: "♗", R: "♖", Q: "♕", K: "♔", p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚" };
 
       // 30 original anime-style bots, 100 to 3000 Elo. "think" = seconds the bot needs per move.
-      // 12 characters from the uploaded pictures. [Elo, name, picture file in assets/img/bots/]
+      // 22 characters from the uploaded pictures. [Elo, name, picture file in assets/img/bots/]
       const BOTS = [
-        [100, "Denji", "denji.png"],
-        [300, "Naruto Uzumaki", "naruto.jpg"],
-        [500, "Boruto Uzumaki", "boruto.jpg"],
-        [700, "Aki Hayakawa", "aki.png"],
-        [900, "Sasuke Uchiha", "sasuke.jpg"],
-        [1100, "Kisame Hoshigaki", "kisame.jpg"],
-        [1300, "Ken Kaneki", "kaneki.png"],
-        [1500, "Ichigo Kurosaki", "ichigo.jpg"],
-        [1800, "Pain", "pain.jpg"],
-        [2100, "Obito Uchiha", "obito.jpg"],
-        [2500, "Power", "power.png"],
-        [3000, "Sung Jin-Woo", "jinwoo.jpg"],
+        [100, "Denji", "denji.jpg"],
+        [235, "Panda", "panda.jpg"],
+        [370, "Yuji Itadori", "yuji.jpg"],
+        [505, "Nobara Kugisaki", "nobara.jpg"],
+        [640, "Naruto Uzumaki", "naruto.jpg"],
+        [775, "Boruto Uzumaki", "boruto.jpg"],
+        [910, "Aki Hayakawa", "aki.jpg"],
+        [1045, "Toge Inumaki", "toge.jpg"],
+        [1180, "Maki Zenin", "maki.jpg"],
+        [1315, "Nazuna Nanakusa", "nazuna.jpg"],
+        [1450, "Ken Kaneki", "kaneki.jpg"],
+        [1585, "Megumi Fushiguro", "megumi.jpg"],
+        [1720, "Kisame Hoshigaki", "kisame.jpg"],
+        [1855, "Sasuke Uchiha", "sasuke.jpg"],
+        [1990, "Mahito", "mahito.jpg"],
+        [2125, "Ichigo Kurosaki", "ichigo.jpg"],
+        [2260, "Obito Uchiha", "obito.jpg"],
+        [2395, "Pain", "pain.jpg"],
+        [2530, "Power", "power.jpg"],
+        [2665, "Suguru Geto", "geto.jpg"],
+        [2800, "Sung Jin-Woo", "jinwoo.jpg"],
+        [3000, "Gojo Satoru", "gojo.jpg"],
       ];
       // what each character says in the game (one-sided talk, in their own voice)
       const TRAINERS = {
-        "denji.png": { think: ["Hmm… chainsaw brain, thinking…", "Wait, I'm gonna eat this one. Hold on!"], start: ["Chess? I thought it was a snack. Gimme your queen!", "Pochita, watch this. I'm gonna eat this game!"], move: ["Hmm, that one looks tasty. Hold on, I'm thinking!", "Okay, your move looked good. I'm hungry, I'll take it!"], capture: ["Chainsaw Man sees it. Gotcha!", "Yum. One piece down, one to go."], hit: ["Hey! That was MY piece!", "Okay, that stung. I'm getting my chainsaw."], check: ["Check! Don't get in my way!", "Your king is in trouble, huh?"], win: ["I WON! Pochita would be proud!", "Easy money. Let's eat!"], lose: ["Ugh, you beat me? I'm still hungry.", "Lost this one. I'll train harder tomorrow."] },
+        "denji.jpg": { think: ["Hmm… chainsaw brain, thinking…", "Wait, I'm gonna eat this one. Hold on!"], start: ["Chess? I thought it was a snack. Gimme your queen!", "Pochita, watch this. I'm gonna eat this game!"], move: ["Hmm, that one looks tasty. Hold on, I'm thinking!", "Okay, your move looked good. I'm hungry, I'll take it!"], capture: ["Chainsaw Man sees it. Gotcha!", "Yum. One piece down, one to go."], hit: ["Hey! That was MY piece!", "Okay, that stung. I'm getting my chainsaw."], check: ["Check! Don't get in my way!", "Your king is in trouble, huh?"], win: ["I WON! Pochita would be proud!", "Easy money. Let's eat!"], lose: ["Ugh, you beat me? I'm still hungry.", "Lost this one. I'll train harder tomorrow."] },
         "naruto.jpg": { think: ["Hmm, hmm… think, Naruto, think!", "Okay, okay, one second, dattebayo!"], start: ["Believe it! I'm gonna win this one!", "Alright, let's do this, dattebayo!"], move: ["Heh, nice move! But my ninja way is better!", "Not bad! I'm thinking really hard, don't rush me!"], capture: ["Got one! That's my ninja way!", "Ha! Take that!"], hit: ["Hey! You can't just take my piece, dattebayo!", "Ahh, you got me. I'll get it back!"], check: ["Check! Hang on, I've got you!", "Your king is trapped, believe it!"], win: ["I did it! Believe it!", "Ha! That's the ninja way!"], lose: ["You beat me! Next time I'll be Hokage-level!", "Ahh, good game. I'll come back stronger!"] },
         "boruto.jpg": { think: ["Let me calculate this quickly…", "Hmm, I see a move. Just wait."], start: ["Hey, don't underestimate me. I'm not just Naruto's kid!", "Let's go. I've been practising this!"], move: ["Not bad. I'd have taken that faster though.", "Hmm, that's interesting. Let me see..."], capture: ["Got it! That's my style!", "Captured! Nice and clean."], hit: ["That hurt. I'll make you pay for that!", "Okay, you took one. Don't get comfy."], check: ["Check! Time to finish this.", "Your king is cornered. Don't fight it."], win: ["Told you! I'm Boruto, believe it!", "Easy! Now go train harder."], lose: ["Argh, you got me. I'll level up!", "Okay, you're better. I'll remember this."] },
-        "aki.png": { think: ["…", "Hm. Let me look at this."], start: ["Hn. Chess. Fine. I'll make it quick.", "Let's get this over with."], move: ["That's a decent move. Don't get used to it.", "Hm. Careful. This is getting interesting."], capture: ["Got it. Consider it a fair trade.", "Taken. Simple."], hit: ["...You took it. Noted.", "That was a good one. I'll remember."], check: ["Check. Don't make me sigh.", "Check. Move your king."], win: ["Good enough. Let's call it.", "Done. I'm going back to sleep."], lose: ["Tch. Not bad, you got me.", "...You win. Fair enough."] },
+        "aki.jpg": { think: ["…", "Hm. Let me look at this."], start: ["Hn. Chess. Fine. I'll make it quick.", "Let's get this over with."], move: ["That's a decent move. Don't get used to it.", "Hm. Careful. This is getting interesting."], capture: ["Got it. Consider it a fair trade.", "Taken. Simple."], hit: ["...You took it. Noted.", "That was a good one. I'll remember."], check: ["Check. Don't make me sigh.", "Check. Move your king."], win: ["Good enough. Let's call it.", "Done. I'm going back to sleep."], lose: ["Tch. Not bad, you got me.", "...You win. Fair enough."] },
         "sasuke.jpg": { think: ["Hn. Thinking.", "Calculating."], start: ["Hn. Show me your strategy.", "Let's see if you're worth my time."], move: ["Predictable. Next.", "That move is not bad. Keep going."], capture: ["Mine.", "Taken. Don't waste my time."], hit: ["...Careless.", "You took one. Be careful now."], check: ["Check. Don't move.", "Check. This ends soon."], win: ["This is what strength looks like.", "Hn. Expected."], lose: ["Tch. You're stronger than I thought. I'll train harder.", "Good match. I'll be back."] },
         "kisame.jpg": { think: ["Heh, let me sniff out the best move…", "Hmm… there's a good one in here somewhere."], start: ["Heh, I've been waiting for a good fight.", "Let's see what you've got, kid."], move: ["Interesting. Show me more.", "Heh, that's a sharp move. I like it."], capture: ["Hehehe, that's a bite!", "Got a piece! Tasty."], hit: ["Ohh, you've got some teeth too.", "Heh, you took one. Respect."], check: ["Check. Swim away while you can.", "Check! Your king isn't swimming out of this."], win: ["Heh, that was fun. Good match!", "I win, kid. Now you know what a shark does."], lose: ["Ha! You beat the shark. Respect.", "Heh. Good fight. Let's do it again."] },
-        "kaneki.png": { think: ["…I'm thinking. Sorry.", "Um… give me a second."], start: ["...I'll try not to lose myself in this game.", "Okay. Let's play. Please go easy on me."], move: ["That's an interesting move. I'm… not sure about it.", "...I'm thinking. Sorry, it takes me a while."], capture: ["…I took it. Sorry.", "Captured. I didn't want to, really."], hit: ["You took that. That's… okay.", "Oh. That one's gone. It's fine."], check: ["…Check. I'm sorry.", "Check. Please don't be angry."], win: ["…I won. I didn't want to, really.", "I won? Oh. Okay."], lose: ["…You're better. Thanks for the game.", "You beat me. I'm glad it was you."] },
+        "kaneki.jpg": { think: ["…I'm thinking. Sorry.", "Um… give me a second."], start: ["...I'll try not to lose myself in this game.", "Okay. Let's play. Please go easy on me."], move: ["That's an interesting move. I'm… not sure about it.", "...I'm thinking. Sorry, it takes me a while."], capture: ["…I took it. Sorry.", "Captured. I didn't want to, really."], hit: ["You took that. That's… okay.", "Oh. That one's gone. It's fine."], check: ["…Check. I'm sorry.", "Check. Please don't be angry."], win: ["…I won. I didn't want to, really.", "I won? Oh. Okay."], lose: ["…You're better. Thanks for the game.", "You beat me. I'm glad it was you."] },
         "ichigo.jpg": { think: ["Hmm… okay, let me think!", "Alright, what's the best move here?"], start: ["I'm not losing this one. Let's go!", "Alright, let's fight this out!"], move: ["Hmm, good move. But I'll protect my king!", "Not bad. I'm not going down easy."], capture: ["I got you!", "One down for you. Let's keep going!"], hit: ["Tch. That's my piece, you know!", "Damn it, you got one. I'll be back for it!"], check: ["Check! I've got you cornered!", "Check! Your king doesn't have a way out!"], win: ["I'm not going down so easy. I won!", "Got it! Yes!"], lose: ["You won? Hmph. Good match.", "Damn. You're stronger than I thought."] },
         "pain.jpg": { think: ["Let the silence teach you.", "I am considering your path…"], start: ["Pain teaches. Let's see what you learn.", "Come. Show me your path."], move: ["Your path is clear. Yet I see the pain behind it.", "An interesting choice. Let's see where it leads."], capture: ["Pain is the lesson, and I just taught it.", "This is a lesson in loss."], hit: ["Painful. Yet this is part of the path.", "You took one. Learn from it."], check: ["Check. Let me show you what pain truly is.", "Check. Feel the weight of it."], win: ["Pain teaches all. Learn from this.", "This is the way things are."], lose: ["You've shown me something new.", "Your path was stronger than mine today."] },
         "obito.jpg": { think: ["Heh, let me see the whole board…", "Interesting… let me work this out."], start: ["Heh, you'll see the world my way!", "Let's play. This is my illusion."], move: ["That move is not bad. You're getting somewhere.", "Interesting. Let me think about that one."], capture: ["Got it. Nobody gets in my way.", "Captured. This is how it works."], hit: ["Hmph, I'll make you regret that.", "You took one. That was a mistake."], check: ["Check. Look at my illusion.", "Check. There's no escape from this."], win: ["Sorry, but this is the way things are.", "I win. The world is harsh."], lose: ["You're stronger than I thought.", "You beat me. Interesting."] },
-        "power.png": { think: ["Hmm? Thinking! I'm very smart, you know.", "Wait, I'm thinking of something awesome!"], start: ["I'm the Blood Fiend, Power! Let's play!", "Chess? Hahaha, I'm the greatest at everything!"], move: ["Hmph, you're decent. Don't make me laugh!", "Not bad. I was going to win anyway."], capture: ["Hahaha! Mine now!", "Got it! Power takes it!"], hit: ["Hey! That was mine, you cheater!", "Ugh, you took one. Fine. I'll get more!"], check: ["Check! Kneel before me!", "Check! Your king is toast!"], win: ["Hahaha! I'm the greatest, obviously!", "Of course I won. I'm Power!"], lose: ["WHAT?! Fine… you're not so bad.", "Ugh. I'll win the rematch, you'll see!"] },
+        "power.jpg": { think: ["Hmm? Thinking! I'm very smart, you know.", "Wait, I'm thinking of something awesome!"], start: ["I'm the Blood Fiend, Power! Let's play!", "Chess? Hahaha, I'm the greatest at everything!"], move: ["Hmph, you're decent. Don't make me laugh!", "Not bad. I was going to win anyway."], capture: ["Hahaha! Mine now!", "Got it! Power takes it!"], hit: ["Hey! That was mine, you cheater!", "Ugh, you took one. Fine. I'll get more!"], check: ["Check! Kneel before me!", "Check! Your king is toast!"], win: ["Hahaha! I'm the greatest, obviously!", "Of course I won. I'm Power!"], lose: ["WHAT?! Fine… you're not so bad.", "Ugh. I'll win the rematch, you'll see!"] },
         "jinwoo.jpg": { think: ["Analysing the position.", "Thinking. Growing stronger."], start: ["I'm going to level up with every move.", "Let's begin. I'm ready."], move: ["Not bad. I'll study that move.", "Hmm. Your strategy is growing. So am I."], capture: ["Captured. Level up in progress.", "Got it. Another step forward."], hit: ["Taken? Noted. I'll get it back.", "You took one. I'll remember that."], check: ["Check. Kneel before the shadow.", "Check. Your king is mine."], win: ["Level up complete. Next.", "I win. As expected."], lose: ["You have real skill. I'll grow stronger.", "You beat me. That's a first."] },
+        "panda.jpg": { think: ["Hmm… Panda thinks very hard. Hard!", "Wait, I'm thinking about bamboo… and chess."], start: ["Ugh, you want to play? Fine. I'm not a plushie, you know!", "Let's go! Don't cry when I win."], move: ["Hmm, that's a move. Panda approves. Sort of.", "Not bad. Don't get too excited."], capture: ["Panda takes it! Bamboo for me!", "Got one. Yum."], hit: ["Hey! That was mine!", "Ugh, you took one. Panda is sad now."], check: ["Check! Panda is coming for your king!", "Check! Give up, it's bamboo time."], win: ["Panda wins! Eat some bamboo in celebration!", "I won! Ha!"], lose: ["You won? Panda needs a nap now.", "Ugh, fine. Good game."] },
+        "yuji.jpg": { think: ["Hmm, okay, let me think this through!", "Alright, I can do this. Wait…"], start: ["Okay, let's do this! I won't lose!", "Alright! Let's play, and let's have fun!"], move: ["Nice one! I'll beat that!", "Okay, I see your plan. Good move!"], capture: ["Got it! Yeah!", "I took it! Okay!"], hit: ["Hey! That was mine!", "Ugh, okay, I'll get it back!"], check: ["Check! Hang on, I've got you!", "Your king is in trouble. Sorry!"], win: ["I won! Hey, that's awesome!", "Yes! Good game, everyone!"], lose: ["Ahh, you got me. Good game!", "You're way too strong! Let's play again!"] },
+        "nobara.jpg": { think: ["Hmm, let me think. Don't rush me.", "Okay, hold on. I'm figuring this out."], start: ["Don't get cocky, I'm here to win.", "Hey, let's go. Don't cry when I beat you."], move: ["Hmph. Not bad, I guess.", "Okay, that one's good. I'll admit it."], capture: ["Got it! Take that!", "Captured. Easy."], hit: ["Hey! That was mine!", "Ugh, you took one. Fine."], check: ["Check! Don't look so smug.", "Check. Your king is done."], win: ["I won. Obviously.", "Heh. Easy win."], lose: ["Tch, you beat me. Fine, good game.", "Okay, you got me. Rematch?"] },
+        "toge.jpg": { think: ["…tuna…", "…salmon…"], start: ["Shake. Let's play.", "…Okay. Start."], move: ["Okay.", "…Tuna."], capture: ["Salmon!", "…Takes one!"], hit: ["…Ugh.", "…Not okay."], check: ["…Check.", "Check. Out of the way."], win: ["…I won.", "Shake. Good game."], lose: ["…You win. Okay.", "…Good match."] },
+        "maki.jpg": { think: ["I don't need powers to think this through.", "Hmm. Let me see the board."], start: ["I don't need cursed energy to beat you.", "Let's play. Don't hold back."], move: ["That's a decent move. I'll allow it.", "Okay. Let's see how you handle this."], capture: ["Got it. No cursed energy needed.", "Taken."], hit: ["Hey, that was mine.", "You took one. I'll get it back."], check: ["Check. Don't make me hurry.", "Check. Give up now."], win: ["I won with my own strength.", "Easy. Good game."], lose: ["You beat me. That's rare.", "Okay, good match. Next time."] },
+        "nazuna.jpg": { think: ["…Let me think.", "…Hmm, are you sure about that?"], start: ["…Let's play, I guess.", "…Are you sure you want to play me?"], move: ["…Interesting.", "…Are you sure about that move?"], capture: ["…Got it.", "…Taken. Sorry."], hit: ["…Oh. You took it.", "…That's fine. I'll keep going."], check: ["…Check. Sorry.", "…Check. Your king is alone now."], win: ["…I won. Sorry.", "…Good game. I guess."], lose: ["…You won. That's… nice.", "…Good game. Thank you."] },
+        "megumi.jpg": { think: ["…Whatever. Let me think.", "Hmm. Let's see."], start: ["Whatever. Let's play.", "Fine. Let's get this over with."], move: ["Hm. Not bad.", "That's a reasonable move."], capture: ["Got it.", "Taken."], hit: ["Tch. You took one.", "That was mine. Whatever."], check: ["Check.", "Check. Your king is done."], win: ["Good game. Whatever.", "I won. Fine."], lose: ["You beat me. Hm. Good game.", "Tch. Good game."] },
+        "mahito.jpg": { think: ["Hmm… humans think so slowly.", "Let me see what you're hiding."], start: ["Let's play. I want to see your fear.", "Humans are so fun to play with."], move: ["Interesting. Show me more.", "Hm. You're thinking too much."], capture: ["Gone. Easy.", "Taken. Humans are so fragile."], hit: ["Hm. You took one. Interesting.", "That was mine, you know."], check: ["Check. Feel the fear.", "Check. Your king is weak."], win: ["I win. Humans are so predictable.", "Easy. Fun game."], lose: ["You beat me? Interesting.", "I'll get stronger. Good game."] },
+        "geto.jpg": { think: ["Curses come from fear. Let me think.", "Hmm. Let me look at what you did."], start: ["Let's play. You will see the truth of chess.", "Curses come from people. So does this game."], move: ["Interesting choice. Let me see its meaning.", "That's a clever move. I'll allow it."], capture: ["Taken. That's how it goes.", "Captured. A sacrifice for the greater good."], hit: ["You took one. I understand.", "Hm. Clever. I'll remember it."], check: ["Check. You can't escape the curse.", "Check. Your king is trapped."], win: ["I win. Curses always win in the end.", "Hm. This is the truth of the game."], lose: ["You beat me. Hm. Interesting.", "Good game. I'll think about this."] },
+        "gojo.jpg": { think: ["Hmm, let me think. Don't worry, I've got this.", "Okay, let's see… oh, this is good."], start: ["Don't worry, I'm the strongest. Let's play!", "Okay, let's do this. I'll go easy on you… maybe."], move: ["Oh, not bad! I see what you're doing.", "Hmm, interesting. I like it!"], capture: ["Got it! Too easy.", "Taken. Sorry, it's just the strongest."], hit: ["Hey, you took one! Okay, that's cute.", "Huh. Nice move. I didn't see that coming."], check: ["Check! Don't worry, it's just a game.", "Check! I'm the strongest, remember?"], win: ["Told you I'm the strongest!", "I win! Good game, you were fun."], lose: ["Huh? You beat me? Impossible… fine, good game!", "You win this time. I'll be stronger next time."] },
       };
       const think = elo => Math.round((1 + elo / 750) * 10) / 10; // seconds per move
       const MODES = {
@@ -427,7 +462,7 @@
         window.scrollTo(0, 0);
         if (which === "board") loadBoard();
       }
-      $("#navBots").addEventListener("click", () => { stopClock(); show("picker"); });
+      $("#navBots").addEventListener("click", () => { stopClock(); mpStop(); show("picker"); });
       $("#navBoard").addEventListener("click", () => show("board"));
 
       document.querySelectorAll("#modes [data-mode]").forEach(b => b.addEventListener("click", () => {
@@ -476,6 +511,9 @@
       function startGame(i) {
         botIdx = i;
         bot = BOTS[i];
+        mpStop();
+        $(".coach__pic").classList.remove("hidden");
+        $("#undo").classList.remove("hidden");
         state = E.start();
         history = []; sans = []; keys = [E.key(state)]; halfmoves = 0; undoStack = [];
         selected = null; targets = []; last = null; over = false; thinking = false; pendingPromo = null;
@@ -501,6 +539,7 @@
 
       function say(t) { $("#bubble").textContent = t; }
       function speak(kind) {
+        if (!bot) return;
         const pool = TRAINERS[bot[2]] && TRAINERS[bot[2]][kind];
         if (pool && pool.length) say(pool[Math.floor(Math.random() * pool.length)]);
       }
@@ -533,7 +572,7 @@
       }
 
       function tap(i) {
-        if (over || thinking || state.turn !== "w" || pendingPromo) return;
+        if (over || thinking || state.turn !== myColor() || pendingPromo) return;
         const p = state.board[i];
         if (selected !== null) {
           const m = targets.find(x => x.t === i);
@@ -543,7 +582,7 @@
             return playMove(m);
           }
         }
-        if (p && E.color(p) === "w") {
+        if (p && E.color(p) === myColor()) {
           selected = i;
           targets = E.legal(state).filter(m => m.f === i);
         } else {
@@ -586,6 +625,7 @@
         if (mode !== "none" && MODES[mode].inc) clockMs += MODES[mode].inc;
         selected = null; targets = [];
         render();
+        if (mp) { mpSend(m); checkEnd(); return; }
         if (!checkEnd()) {
           if (E.inCheck(state, "b")) speak("check");
           else if (capture) speak("hit");
@@ -633,13 +673,14 @@
       function endGame(s) {
         over = true;
         stopClock();
-        const youWon = s.result === "1-0";
+        if (mp) mpFinish(s.result);
+        const youWon = s.result === (myColor() === "w" ? "1-0" : "0-1");
         const draw = s.result === "1/2-1/2";
         const outcome = draw ? "draw" : youWon ? "win" : "loss";
         const label = draw ? "Draw by " + s.text : youWon ? "You won!" : (s.text === "out of time" ? "You ran out of time" : "You lost");
         setStatus(label);
-        if (draw) say("A draw. Good game!"); else speak(youWon ? "lose" : "win");
-        if (user) {
+        if (draw) say("A draw. Good game!"); else if (mp) say(youWon ? "You won! Good game." : "Good game!"); else speak(youWon ? "lose" : "win");
+        if (user && !mp) {
           recordResult(user, botIdx, outcome).catch(() => {});
         }
         showResult(outcome, label);
@@ -704,9 +745,149 @@
         if (close) close.onclick = () => $("#result").classList.add("hidden");
       }
 
-      $("#newGame").addEventListener("click", () => { stopClock(); show("picker"); });
+      /* ---------- friend battle: two people share a room link; no login needed to join ---------- */
+      let mp = null, mpTimer = null, hostWatch = null, mpBusy = false;
+      const ROOM_CHARS = "abcdefghjkmnpqrstuvwxyz23456789";
+      const rwHeaders = { apikey: CFG.anonKey, Authorization: "Bearer " + CFG.anonKey, "Content-Type": "application/json" };
+      const myColor = () => (mp ? mp.color : "w");
+      const roomMsg = t => { show("picker"); $("#roomErr").textContent = t; };
+      async function roomGet(code) {
+        const rows = await sb(`chess_rooms?code=eq.${encodeURIComponent(code)}&select=*`);
+        return rows && rows[0] ? rows[0] : null;
+      }
+      async function roomPatch(code, filter, body) {
+        const r = await fetch(`${CFG.url}/rest/v1/chess_rooms?code=eq.${encodeURIComponent(code)}${filter || ""}`, {
+          method: "PATCH", headers: Object.assign({ Prefer: "return=representation" }, rwHeaders), body: JSON.stringify(body),
+        });
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }
+      function mpStop() {
+        clearInterval(mpTimer); mpTimer = null; mp = null;
+        clearInterval(hostWatch); hostWatch = null;
+        $(".coach__pic").classList.remove("hidden");
+        $("#undo").classList.remove("hidden");
+      }
+      function applyMove(m) {
+        const capture = !!state.board[m.t] || m.ep;
+        const pawn = state.board[m.f].toLowerCase() === "p";
+        halfmoves = (capture || pawn) ? 0 : halfmoves + 1;
+        sans.push(E.sqName(m.f) + "–" + E.sqName(m.t) + (m.promo ? "=" + m.promo.toUpperCase() : ""));
+        last = { f: m.f, t: m.t };
+        state = E.make(state, m);
+        keys.push(E.key(state));
+      }
+      // moves are stored as "from-to" (plus a promotion letter), separated by spaces
+      function mpReplay(str) {
+        state = E.start(); sans = []; keys = [E.key(state)]; halfmoves = 0; last = null; selected = null; targets = [];
+        for (const tok of (str || "").split(" ").filter(Boolean)) {
+          const dash = tok.indexOf("-");
+          const f = parseInt(tok.slice(0, dash), 10), rest = tok.slice(dash + 1);
+          const t = parseInt(rest, 10), promo = rest.replace(/^\d+/, "");
+          const m = E.legal(state).find(x => x.f === f && x.t === t && (x.promo || "") === promo);
+          if (!m) break;
+          applyMove(m);
+        }
+        if (mp) mp.last = str || "";
+      }
+      function beginMp(room, color) {
+        clearInterval(hostWatch); hostWatch = null;
+        mp = { code: room.code, color, opp: color === "w" ? room.guest : room.host, last: room.moves || "" };
+        mode = "none";
+        bot = [0, mp.opp, null];
+        botIdx = -1;
+        over = false; thinking = false; pendingPromo = null; undoStack = [];
+        mpReplay(mp.last);
+        $("#oppAv").textContent = "♟";
+        $("#oppName").textContent = mp.opp;
+        $("#oppElo").textContent = "Friend battle · you play " + (color === "w" ? "white" : "black");
+        $(".coach__pic").classList.add("hidden");
+        $("#coachName").textContent = mp.opp + " · your friend";
+        $("#undo").classList.add("hidden");
+        $("#myClock").classList.add("hidden"); $("#oppClock").classList.add("hidden");
+        $("#resultBox").innerHTML = "";
+        say("Friend battle! Good luck, " + mp.opp + ".");
+        setStatus(state.turn === color ? "" : mp.opp + " is playing…");
+        show("game"); render();
+        clearInterval(mpTimer); mpTimer = setInterval(mpSync, 1500);
+      }
+      async function mpSend(m) {
+        const token = `${m.f}-${m.t}${m.promo || ""}`;
+        const before = mp.last;
+        const after = before ? before + " " + token : token;
+        try {
+          const rows = await roomPatch(mp.code, "&moves=eq." + encodeURIComponent(before), { moves: after, status: "playing", updated_at: new Date().toISOString() });
+          if (rows.length) mp.last = after; else await mpSync();
+        } catch { await mpSync(); }
+      }
+      async function mpSync() {
+        if (!mp || mpBusy) return;
+        mpBusy = true;
+        try {
+          const room = await roomGet(mp.code);
+          if (!room) return;
+          const theirs = room.moves || "";
+          if (theirs !== mp.last && theirs.length >= (mp.last || "").length) {
+            mpReplay(theirs); render();
+            if (!checkEnd()) setStatus(state.turn === mp.color ? "" : mp.opp + " is playing…");
+          }
+          if (room.result && !over) endGame({ over: true, result: room.result, text: "battle over" });
+        } catch {} finally { mpBusy = false; }
+      }
+      async function mpFinish(result) {
+        if (!mp) return;
+        clearInterval(mpTimer);
+        try { await roomPatch(mp.code, "", { result, status: "over", updated_at: new Date().toISOString() }); } catch {}
+      }
+      function mpWatchHost(code) {
+        clearInterval(hostWatch);
+        hostWatch = setInterval(async () => {
+          try {
+            const room = await roomGet(code);
+            if (room && room.guest) beginMp(room, "w");
+          } catch {}
+        }, 2000);
+      }
+      async function createRoom() {
+        if (!user) return askSignIn(createRoom);
+        $("#roomErr").textContent = "";
+        const code = Array.from({ length: 6 }, () => ROOM_CHARS[Math.floor(Math.random() * ROOM_CHARS.length)]).join("");
+        const r = await fetch(`${CFG.url}/rest/v1/chess_rooms`, { method: "POST", headers: rwHeaders, body: JSON.stringify({ code, host: user, moves: "", status: "waiting" }) });
+        if (!r.ok) throw new Error(r.status);
+        $("#roomLink").value = location.origin + location.pathname + "?room=" + code;
+        $("#roomInfo").classList.remove("hidden");
+        $("#roomWait").textContent = "Waiting for your friend to open the link…";
+        mpWatchHost(code);
+      }
+      async function joinRoom(code) {
+        const room = await roomGet(code).catch(() => null);
+        if (!room) return roomMsg("That battle link does not exist.");
+        if (room.result) return roomMsg("That battle is already over.");
+        let name = user;
+        if (!name) {
+          name = (prompt("Your name for this battle?", "Friend") || "").trim().slice(0, 20);
+          if (!name) return roomMsg("Type a name to join the battle.");
+        }
+        if (room.host === name) return roomMsg("You made this battle. Send the link to your friend.");
+        if (!room.guest) {
+          const rows = await roomPatch(code, "&guest=is.null", { guest: name, status: "playing", updated_at: new Date().toISOString() });
+          if (!rows.length) return joinRoom(code);
+          return beginMp(rows[0], "b");
+        }
+        if (room.guest === name) return beginMp(room, "b");
+        roomMsg("This battle already has two players.");
+      }
+      $("#mkRoom").addEventListener("click", () => createRoom().catch(e => roomMsg("Could not create the battle (" + e.message + ").")));
+      $("#copyLink").addEventListener("click", () => {
+        const v = $("#roomLink").value;
+        (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => { $("#copyLink").textContent = "Copied!"; }).catch(() => { $("#roomLink").select(); });
+      });
+      const roomParam = new URLSearchParams(location.search).get("room");
+      if (roomParam && /^[a-z0-9]{6}$/i.test(roomParam)) { show("picker"); joinRoom(roomParam.toLowerCase()).catch(() => roomMsg("Could not open the battle.")); }
+
+      $("#newGame").addEventListener("click", () => { stopClock(); mpStop(); show("picker"); });
       $("#undo").addEventListener("click", () => {
-        if (!undoStack.length || thinking || over || pendingPromo) return;
+        if (mp || !undoStack.length || thinking || over || pendingPromo) return;
         const snap = undoStack.pop();
         clearTimeout(botTimer);
         state = snap.state; sans = snap.sans; keys = snap.keys; halfmoves = snap.halfmoves; last = snap.last;
@@ -725,7 +906,7 @@
       });
       $("#resign").addEventListener("click", () => {
         if (over) return;
-        endGame({ over: true, result: "0-1", text: "resigned" });
+        endGame({ over: true, result: myColor() === "w" ? "0-1" : "1-0", text: "resigned" });
       });
     })();
   </script>
