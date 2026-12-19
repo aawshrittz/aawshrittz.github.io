@@ -48,6 +48,9 @@
     .intro { margin: 4px 0 12px; font-weight: 700; }
     .bots { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
     .bot { border: 3px solid var(--ink); border-radius: 16px; padding: 12px; text-align: left; font: inherit; color: var(--ink); cursor: pointer; box-shadow: 4px 4px 0 var(--ink); transition: transform .12s; }
+    body.dark .bot { background: var(--card); border-color: var(--red); box-shadow: 4px 4px 0 var(--red); color: #f3e6ff; }
+    body.dark .bot:hover { box-shadow: 6px 6px 0 var(--red); }
+    .bot { background: linear-gradient(160deg, hsl(var(--hue, 330) 90% 92%), hsl(var(--hue, 330) 70% 82%)); }
     .bot:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
     .bot__avatar { font-size: 34px; line-height: 1; }
     .bot__name { display: block; font-weight: 900; font-size: 16px; margin-top: 6px; }
@@ -418,7 +421,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "bot";
-        btn.style.background = `linear-gradient(160deg, hsl(${hue} 90% 92%), hsl(${hue} 70% 82%))`;
+        btn.style.setProperty("--hue", hue);
         btn.innerHTML = `<div class="bot__avatar">${b[2]}</div><span class="bot__name">${b[1]}</span><span class="bot__elo">Elo ${b[0]}</span><span class="bot__think">needs ~${think(b[0])} s per move</span><span class="bot__line">${b[3]}</span>`;
         btn.addEventListener("click", () => {
           if (!user) return askSignIn(() => startGame(i));
