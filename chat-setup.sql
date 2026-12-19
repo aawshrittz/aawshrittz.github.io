@@ -117,3 +117,6 @@ create policy "rooms read"   on chess_rooms for select using (true);
 create policy "rooms write"  on chess_rooms for insert with check (true);
 create policy "rooms update" on chess_rooms for update using (true) with check (true);
 grant select, insert, update on chess_rooms to anon;
+
+-- Friend battles: which colour the host plays (the friend gets the other)
+alter table chess_rooms add column if not exists host_color text not null default 'w';

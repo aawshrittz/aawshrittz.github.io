@@ -11,7 +11,7 @@
   <style>
     :root { --star: rgba(255, 143, 184, .45); --star2: rgba(189, 238, 232, .7); --ink: #2b1a33; --paper: #fff6fb; --card: #ffffff; --pink: #ff8fb8; --red: #ff4f8b; --sq1: #ffe6f2; --sq2: #bdeee8; --hl: #ffd86b; --dot: rgba(255, 79, 139, .55); }
     body.dark { --star: rgba(255, 255, 255, .75); --star2: rgba(243, 230, 255, .45); --ink: #f3e6ff; --paper: #120c18; --card: #1f1629; --sq1: #3a2a4a; --sq2: #1d4a4d; --hl: #f2c94c; --pink: #ff4d6d; --red: #ff4d6d; --dot: rgba(255, 77, 109, .75); }
-    body.dark .pc.b { color: #f3e6ff; text-shadow: 0 0 2px #000; }
+    body.dark .pc.b { color: #1a1024; text-shadow: 0 0 2px #f3e6ff, 0 0 1px #f3e6ff; }
     body.dark .pc.w { color: #ffffff; }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; background-color: var(--paper); color: var(--ink); font-family: "Zen Maru Gothic", system-ui, sans-serif;
@@ -103,8 +103,8 @@
     .sq.target::after { content: ""; position: absolute; width: 26%; height: 26%; border-radius: 50%; background: var(--dot); }
     .sq.target.cap::after { width: 90%; height: 90%; background: transparent; border: 5px solid var(--dot); border-radius: 50%; }
     .pc { line-height: 1; }
-    .pc.w { color: #fff; text-shadow: -1px -1px 0 var(--ink), 1px -1px 0 var(--ink), -1px 1px 0 var(--ink), 1px 1px 0 var(--ink), 0 3px 0 rgba(0,0,0,.2); }
-    .pc.b { color: #2b1a33; text-shadow: 0 0 2px #fff; }
+    .pc.w { color: #ffffff; text-shadow: -1px -1px 0 var(--ink), 1px -1px 0 var(--ink), -1px 1px 0 var(--ink), 1px 1px 0 var(--ink), 0 3px 0 rgba(0,0,0,.2); }
+    .pc.b { color: #1a1024; text-shadow: 0 0 2px #fff, 0 0 1px #fff; }
 
     .panel { border: 3px solid var(--ink); border-radius: 18px; background: var(--card); padding: 14px; box-shadow: 5px 5px 0 var(--ink); }
     .opp, .me { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
@@ -168,6 +168,11 @@
     <section id="picker">
       <h2 class="sec">Pick a bot</h2>
       <p class="intro">You play white. Bots get stronger from 100 to 3000 Elo. Sign in first; your wins go on the leaderboard.</p>
+      <p class="intro">Play as:</p>
+      <div class="modes" id="colors">
+        <button class="btn btn--on" type="button" data-color="w">♔ White</button>
+        <button class="btn" type="button" data-color="b">♚ Black</button>
+      </div>
       <div class="modes" id="modes">
         <button class="btn btn--on" type="button" data-mode="none">No clock</button>
         <button class="btn" type="button" data-mode="bullet">Bullet 1+0</button>
@@ -311,7 +316,7 @@
     (() => {
       const E = window.ChessEngine;
       const CFG = window.CHAT_CONFIG;
-      const GLYPH = { P: "♙", N: "♘", B: "♗", R: "♖", Q: "♕", K: "♔", p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚" };
+      const GLYPH = { P: "♟", N: "♞", B: "♝", R: "♜", Q: "♛", K: "♚", p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚" };
 
       // 30 original anime-style bots, 100 to 3000 Elo. "think" = seconds the bot needs per move.
       // 22 characters from the uploaded pictures. [Elo, name, picture file in assets/img/bots/]
@@ -365,6 +370,8 @@
       const $ = s => document.querySelector(s);
       const boardEl = $("#boardEl");
       let mode = "none";
+      let pickedColor = "w";           // the colour you play in a bot game or when you host a friend battle
+      const botColor = () => (myColor() === "w" ? "b" : "w");
       let user = null;                 // signed-in friend's name
       let state, bot, botIdx, selected = null, targets = [], last = null, over = false, thinking = false;
       let history = [], keys = [], halfmoves = 0, sans = [];
@@ -455,6 +462,10 @@
       $("#navBots").addEventListener("click", () => { stopClock(); mpStop(); show("picker"); });
       $("#navBoard").addEventListener("click", () => show("board"));
 
+      document.querySelectorAll("#colors [data-color]").forEach(b => b.addEventListener("click", () => {
+        pickedColor = b.dataset.color;
+        document.querySelectorAll("#colors [data-color]").forEach(x => x.classList.toggle("btn--on", x === b));
+      }));
       document.querySelectorAll("#modes [data-mode]").forEach(b => b.addEventListener("click", () => {
         mode = b.dataset.mode;
         document.querySelectorAll("#modes [data-mode]").forEach(x => x.classList.toggle("btn--on", x === b));
@@ -525,6 +536,7 @@
         show("game");
         render();
         startClock();
+        if (myColor() === "b") botTurn();
       }
 
       function say(t) { $("#bubble").textContent = t; }
@@ -537,7 +549,8 @@
 
       function render() {
         boardEl.innerHTML = "";
-        for (let i = 0; i < 64; i++) {
+        for (let k = 0; k < 64; k++) {
+          const i = myColor() === "b" ? 63 - k : k;
           const [r, c] = E.rc(i);
           const sq = document.createElement("div");
           sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
@@ -617,7 +630,7 @@
         render();
         if (mp) { mpSend(m); checkEnd(); return; }
         if (!checkEnd()) {
-          if (E.inCheck(state, "b")) speak("check");
+          if (E.inCheck(state, botColor())) speak("check");
           else if (capture) speak("hit");
           else speak("move");
           botTurn();
@@ -642,7 +655,7 @@
           render();
           if (!checkEnd()) {
             setStatus("");
-            if (E.inCheck(state, "w")) speak("check");
+            if (E.inCheck(state, myColor())) speak("check");
             else if (capture) speak("capture");
             else speak("move");
           }
@@ -684,7 +697,7 @@
           const [from, to] = sans[n].split("–").map(x => x.slice(0, 2));
           const m = E.legal(s).find(x => E.sqName(x.f) === from && E.sqName(x.t) === to && (!x.promo || sans[n].includes("=" + x.promo.toUpperCase())));
           if (!m) break;
-          if (s.turn === "w") {
+          if (s.turn === myColor()) {
             const ranked = E.scoreMoves(s, 2);
             const best = ranked[0].v;
             const mine = ranked.find(r => r.m.f === m.f && r.m.t === m.t && r.m.promo === m.promo);
@@ -739,7 +752,7 @@
       let mp = null, mpTimer = null, hostWatch = null, mpBusy = false;
       const ROOM_CHARS = "abcdefghjkmnpqrstuvwxyz23456789";
       const rwHeaders = { apikey: CFG.anonKey, Authorization: "Bearer " + CFG.anonKey, "Content-Type": "application/json" };
-      const myColor = () => (mp ? mp.color : "w");
+      const myColor = () => (mp ? mp.color : pickedColor);
       const roomMsg = t => { show("picker"); $("#roomErr").textContent = t; };
       async function roomGet(code) {
         const rows = await sb(`chess_rooms?code=eq.${encodeURIComponent(code)}&select=*`);
@@ -782,7 +795,7 @@
       }
       function beginMp(room, color) {
         clearInterval(hostWatch); hostWatch = null;
-        mp = { code: room.code, color, opp: color === "w" ? room.guest : room.host, last: room.moves || "" };
+        mp = { code: room.code, color, opp: color === room.host_color || (!room.host_color && color === "w") ? room.guest : room.host, last: room.moves || "" };
         mode = "none";
         bot = [0, mp.opp, null];
         botIdx = -1;
@@ -834,7 +847,7 @@
         hostWatch = setInterval(async () => {
           try {
             const room = await roomGet(code);
-            if (room && room.guest) beginMp(room, "w");
+            if (room && room.guest) beginMp(room, room.host_color === "b" ? "b" : "w");
           } catch {}
         }, 2000);
       }
@@ -842,7 +855,7 @@
         if (!user) return askSignIn(createRoom);
         $("#roomErr").textContent = "";
         const code = Array.from({ length: 6 }, () => ROOM_CHARS[Math.floor(Math.random() * ROOM_CHARS.length)]).join("");
-        const r = await fetch(`${CFG.url}/rest/v1/chess_rooms`, { method: "POST", headers: rwHeaders, body: JSON.stringify({ code, host: user, moves: "", status: "waiting" }) });
+        const r = await fetch(`${CFG.url}/rest/v1/chess_rooms`, { method: "POST", headers: rwHeaders, body: JSON.stringify({ code, host: user, host_color: pickedColor, moves: "", status: "waiting" }) });
         if (!r.ok) throw new Error(r.status);
         $("#roomLink").value = location.origin + location.pathname + "?room=" + code;
         $("#roomInfo").classList.remove("hidden");
@@ -862,9 +875,9 @@
         if (!room.guest) {
           const rows = await roomPatch(code, "&guest=is.null", { guest: name, status: "playing", updated_at: new Date().toISOString() });
           if (!rows.length) return joinRoom(code);
-          return beginMp(rows[0], "b");
+          return beginMp(rows[0], room.host_color === "b" ? "w" : "b");
         }
-        if (room.guest === name) return beginMp(room, "b");
+        if (room.guest === name) return beginMp(room, room.host_color === "b" ? "w" : "b");
         roomMsg("This battle already has two players.");
       }
       $("#mkRoom").addEventListener("click", () => createRoom().catch(e => roomMsg("Could not create the battle (" + e.message + ").")));
