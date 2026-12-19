@@ -311,4 +311,6 @@ window.FRIENDS = [
       }
     ],
     look: { accent: "#1f9e66", style: "under", hairTop: "#2f6f74", hairEnd: "#10242b", hairLine: "#08161a", eye: "#ffd23f", eyeDark: "#503500", eyeH: 12, brow: "fierce", mouth: "smirk", wear: "bomber", extra: "phones" } },
+  { name: "Saumya", tag: "New friend", intro: "Saumya, a new friend. Story coming soon.", links: { instagram: "", github: "" }, image: "assets/img/friends/saumya.jpg", chapters: [], look: { accent: "#3a7bd5", style: "under", hairTop: "#2f6f74", hairEnd: "#10242b", hairLine: "#08161a", eye: "#ffd23f", eyeDark: "#503500", eyeH: 12, brow: "fierce", mouth: "smirk", wear: "bomber", extra: "phones" } },
+  { name: "Shaurya", tag: "New friend", intro: "Shaurya, a new friend. Story coming soon.", links: { instagram: "", github: "" }, image: "assets/img/friends/shaurya.jpg", chapters: [], look: { accent: "#e0457b", style: "under", hairTop: "#2f6f74", hairEnd: "#10242b", hairLine: "#08161a", eye: "#ffd23f", eyeDark: "#503500", eyeH: 12, brow: "fierce", mouth: "smirk", wear: "bomber", extra: "phones" } },
 ];
