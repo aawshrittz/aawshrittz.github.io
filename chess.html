@@ -28,7 +28,7 @@
       .bots { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
       .bot__name { font-size: 11px; }
       .bot__elo { font-size: 12px; }
-      .coach__pic { width: 90px; height: 90px; flex-basis: 90px; }
+      .coach__pic { width: 150px; height: 150px; flex-basis: 150px; }
       .bot { padding: 10px 8px; min-width: 0; }
       .bot__name { font-size: 14px; }
       .bot__line, .bot__think { font-size: 11px; }
@@ -52,12 +52,12 @@
     .modes { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 16px; }
     .intro { margin: 4px 0 12px; font-weight: 700; }
     .bots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .bot__pic { aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: var(--card); border: 2px solid var(--ink); }
+    .bot__pic { aspect-ratio: 1 / 1; min-height: 120px; border-radius: 12px; overflow: hidden; background: var(--card); border: 2px solid var(--ink); }
     .bot__pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .bot__name { display: block; font-weight: 900; font-size: 13px; margin-top: 6px; line-height: 1.2; }
     .bot__elo { display: block; font-weight: 900; font-size: 15px; }
     .coach { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
-    .coach__pic { width: 120px; height: 120px; flex: 0 0 120px; border: 3px solid var(--ink); border-radius: 16px; background: var(--card); overflow: hidden; }
+    .coach__pic { width: 200px; height: 200px; flex: 0 0 200px; border: 3px solid var(--ink); border-radius: 16px; background: var(--card); overflow: hidden; }
     .coach__pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .coach__name { font-weight: 900; font-size: 13px; margin-bottom: 4px; }
     .coach .bubble { flex: 1; margin-top: 0; }
@@ -139,6 +139,9 @@
     table { width: 100%; border-collapse: collapse; background: var(--card); border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; }
     th, td { padding: 8px 10px; text-align: left; border-bottom: 2px solid var(--ink); }
     th { background: var(--pink); }
+    body.dark table { background: #1f1629; color: #f3e6ff; }
+    body.dark th { background: #3a2a4a; color: #f3e6ff; }
+    body.dark td { color: #f3e6ff; }
     td.num { font-family: "VT323", monospace; font-size: 22px; }
     .note { font-size: 13px; opacity: .8; }
   </style>
@@ -209,6 +212,7 @@
       </div>
       <div class="gamebar">
         <span class="clock hidden" id="myClock">--</span>
+        <button class="btn" id="undo" type="button">↶ Undo</button>
         <button class="btn" id="resign" type="button">Resign</button>
         <button class="btn btn--pink" id="newGame" type="button">New game</button>
       </div>
@@ -312,18 +316,18 @@
       ];
       // what each character says in the game (one-sided talk, in their own voice)
       const TRAINERS = {
-        "denji.png": { start: ["Chess? I thought it was a snack. Gimme your queen!", "Pochita, watch this. I'm gonna eat this game!"], move: ["Hmm, that one looks tasty. Hold on, I'm thinking!", "Okay, your move looked good. I'm hungry, I'll take it!"], capture: ["Chainsaw Man sees it. Gotcha!", "Yum. One piece down, one to go."], hit: ["Hey! That was MY piece!", "Okay, that stung. I'm getting my chainsaw."], check: ["Check! Don't get in my way!", "Your king is in trouble, huh?"], win: ["I WON! Pochita would be proud!", "Easy money. Let's eat!"], lose: ["Ugh, you beat me? I'm still hungry.", "Lost this one. I'll train harder tomorrow."] },
-        "naruto.jpg": { start: ["Believe it! I'm gonna win this one!", "Alright, let's do this, dattebayo!"], move: ["Heh, nice move! But my ninja way is better!", "Not bad! I'm thinking really hard, don't rush me!"], capture: ["Got one! That's my ninja way!", "Ha! Take that!"], hit: ["Hey! You can't just take my piece, dattebayo!", "Ahh, you got me. I'll get it back!"], check: ["Check! Hang on, I've got you!", "Your king is trapped, believe it!"], win: ["I did it! Believe it!", "Ha! That's the ninja way!"], lose: ["You beat me! Next time I'll be Hokage-level!", "Ahh, good game. I'll come back stronger!"] },
-        "boruto.jpg": { start: ["Hey, don't underestimate me. I'm not just Naruto's kid!", "Let's go. I've been practising this!"], move: ["Not bad. I'd have taken that faster though.", "Hmm, that's interesting. Let me see..."], capture: ["Got it! That's my style!", "Captured! Nice and clean."], hit: ["That hurt. I'll make you pay for that!", "Okay, you took one. Don't get comfy."], check: ["Check! Time to finish this.", "Your king is cornered. Don't fight it."], win: ["Told you! I'm Boruto, believe it!", "Easy! Now go train harder."], lose: ["Argh, you got me. I'll level up!", "Okay, you're better. I'll remember this."] },
-        "aki.png": { start: ["Hn. Chess. Fine. I'll make it quick.", "Let's get this over with."], move: ["That's a decent move. Don't get used to it.", "Hm. Careful. This is getting interesting."], capture: ["Got it. Consider it a fair trade.", "Taken. Simple."], hit: ["...You took it. Noted.", "That was a good one. I'll remember."], check: ["Check. Don't make me sigh.", "Check. Move your king."], win: ["Good enough. Let's call it.", "Done. I'm going back to sleep."], lose: ["Tch. Not bad, you got me.", "...You win. Fair enough."] },
-        "sasuke.jpg": { start: ["Hn. Show me your strategy.", "Let's see if you're worth my time."], move: ["Predictable. Next.", "That move is not bad. Keep going."], capture: ["Mine.", "Taken. Don't waste my time."], hit: ["...Careless.", "You took one. Be careful now."], check: ["Check. Don't move.", "Check. This ends soon."], win: ["This is what strength looks like.", "Hn. Expected."], lose: ["Tch. You're stronger than I thought. I'll train harder.", "Good match. I'll be back."] },
-        "kisame.jpg": { start: ["Heh, I've been waiting for a good fight.", "Let's see what you've got, kid."], move: ["Interesting. Show me more.", "Heh, that's a sharp move. I like it."], capture: ["Hehehe, that's a bite!", "Got a piece! Tasty."], hit: ["Ohh, you've got some teeth too.", "Heh, you took one. Respect."], check: ["Check. Swim away while you can.", "Check! Your king isn't swimming out of this."], win: ["Heh, that was fun. Good match!", "I win, kid. Now you know what a shark does."], lose: ["Ha! You beat the shark. Respect.", "Heh. Good fight. Let's do it again."] },
-        "kaneki.png": { start: ["...I'll try not to lose myself in this game.", "Okay. Let's play. Please go easy on me."], move: ["That's an interesting move. I'm… not sure about it.", "...I'm thinking. Sorry, it takes me a while."], capture: ["…I took it. Sorry.", "Captured. I didn't want to, really."], hit: ["You took that. That's… okay.", "Oh. That one's gone. It's fine."], check: ["…Check. I'm sorry.", "Check. Please don't be angry."], win: ["…I won. I didn't want to, really.", "I won? Oh. Okay."], lose: ["…You're better. Thanks for the game.", "You beat me. I'm glad it was you."] },
-        "ichigo.jpg": { start: ["I'm not losing this one. Let's go!", "Alright, let's fight this out!"], move: ["Hmm, good move. But I'll protect my king!", "Not bad. I'm not going down easy."], capture: ["I got you!", "One down for you. Let's keep going!"], hit: ["Tch. That's my piece, you know!", "Damn it, you got one. I'll be back for it!"], check: ["Check! I've got you cornered!", "Check! Your king doesn't have a way out!"], win: ["I'm not going down so easy. I won!", "Got it! Yes!"], lose: ["You won? Hmph. Good match.", "Damn. You're stronger than I thought."] },
-        "pain.jpg": { start: ["Pain teaches. Let's see what you learn.", "Come. Show me your path."], move: ["Your path is clear. Yet I see the pain behind it.", "An interesting choice. Let's see where it leads."], capture: ["Pain is the lesson, and I just taught it.", "This is a lesson in loss."], hit: ["Painful. Yet this is part of the path.", "You took one. Learn from it."], check: ["Check. Let me show you what pain truly is.", "Check. Feel the weight of it."], win: ["Pain teaches all. Learn from this.", "This is the way things are."], lose: ["You've shown me something new.", "Your path was stronger than mine today."] },
-        "obito.jpg": { start: ["Heh, you'll see the world my way!", "Let's play. This is my illusion."], move: ["That move is not bad. You're getting somewhere.", "Interesting. Let me think about that one."], capture: ["Got it. Nobody gets in my way.", "Captured. This is how it works."], hit: ["Hmph, I'll make you regret that.", "You took one. That was a mistake."], check: ["Check. Look at my illusion.", "Check. There's no escape from this."], win: ["Sorry, but this is the way things are.", "I win. The world is harsh."], lose: ["You're stronger than I thought.", "You beat me. Interesting."] },
-        "power.png": { start: ["I'm the Blood Fiend, Power! Let's play!", "Chess? Hahaha, I'm the greatest at everything!"], move: ["Hmph, you're decent. Don't make me laugh!", "Not bad. I was going to win anyway."], capture: ["Hahaha! Mine now!", "Got it! Power takes it!"], hit: ["Hey! That was mine, you cheater!", "Ugh, you took one. Fine. I'll get more!"], check: ["Check! Kneel before me!", "Check! Your king is toast!"], win: ["Hahaha! I'm the greatest, obviously!", "Of course I won. I'm Power!"], lose: ["WHAT?! Fine… you're not so bad.", "Ugh. I'll win the rematch, you'll see!"] },
-        "jinwoo.jpg": { start: ["I'm going to level up with every move.", "Let's begin. I'm ready."], move: ["Not bad. I'll study that move.", "Hmm. Your strategy is growing. So am I."], capture: ["Captured. Level up in progress.", "Got it. Another step forward."], hit: ["Taken? Noted. I'll get it back.", "You took one. I'll remember that."], check: ["Check. Kneel before the shadow.", "Check. Your king is mine."], win: ["Level up complete. Next.", "I win. As expected."], lose: ["You have real skill. I'll grow stronger.", "You beat me. That's a first."] },
+        "denji.png": { think: ["Hmm… chainsaw brain, thinking…", "Wait, I'm gonna eat this one. Hold on!"], start: ["Chess? I thought it was a snack. Gimme your queen!", "Pochita, watch this. I'm gonna eat this game!"], move: ["Hmm, that one looks tasty. Hold on, I'm thinking!", "Okay, your move looked good. I'm hungry, I'll take it!"], capture: ["Chainsaw Man sees it. Gotcha!", "Yum. One piece down, one to go."], hit: ["Hey! That was MY piece!", "Okay, that stung. I'm getting my chainsaw."], check: ["Check! Don't get in my way!", "Your king is in trouble, huh?"], win: ["I WON! Pochita would be proud!", "Easy money. Let's eat!"], lose: ["Ugh, you beat me? I'm still hungry.", "Lost this one. I'll train harder tomorrow."] },
+        "naruto.jpg": { think: ["Hmm, hmm… think, Naruto, think!", "Okay, okay, one second, dattebayo!"], start: ["Believe it! I'm gonna win this one!", "Alright, let's do this, dattebayo!"], move: ["Heh, nice move! But my ninja way is better!", "Not bad! I'm thinking really hard, don't rush me!"], capture: ["Got one! That's my ninja way!", "Ha! Take that!"], hit: ["Hey! You can't just take my piece, dattebayo!", "Ahh, you got me. I'll get it back!"], check: ["Check! Hang on, I've got you!", "Your king is trapped, believe it!"], win: ["I did it! Believe it!", "Ha! That's the ninja way!"], lose: ["You beat me! Next time I'll be Hokage-level!", "Ahh, good game. I'll come back stronger!"] },
+        "boruto.jpg": { think: ["Let me calculate this quickly…", "Hmm, I see a move. Just wait."], start: ["Hey, don't underestimate me. I'm not just Naruto's kid!", "Let's go. I've been practising this!"], move: ["Not bad. I'd have taken that faster though.", "Hmm, that's interesting. Let me see..."], capture: ["Got it! That's my style!", "Captured! Nice and clean."], hit: ["That hurt. I'll make you pay for that!", "Okay, you took one. Don't get comfy."], check: ["Check! Time to finish this.", "Your king is cornered. Don't fight it."], win: ["Told you! I'm Boruto, believe it!", "Easy! Now go train harder."], lose: ["Argh, you got me. I'll level up!", "Okay, you're better. I'll remember this."] },
+        "aki.png": { think: ["…", "Hm. Let me look at this."], start: ["Hn. Chess. Fine. I'll make it quick.", "Let's get this over with."], move: ["That's a decent move. Don't get used to it.", "Hm. Careful. This is getting interesting."], capture: ["Got it. Consider it a fair trade.", "Taken. Simple."], hit: ["...You took it. Noted.", "That was a good one. I'll remember."], check: ["Check. Don't make me sigh.", "Check. Move your king."], win: ["Good enough. Let's call it.", "Done. I'm going back to sleep."], lose: ["Tch. Not bad, you got me.", "...You win. Fair enough."] },
+        "sasuke.jpg": { think: ["Hn. Thinking.", "Calculating."], start: ["Hn. Show me your strategy.", "Let's see if you're worth my time."], move: ["Predictable. Next.", "That move is not bad. Keep going."], capture: ["Mine.", "Taken. Don't waste my time."], hit: ["...Careless.", "You took one. Be careful now."], check: ["Check. Don't move.", "Check. This ends soon."], win: ["This is what strength looks like.", "Hn. Expected."], lose: ["Tch. You're stronger than I thought. I'll train harder.", "Good match. I'll be back."] },
+        "kisame.jpg": { think: ["Heh, let me sniff out the best move…", "Hmm… there's a good one in here somewhere."], start: ["Heh, I've been waiting for a good fight.", "Let's see what you've got, kid."], move: ["Interesting. Show me more.", "Heh, that's a sharp move. I like it."], capture: ["Hehehe, that's a bite!", "Got a piece! Tasty."], hit: ["Ohh, you've got some teeth too.", "Heh, you took one. Respect."], check: ["Check. Swim away while you can.", "Check! Your king isn't swimming out of this."], win: ["Heh, that was fun. Good match!", "I win, kid. Now you know what a shark does."], lose: ["Ha! You beat the shark. Respect.", "Heh. Good fight. Let's do it again."] },
+        "kaneki.png": { think: ["…I'm thinking. Sorry.", "Um… give me a second."], start: ["...I'll try not to lose myself in this game.", "Okay. Let's play. Please go easy on me."], move: ["That's an interesting move. I'm… not sure about it.", "...I'm thinking. Sorry, it takes me a while."], capture: ["…I took it. Sorry.", "Captured. I didn't want to, really."], hit: ["You took that. That's… okay.", "Oh. That one's gone. It's fine."], check: ["…Check. I'm sorry.", "Check. Please don't be angry."], win: ["…I won. I didn't want to, really.", "I won? Oh. Okay."], lose: ["…You're better. Thanks for the game.", "You beat me. I'm glad it was you."] },
+        "ichigo.jpg": { think: ["Hmm… okay, let me think!", "Alright, what's the best move here?"], start: ["I'm not losing this one. Let's go!", "Alright, let's fight this out!"], move: ["Hmm, good move. But I'll protect my king!", "Not bad. I'm not going down easy."], capture: ["I got you!", "One down for you. Let's keep going!"], hit: ["Tch. That's my piece, you know!", "Damn it, you got one. I'll be back for it!"], check: ["Check! I've got you cornered!", "Check! Your king doesn't have a way out!"], win: ["I'm not going down so easy. I won!", "Got it! Yes!"], lose: ["You won? Hmph. Good match.", "Damn. You're stronger than I thought."] },
+        "pain.jpg": { think: ["Let the silence teach you.", "I am considering your path…"], start: ["Pain teaches. Let's see what you learn.", "Come. Show me your path."], move: ["Your path is clear. Yet I see the pain behind it.", "An interesting choice. Let's see where it leads."], capture: ["Pain is the lesson, and I just taught it.", "This is a lesson in loss."], hit: ["Painful. Yet this is part of the path.", "You took one. Learn from it."], check: ["Check. Let me show you what pain truly is.", "Check. Feel the weight of it."], win: ["Pain teaches all. Learn from this.", "This is the way things are."], lose: ["You've shown me something new.", "Your path was stronger than mine today."] },
+        "obito.jpg": { think: ["Heh, let me see the whole board…", "Interesting… let me work this out."], start: ["Heh, you'll see the world my way!", "Let's play. This is my illusion."], move: ["That move is not bad. You're getting somewhere.", "Interesting. Let me think about that one."], capture: ["Got it. Nobody gets in my way.", "Captured. This is how it works."], hit: ["Hmph, I'll make you regret that.", "You took one. That was a mistake."], check: ["Check. Look at my illusion.", "Check. There's no escape from this."], win: ["Sorry, but this is the way things are.", "I win. The world is harsh."], lose: ["You're stronger than I thought.", "You beat me. Interesting."] },
+        "power.png": { think: ["Hmm? Thinking! I'm very smart, you know.", "Wait, I'm thinking of something awesome!"], start: ["I'm the Blood Fiend, Power! Let's play!", "Chess? Hahaha, I'm the greatest at everything!"], move: ["Hmph, you're decent. Don't make me laugh!", "Not bad. I was going to win anyway."], capture: ["Hahaha! Mine now!", "Got it! Power takes it!"], hit: ["Hey! That was mine, you cheater!", "Ugh, you took one. Fine. I'll get more!"], check: ["Check! Kneel before me!", "Check! Your king is toast!"], win: ["Hahaha! I'm the greatest, obviously!", "Of course I won. I'm Power!"], lose: ["WHAT?! Fine… you're not so bad.", "Ugh. I'll win the rematch, you'll see!"] },
+        "jinwoo.jpg": { think: ["Analysing the position.", "Thinking. Growing stronger."], start: ["I'm going to level up with every move.", "Let's begin. I'm ready."], move: ["Not bad. I'll study that move.", "Hmm. Your strategy is growing. So am I."], capture: ["Captured. Level up in progress.", "Got it. Another step forward."], hit: ["Taken? Noted. I'll get it back.", "You took one. I'll remember that."], check: ["Check. Kneel before the shadow.", "Check. Your king is mine."], win: ["Level up complete. Next.", "I win. As expected."], lose: ["You have real skill. I'll grow stronger.", "You beat me. That's a first."] },
       };
       const think = elo => Math.round((1 + elo / 750) * 10) / 10; // seconds per move
       const MODES = {
@@ -383,6 +387,7 @@
       }, opts)).then(r => { if (!r.ok) throw new Error(r.status); return r.status === 204 ? null : r.json(); });
 
       async function recordResult(name, botNo, result) {
+        if (name === "Aawshrit") return; // this record is fixed
         const rows = await sb(`chess_players?name=eq.${encodeURIComponent(name)}&select=*`);
         const row = rows && rows[0] ? rows[0] : { beaten: [], games: 0, wins: 0, top_elo: 0 };
         const won = result === "win";
@@ -472,7 +477,7 @@
         botIdx = i;
         bot = BOTS[i];
         state = E.start();
-        history = []; sans = []; keys = [E.key(state)]; halfmoves = 0;
+        history = []; sans = []; keys = [E.key(state)]; halfmoves = 0; undoStack = [];
         selected = null; targets = []; last = null; over = false; thinking = false; pendingPromo = null;
         $("#oppAv").textContent = bot[1].charAt(0);
         $("#oppName").textContent = bot[1];
@@ -487,7 +492,7 @@
         $("#oppClock").classList.add("hidden");
         if (clock) paintClock();
         speak("start");
-        setStatus("Your move");
+        setStatus("");
         $("#moves").innerHTML = "";
         show("game");
         render();
@@ -567,7 +572,10 @@
         $("#promo").classList.remove("hidden");
       }
 
+      let undoStack = [];
+      let botTimer = null;
       function playMove(m) {
+        undoStack.push({ state, sans: [...sans], keys: [...keys], halfmoves, last });
         const capture = !!state.board[m.t] || m.ep;
         const pawn = state.board[m.f].toLowerCase() === "p";
         halfmoves = (capture || pawn) ? 0 : halfmoves + 1;
@@ -588,8 +596,9 @@
 
       function botTurn() {
         thinking = true;
-        setStatus(bot[1] + " is thinking… (~" + think(bot[0]) + " s)");
-        setTimeout(() => { try {
+        setStatus(bot[1] + " is thinking…");
+        speak("think");
+        botTimer = setTimeout(() => { try {
           const m = E.botMove(state, bot[0]);
           if (!m) { thinking = false; checkEnd(); return; }
           const capture = !!state.board[m.t] || m.ep;
@@ -602,7 +611,7 @@
           thinking = false;
           render();
           if (!checkEnd()) {
-            setStatus("Your move");
+            setStatus("");
             if (E.inCheck(state, "w")) speak("check");
             else if (capture) speak("capture");
             else speak("move");
@@ -696,6 +705,15 @@
       }
 
       $("#newGame").addEventListener("click", () => { stopClock(); show("picker"); });
+      $("#undo").addEventListener("click", () => {
+        if (!undoStack.length || thinking || over || pendingPromo) return;
+        const snap = undoStack.pop();
+        clearTimeout(botTimer);
+        state = snap.state; sans = snap.sans; keys = snap.keys; halfmoves = snap.halfmoves; last = snap.last;
+        selected = null; targets = [];
+        render();
+        speak("move");
+      });
       $("#expand").addEventListener("click", () => {
         const on = !document.body.classList.contains("expanded");
         document.body.classList.toggle("expanded", on);
