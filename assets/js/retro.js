@@ -8,16 +8,16 @@
   const FONT = '"Zen Maru Gothic", system-ui, sans-serif';
 
   /* ---------- controls ---------- */
-  const pad = {}, prev = {};
+  const pad = {}, prev = {}, latch = {}; // latch: a press that started and ended between two frames still counts
   const KEYMAP = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", KeyZ: "a", KeyX: "b", Enter: "start", ShiftLeft: "select", ShiftRight: "select", KeyM: "menu" };
-  const edge = k => !!pad[k] && !prev[k];
+  const edge = k => !!latch[k] || (!!pad[k] && !prev[k]);
   let active = false;
-  const onKey = e => { const k = KEYMAP[e.code]; if (!active || !k) return; e.preventDefault(); pad[k] = e.type === "keydown"; if (e.type === "keydown") audioUnlock(); };
+  const onKey = e => { const k = KEYMAP[e.code]; if (!active || !k) return; e.preventDefault(); pad[k] = e.type === "keydown"; if (e.type === "keydown") { latch[k] = true; audioUnlock(); } };
   document.addEventListener("keydown", onKey);
   document.addEventListener("keyup", onKey);
   document.querySelectorAll("#retro [data-k]").forEach(b => {
     const k = b.dataset.k;
-    b.addEventListener("pointerdown", e => { e.preventDefault(); pad[k] = true; audioUnlock(); });
+    b.addEventListener("pointerdown", e => { e.preventDefault(); pad[k] = true; latch[k] = true; audioUnlock(); });
     const off = () => { pad[k] = false; };
     b.addEventListener("pointerup", off); b.addEventListener("pointerleave", off); b.addEventListener("pointercancel", off);
   });
@@ -630,6 +630,7 @@
     for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.08; if (--p.life <= 0) parts.splice(i, 1); }
     frameN++;
     for (const k in pad) prev[k] = pad[k];
+    for (const k in latch) latch[k] = false;
   }
   function draw() {
     c.setTransform(1, 0, 0, 1, 0, 0);

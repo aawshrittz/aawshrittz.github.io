@@ -31,7 +31,9 @@
     .panel { text-align: center; }
     .status { text-align: center; font-weight: 900; min-height: 1.4em; margin: 6px 0; }
     .score { text-align: center; font-weight: 900; margin: 0 0 6px; }
-    .small { font-size: 13px; text-align: center; word-break: break-all; }
+    .small { font-size: 13px; text-align: center; word-break: normal; overflow-wrap: anywhere; }
+    header a, .theme-wrap { white-space: nowrap; }
+    .theme-wrap { display: flex; gap: 8px; align-items: center; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
     .btn { min-height: 44px; min-width: 44px; padding: 8px 14px; font: inherit; font-weight: 900; color: var(--ink); background: var(--card); border: 3px solid var(--ink); border-radius: 999px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
     .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
@@ -79,15 +81,15 @@
     .story-card { max-width: 520px; margin: 0 auto; }
     .gba { position: relative; max-width: 460px; margin: 8px auto 0; background: linear-gradient(#a79bc4, #7d70a0); border-radius: 26px 26px 60px 60px; padding: 40px 18px 22px; box-shadow: 0 6px 0 #4a3d66; }
     .gba-screen { background: #0e0c14; border-radius: 12px; padding: 10px; }
-    .gba-pad { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 18px; }
-    .dpad { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 2px; width: 150px; height: 150px; justify-self: start; }
+    .gba-pad { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 18px; }
+    .dpad { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 2px; width: 126px; height: 126px; flex: 0 0 auto; }
     .dpad button { background: #2a2238; color: #fff; border: 0; border-radius: 8px; font-size: 20px; min-height: 44px; }
     .dpad button[data-k="up"] { grid-column: 2; grid-row: 1; } .dpad button[data-k="left"] { grid-column: 1; grid-row: 2; }
     .dpad button[data-k="right"] { grid-column: 3; grid-row: 2; } .dpad button[data-k="down"] { grid-column: 2; grid-row: 3; }
-    .gba-mid { display: flex; flex-direction: column; gap: 12px; align-items: center; }
-    .gba-mid button { width: 78px; height: 24px; border-radius: 12px; background: #4a3d66; color: #f0eaff; border: 0; font-size: 10px; font-weight: 900; letter-spacing: .06em; }
-    .gba-ab { display: flex; gap: 14px; align-items: center; justify-self: end; padding-top: 24px; }
-    .gba-ab button { width: 64px; height: 64px; border-radius: 50%; background: #9c2f66; color: #fff; border: 0; font: inherit; font-size: 22px; font-weight: 900; box-shadow: 0 4px 0 #5c1839; }
+    .gba-mid { display: flex; flex-direction: column; gap: 10px; align-items: center; flex: 0 0 auto; }
+    .gba-mid button { width: 70px; height: 22px; border-radius: 12px; background: #4a3d66; color: #f0eaff; border: 0; font-size: 10px; font-weight: 900; letter-spacing: .06em; }
+    .gba-ab { display: flex; gap: 8px; align-items: center; flex: 0 0 auto; padding-top: 24px; }
+    .gba-ab button { width: 56px; height: 56px; border-radius: 50%; background: #9c2f66; color: #fff; border: 0; font: inherit; font-size: 22px; font-weight: 900; box-shadow: 0 4px 0 #5c1839; }
     .gba-ab button:active, .dpad button:active, .gba-mid button:active { transform: translateY(2px); }
     .menu-btn { position: absolute; top: 10px; right: 14px; min-height: 36px; min-width: 36px; border: 0; border-radius: 8px; background: #4a3d66; color: #fff; font-size: 18px; }
     .gba-title { position: absolute; top: 12px; left: 16px; font-family: "Space Grotesk", system-ui, sans-serif; color: #e8e0ff; font-size: 12px; letter-spacing: .2em; }
