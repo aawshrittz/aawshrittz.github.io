@@ -1,0 +1,27 @@
+name: Check the games page
+
+# Opens every game on the live Games page in a phone-sized Chrome, checks the layout and makes one move in each.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright and Chrome
+        run: |
+          mkdir -p /tmp/games && cd /tmp/games && npm init -y >/dev/null && npm install playwright@1.47.2
+          npx playwright install --with-deps chromium
+      - name: Run the games check
+        run: |
+          cp "$GITHUB_WORKSPACE/tools/games-check.mjs" /tmp/games/ && cd /tmp/games && node games-check.mjs
+      - name: Save screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: games-shots
+          path: /tmp/games/games-shots
