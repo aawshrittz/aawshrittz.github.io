@@ -616,7 +616,8 @@
       restart: null,
     };
     if (g.turn) {
-      current = runTurn(g.turn, stage, api, room || null);
+      const sub = el("div", "game-host"); stage.appendChild(sub);
+      current = runTurn(g.turn, sub, api, room || null);
     } else {
       const sub = el("div", "game-host"); stage.appendChild(sub);
       current = g.run(sub, api);

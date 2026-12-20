@@ -40,17 +40,48 @@ for (const name of names) {
   if (row.outside) row.problems.push(row.outside + " cells outside the screen");
   if (boxes.length > 1 && row.cellWidths > 2) row.problems.push("cells not the same size");
 
-  // one move in each game
+  // play: make a move and check the game reacted
+  const canvasHash = () => page.evaluate(() => { const c = document.querySelector("#stage canvas"); if (!c) return ""; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let h = 0; for (let i = 0; i < d.length; i += 97) h = (h * 31 + d[i]) | 0; return String(h); });
+  const count = sel => page.locator(sel).count();
+  const expect = async (label, fn) => { if (!(await fn())) row.problems.push("did not react: " + label); };
   try {
-    if (name === "Tic-Tac-Toe") { await page.locator("#stage .cell").first().click(); }
-    else if (name === "Connect Four") { await page.locator("#stage .disc").nth(3).click(); }
-    else if (name === "Minesweeper") { await page.locator("#stage .ms-cell").nth(40).click(); }
-    else if (name === "Sudoku") { await page.locator("#stage .sdc").first().click(); await page.locator(".pad9 .num").first().click(); }
-    else if (name === "Simon Says") { await page.waitForTimeout(1500); await page.locator("#stage .pad-btn").first().click(); }
-    else if (name === "2048") { await page.keyboard.press("ArrowLeft"); }
-    else if (name === "Snake") { await page.keyboard.press("ArrowRight"); }
-    else if (name === "Pong" || name === "Flappy Bird" || name === "Breakout") { await page.locator("#stage canvas").click({ position: { x: 100, y: 100 } }); }
-    await page.waitForTimeout(600);
+    if (name === "Tic-Tac-Toe") {
+      await page.locator("#stage .cell").first().click();
+      await expect("X placed", async () => (await page.locator("#stage .cell.x").count()) === 1);
+      await page.waitForTimeout(1200);
+      await expect("bot answered with O", async () => (await page.locator("#stage .cell.o").count()) === 1);
+    } else if (name === "Connect Four") {
+      await page.locator("#stage .disc").nth(38).click();
+      await expect("red disc dropped", async () => (await page.locator("#stage .disc.red").count()) === 1);
+      await page.waitForTimeout(1200);
+      await expect("bot dropped yellow", async () => (await page.locator("#stage .disc.yellow").count()) === 1);
+    } else if (name === "Minesweeper") {
+      await page.locator("#stage .ms-cell").nth(40).click();
+      await expect("squares opened", async () => (await page.locator("#stage .ms-cell.open").count()) >= 1);
+    } else if (name === "Sudoku") {
+      const blank = page.locator("#stage .sdc:not(.given)").first();
+      await blank.click();
+      await page.locator(".pad9 .num").nth(0).click();
+      await expect("a square is selected", async () => (await page.locator("#stage .sdc.sel").count()) === 1);
+    } else if (name === "Simon Says") {
+      await page.waitForTimeout(1500);
+      await expect("player's turn after the pattern", async () => (await page.locator("#status").textContent()).includes("Your turn"));
+    } else if (name === "2048") {
+      await page.keyboard.press("ArrowLeft");
+      await page.waitForTimeout(200);
+      await expect("tiles on the board", async () => (await page.locator("#stage .tile:not(:empty)").count()) >= 2);
+    } else if (name === "Snake") {
+      const before = await canvasHash();
+      await page.keyboard.press("ArrowRight");
+      await page.waitForTimeout(1200);
+      await expect("snake moves", async () => (await canvasHash()) !== before);
+    } else if (name === "Pong" || name === "Flappy Bird" || name === "Breakout") {
+      const before = await canvasHash();
+      await page.locator("#stage canvas").click({ position: { x: 100, y: 100 } });
+      await page.waitForTimeout(1200);
+      await expect("canvas changes while playing", async () => (await canvasHash()) !== before);
+    }
+    await page.waitForTimeout(400);
   } catch (e) { row.problems.push("move failed: " + e.message.split("\n")[0]); }
 
   await page.screenshot({ path: `${shots}/${name.replace(/\W+/g, "-")}.png` });
