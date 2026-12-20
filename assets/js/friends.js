@@ -96,7 +96,26 @@
     const links = Object.entries(f.links || {}).filter(([, url]) => /^https?:\/\//i.test(url));
     showChapters(f);
     $("meetLinks").innerHTML = links.map(([label, url]) => `<a class="btn btn--ghost" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`).join("");
+    if (f.name === "Aishal") {
+      const more = document.createElement("button");
+      more.type = "button"; more.className = "btn btn--ghost"; more.textContent = "See more";
+      more.addEventListener("click", askAdmin);
+      $("meetLinks").appendChild(more);
+    }
     dialog.showModal();
+  }
+  /* "See more" asks for the admin password. Only the SHA-256 hash is stored here. */
+  const ADMIN_HASH = "fbc34a2ff18745a846b20e1d73a1a4efd638a5eb35b1a9478134ba7e6a823920";
+  const sha256 = async text => {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  };
+  async function askAdmin() {
+    const typed = prompt("Admin password");
+    if (typed === null) return;
+    if ((await sha256(typed)) !== ADMIN_HASH) { alert("Wrong password."); return; }
+    try { sessionStorage.setItem("aishal-unlocked", "1"); } catch (e) {}
+    location.href = "aishal-secret.html";
   }
   function close() {
     if (!dialog.open || dialog.classList.contains("closing")) return;
