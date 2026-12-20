@@ -1,0 +1,72 @@
+/* KINGDOM v2 — Phaser 3 boot. Loads the artwork named in config.js, draws marked placeholders for
+   anything not yet generated, then starts the title screen. */
+(function () {
+  const KV = window.KV;
+
+  // Draws a clearly marked stand-in texture. Striped so it is obvious it is not final artwork.
+  function placeholder(scene, key, w, h, color, label) {
+    const g = scene.make.graphics({ x: 0, y: 0, add: false });
+    g.fillStyle(color, 1); g.fillRect(0, 0, w, h);
+    g.fillStyle(0x000000, 0.25);
+    for (let i = -h; i < w; i += 8) g.fillRect(i, 0, 3, h);
+    g.lineStyle(2, 0xffffff, 0.9); g.strokeRect(1, 1, w - 2, h - 2);
+    g.generateTexture(key, w, h);
+    g.destroy();
+  }
+  KV.makePlaceholders = function (scene) {
+    const P = {
+      maro: [28, 44, 0x3f7a4a], chest: [28, 20, 0x8a5a2b], mossling: [26, 24, 0x5fb86e],
+      emberSlime: [26, 22, 0xff6a3d], emberBat: [30, 20, 0x8a2010], guardian: [66, 72, 0x6b4a2a],
+      fireball: [12, 12, 0xffd23f], aishal: [34, 46, 0xff8fb8], kirito: [46, 64, 0x4b1a6e], crack: [24, 60, 0x5c5468],
+    };
+    Object.keys(P).forEach(k => { const [w, h, c] = P[k]; placeholder(scene, k, w, h, c, k); });
+    // soft particle and heart textures (placeholders)
+    const g = scene.make.graphics({ x: 0, y: 0, add: false });
+    g.fillStyle(0xffffff, 1); g.fillCircle(4, 4, 4); g.generateTexture("dot", 8, 8); g.clear();
+    g.fillStyle(0xff4f8b, 1); g.fillCircle(5, 5, 5); g.generateTexture("heart", 10, 10); g.clear();
+    g.fillStyle(0x3a2a3a, 1); g.fillCircle(5, 5, 5); g.generateTexture("heartEmpty", 10, 10); g.destroy();
+    // parallax layers: simple pine silhouettes, placeholders
+    ["bgFar", "bgMid", "bgNear"].forEach((key, i) => {
+      const gg = scene.make.graphics({ x: 0, y: 0, add: false });
+      const col = [0x7fb88a, 0x4f8a5a, 0x2d5a3a][i];
+      gg.fillStyle(col, 1);
+      for (let x = 0; x < 480; x += 36 + i * 10) {
+        const hgt = 70 + i * 30 + ((x * 7) % 23);
+        for (let r = 0; r < hgt; r++) gg.fillRect(x + 18 - Math.round(r * 0.22), KV.H - 30 - hgt + r, Math.max(1, Math.round(r * 0.44)), 1);
+      }
+      gg.generateTexture(key, 480, 270); gg.destroy();
+    });
+  };
+
+  class Boot extends Phaser.Scene {
+    constructor() { super("Boot"); }
+    preload() {
+      Object.keys(KV.MANIFEST).forEach(key => {
+        const m = KV.MANIFEST[key];
+        if (m.kind === "image") this.load.image(key, m.file);   // paths are relative to kingdom-v2/index.html
+      });
+      this.load.on("loaderror", f => { console.warn("asset missing", f && f.key); });
+    }
+    create() {
+      KV.makePlaceholders(this);
+      KV.audio.unlock && KV.audio.unlock();
+      this.scene.start("Title");
+    }
+  }
+
+  const config = {
+    type: Phaser.AUTO, parent: "screen", width: KV.W, height: KV.H, backgroundColor: "#0b0712",
+    pixelArt: false, roundPixels: true, render: { antialias: true },
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    physics: { default: "arcade", arcade: { gravity: { y: KV.GRAVITY }, debug: false } },
+    scene: [Boot, KV.scenes.Title, KV.scenes.Settings, KV.scenes.SaveData, KV.scenes.Story, KV.scenes.Level, KV.scenes.Complete],
+  };
+
+  function start() {
+    KV.game = new Phaser.Game(config);
+  }
+  // wait for the pixel font so text is drawn with it
+  const fontReady = (document.fonts && document.fonts.load) ? document.fonts.load('8px "Press Start 2P"').catch(() => {}) : Promise.resolve();
+  fontReady.then(start);
+  window.KV_TEST = { KV };
+})();
