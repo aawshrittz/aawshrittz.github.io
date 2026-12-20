@@ -12,6 +12,19 @@
   const bestOf = id => +(localStorage.getItem("games-best-" + id) || 0);
   const keepBest = (id, v) => { if (v > bestOf(id)) localStorage.setItem("games-best-" + id, String(v)); return bestOf(id); };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  // colours for the canvas games; the page itself uses CSS variables (body.dark / body.light)
+  const PAL = { dark: { bg: "#120c18", sky: "#1d1530", ink: "#f3e6ff", line: "#3a2a52" }, light: { bg: "#fff6fb", sky: "#c9f7f1", ink: "#2b1a33", line: "#cfc3d8" } };
+  let theme = "dark";
+  try { theme = localStorage.getItem("games-theme") || "dark"; } catch (e) {}
+  const P = () => PAL[theme];
+  function setTheme(t) {
+    theme = t === "light" ? "light" : "dark";
+    try { localStorage.setItem("games-theme", theme); } catch (e) {}
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.classList.toggle("light", theme === "light");
+    const b = document.getElementById("theme");
+    if (b) b.textContent = theme === "dark" ? "☀ Light" : "🌙 Dark";
+  }
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   // a row of on-screen buttons under the game
@@ -238,9 +251,9 @@
       draw();
     }
     function draw() {
-      const c = cv.ctx; c.fillStyle = "#fff6fb"; c.fillRect(0, 0, N * cell, N * cell);
+      const c = cv.ctx; c.fillStyle = P().bg; c.fillRect(0, 0, N * cell, N * cell);
       c.fillStyle = "#ff8fb8"; c.beginPath(); c.arc(food.x * cell + cell / 2, food.y * cell + cell / 2, cell * 0.38, 0, Math.PI * 2); c.fill();
-      snake.forEach((p, i) => { c.fillStyle = i ? "#39c5bb" : "#2b1a33"; c.fillRect(p.x * cell + 1, p.y * cell + 1, cell - 2, cell - 2); });
+      snake.forEach((p, i) => { c.fillStyle = i ? "#39c5bb" : P().ink; c.fillRect(p.x * cell + 1, p.y * cell + 1, cell - 2, cell - 2); });
       api.score(score);
     }
     let timer = null;
@@ -444,11 +457,11 @@
     }
     function draw() {
       const c = cv.ctx;
-      c.fillStyle = "#c9f7f1"; c.fillRect(0, 0, W, H);
+      c.fillStyle = P().sky; c.fillRect(0, 0, W, H);
       c.fillStyle = "#39c5bb";
       pipes.forEach(p => { c.fillRect(p.x, 0, 52, p.gap - 75); c.fillRect(p.x, p.gap + 75, 52, H); });
       c.fillStyle = "#ffd23f"; c.beginPath(); c.arc(bird.x, bird.y, 12, 0, Math.PI * 2); c.fill();
-      c.fillStyle = "#2b1a33"; c.font = "bold 28px sans-serif"; c.textAlign = "center"; c.fillText(String(score), W / 2, 40);
+      c.fillStyle = P().ink; c.font = "bold 28px sans-serif"; c.textAlign = "center"; c.fillText(String(score), W / 2, 40);
     }
     reset();
     stop = frames(() => { update(); draw(); });
@@ -488,11 +501,11 @@
       }
     }
     function draw() {
-      const c = cv.ctx; c.fillStyle = "#fff6fb"; c.fillRect(0, 0, W, H);
+      const c = cv.ctx; c.fillStyle = P().bg; c.fillRect(0, 0, W, H);
       bricks.forEach(b => { if (b.alive) { c.fillStyle = b.col; c.fillRect(b.x, b.y, b.w, b.h); } });
-      c.fillStyle = "#2b1a33"; c.fillRect(pad.x, pad.y, pad.w, pad.h);
+      c.fillStyle = P().ink; c.fillRect(pad.x, pad.y, pad.w, pad.h);
       c.beginPath(); c.arc(ball.x, ball.y, 6, 0, Math.PI * 2); c.fillStyle = "#e4002b"; c.fill();
-      c.fillStyle = "#2b1a33"; c.font = "bold 14px sans-serif"; c.textAlign = "left"; c.fillText("Lives " + lives, 8, H - 8);
+      c.fillStyle = P().ink; c.font = "bold 14px sans-serif"; c.textAlign = "left"; c.fillText("Lives " + lives, 8, H - 8);
     }
     reset();
     const stop = frames(() => { update(); draw(); });
@@ -532,11 +545,11 @@
       }
     }
     function draw() {
-      const c = cv.ctx; c.fillStyle = "#120c18"; c.fillRect(0, 0, W, H);
-      c.setLineDash([8, 8]); c.strokeStyle = "#444"; c.beginPath(); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke(); c.setLineDash([]);
+      const c = cv.ctx; c.fillStyle = P().bg; c.fillRect(0, 0, W, H);
+      c.setLineDash([8, 8]); c.strokeStyle = P().line; c.beginPath(); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke(); c.setLineDash([]);
       c.fillStyle = "#ff8fb8"; c.fillRect(bot.x, 30, 70, 10);
       c.fillStyle = "#39c5bb"; c.fillRect(me.x, H - 40, 70, 10);
-      c.fillStyle = "#fff"; c.beginPath(); c.arc(ball.x, ball.y, 6, 0, Math.PI * 2); c.fill();
+      c.fillStyle = P().ink; c.beginPath(); c.arc(ball.x, ball.y, 6, 0, Math.PI * 2); c.fill();
     }
     reset();
     const stop = frames(() => { update(); draw(); });
@@ -676,6 +689,8 @@
   /* ============ Boot ============ */
   drawList();
   $("#back").addEventListener("click", showList);
+  setTheme(theme);
+  $("#theme").addEventListener("click", () => setTheme(theme === "dark" ? "light" : "dark"));
   const params = new URLSearchParams(location.search);
   if (params.get("room") && params.get("game")) {
     $("#list").classList.add("hidden"); $("#play").classList.remove("hidden");

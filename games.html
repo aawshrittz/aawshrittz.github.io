@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,11 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🎮</text></svg>">
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
-    :root { --ink: #2b1a33; --paper: #fff6fb; --card: #ffffff; --pink: #ff8fb8; --red: #ff4f8b; --miku: #39c5bb; }
+    :root, html.light { --ink: #2b1a33; --paper: #fff6fb; --card: #ffffff; --pink: #ff8fb8; --red: #ff4f8b; --miku: #39c5bb;
+      --tag: #ffd6e6; --hidden: #d9c8ef; --open: #ffffff; --given: #f3ecfa; --sel: #ffd6e6; --tile: #efe7f7; --board: #b9a6c9;
+      --win: #c9f7f1; --lose: #ffe0ee; --draw: #fff3c4; }
+    html.dark { --ink: #f3e6ff; --paper: #120c18; --card: #1f1629; --tag: #4a2a52; --hidden: #3a2a52; --open: #241a33;
+      --given: #2a1f3a; --sel: #4a2a52; --tile: #2a2038; --board: #3a2a52; --win: #17414a; --lose: #4a1a2e; --draw: #4a3d12; }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); font-family: "Zen Maru Gothic", system-ui, sans-serif; overflow-x: hidden; }
     header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: var(--card); border-bottom: 3px solid var(--ink); }
@@ -22,7 +26,7 @@
     .gcard { text-align: left; background: var(--card); color: var(--ink); border: 3px solid var(--ink); border-radius: 16px; padding: 14px; box-shadow: 4px 4px 0 var(--ink); cursor: pointer; font: inherit; }
     .gcard h2 { margin: 6px 0 4px; font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; font-size: 20px; }
     .gcard p { margin: 0; font-size: 14px; line-height: 1.4; }
-    .tag { display: inline-block; font-size: 12px; font-weight: 900; border: 2px solid var(--ink); border-radius: 999px; padding: 0 8px; background: #ffd6e6; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 900; border: 2px solid var(--ink); border-radius: 999px; padding: 0 8px; background: var(--tag); }
     .stage { width: min(94vw, 420px); margin: 8px auto; }
     .panel { text-align: center; }
     .status { text-align: center; font-weight: 900; min-height: 1.4em; margin: 6px 0; }
@@ -34,7 +38,7 @@
     .btn.on { background: var(--pink); }
     .btn:disabled { opacity: .4; }
     .result { max-width: 420px; margin: 12px auto; padding: 14px; text-align: center; border: 3px solid var(--ink); border-radius: 16px; background: var(--card); }
-    .result.win { background: #c9f7f1; } .result.lose { background: #ffe0ee; } .result.draw, .result.done { background: #fff3c4; }
+    .result.win { background: var(--win); } .result.lose { background: var(--lose); } .result.draw, .result.done { background: var(--draw); }
     .result p { margin: 0 0 10px; font-weight: 900; }
     .linkbox { margin: 10px auto; max-width: 420px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
     input.link { width: 100%; font: inherit; font-size: 15px; padding: 8px; border: 3px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); }
@@ -49,19 +53,19 @@
     .disc.red { background: #e4002b; } .disc.yellow { background: #ffd23f; }
     .disc:disabled { cursor: default; }
     .board.ms { grid-template-columns: repeat(9, 1fr); gap: 3px; }
-    .ms-cell { aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; background: #d9c8ef; color: var(--ink); font: inherit; font-size: clamp(12px, 4.2vw, 20px); font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .ms-cell.open { background: #fff; cursor: default; }
+    .ms-cell { aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; background: var(--hidden); color: var(--ink); font: inherit; font-size: clamp(12px, 4.2vw, 20px); font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .ms-cell.open { background: var(--open); cursor: default; }
     .ms-cell.n1 { color: #2c5fb3; } .ms-cell.n2 { color: #2e8b57; } .ms-cell.n3 { color: #e4002b; } .ms-cell.n4 { color: #5b2a86; }
     .board.sd { grid-template-columns: repeat(9, 1fr); border: 3px solid var(--ink); background: var(--ink); gap: 1px; }
-    .sdc { aspect-ratio: 1; padding: 0; border: 0; background: #fff; color: #2b1a33; font: inherit; font-size: clamp(13px, 4.4vw, 22px); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .sdc { aspect-ratio: 1; padding: 0; border: 0; background: var(--card); color: var(--ink); font: inherit; font-size: clamp(13px, 4.4vw, 22px); cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .board.sd .bx { margin-right: 3px; }
     .board.sd .by { margin-bottom: 3px; }
-    .sdc.given { font-weight: 900; background: #f3ecfa; }
-    .sdc.sel { background: #ffd6e6; }
+    .sdc.given { font-weight: 900; background: var(--given); }
+    .sdc.sel { background: var(--sel); }
     .pad9 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
     .pad9 .num { min-height: 44px; padding: 0; }
-    .board.g2048 { grid-template-columns: repeat(4, 1fr); gap: 8px; background: #b9a6c9; padding: 8px; border-radius: 12px; border: 3px solid var(--ink); }
-    .tile { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: clamp(16px, 6vw, 30px); background: #efe7f7; color: var(--ink); }
+    .board.g2048 { grid-template-columns: repeat(4, 1fr); gap: 8px; background: var(--board); padding: 8px; border-radius: 12px; border: 3px solid var(--ink); }
+    .tile { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: clamp(16px, 6vw, 30px); background: var(--tile); color: var(--ink); }
     .t2 { background: #fff; } .t4 { background: #fff1c2; } .t8 { background: #ffd08a; } .t16 { background: #ffb36b; }
     .t32 { background: #ff8f6b; color: #fff; } .t64 { background: #ff6b6b; color: #fff; } .t128, .t256, .t512, .t1024, .t2048 { background: #39c5bb; color: #fff; }
     .board.simon { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -70,15 +74,40 @@
     .dpad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 52px); gap: 6px; justify-content: center; margin: 10px auto 0; }
     .dpad .btn.dir { min-width: 0; padding: 0; }
     canvas { width: 100%; height: auto; display: block; border: 3px solid var(--ink); border-radius: 12px; touch-action: none; }
+    /* story game: its own panel and a GBA-style controller */
+    .story-panel { margin-bottom: 18px; }
+    .story-card { max-width: 520px; margin: 0 auto; }
+    .gba { position: relative; max-width: 440px; margin: 8px auto 0; background: #8c7fa6; border-radius: 26px 26px 70px 70px; padding: 44px 16px 20px; box-shadow: 0 6px 0 #4a3d66; }
+    .gba-screen { background: #0e0c14; border-radius: 12px 12px 40px 12px; padding: 10px; }
+    .gba-screen canvas { border: 0; border-radius: 4px; image-rendering: pixelated; aspect-ratio: 3 / 2; }
+    .gba-pad { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding: 0 4px; }
+    .dpad { display: grid; grid-template-columns: repeat(3, 50px); grid-template-rows: repeat(3, 50px); gap: 2px; }
+    .dpad button { background: #2a2238; color: #fff; border: 0; border-radius: 8px; font-size: 18px; }
+    .dpad button[data-k="up"] { grid-column: 2; grid-row: 1; } .dpad button[data-k="left"] { grid-column: 1; grid-row: 2; }
+    .dpad button[data-k="right"] { grid-column: 3; grid-row: 2; } .dpad button[data-k="down"] { grid-column: 2; grid-row: 3; }
+    .gba-mid { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .gba-mid button { width: 70px; height: 20px; border-radius: 10px; background: #4a3d66; color: #e8e0ff; border: 0; font-size: 9px; font-weight: 900; letter-spacing: .05em; transform: rotate(-22deg); }
+    .gba-ab { display: flex; gap: 12px; align-items: center; transform: rotate(-22deg); margin-top: 22px; }
+    .gba-ab button { width: 58px; height: 58px; border-radius: 50%; background: #8e2a5e; color: #fff; border: 0; font: inherit; font-size: 20px; font-weight: 900; }
+    .menu-btn { position: absolute; top: 10px; right: 12px; min-height: 36px; min-width: 36px; border: 0; border-radius: 8px; background: #4a3d66; color: #fff; font-size: 18px; }
+    .gba-title { position: absolute; top: 12px; left: 16px; font-family: "Space Grotesk", system-ui, sans-serif; color: #e8e0ff; font-size: 12px; letter-spacing: .2em; }
   </style>
 </head>
 <body>
   <header>
     <a href="continue.html">← To be continued</a>
     <h1>Games</h1>
-    <a href="chess.html">♞ Chess</a>
+    <span class="theme-wrap"><button class="btn" id="theme" type="button">☀ Light</button> <a href="chess.html">♞ Chess</a></span>
   </header>
   <main>
+    <section id="storyPanel" class="story-panel">
+      <button class="gcard story-card" id="openStory" type="button">
+        <span class="tag">Story · 12 levels · GBA style</span>
+        <h2>Aawshrit's Quest</h2>
+        <p>Save Aishal from King Kirito. Eat monsters to gain their powers, beat the boss of each level, and reach the throne.</p>
+      </button>
+    </section>
+
     <section id="list">
       <p>Well-known games. Some have a bot, some a friend battle, the rest are solo.</p>
       <div class="grid" id="grid"></div>
@@ -96,9 +125,55 @@
         <div class="toolbar"><button class="btn on" id="again" type="button">Play again</button></div>
       </div>
     </section>
+    <section id="retro" class="hidden">
+      <div class="toolbar"><button class="btn" id="rBack" type="button">← All games</button></div>
+      <div class="gba">
+        <span class="gba-title">AAWSHRIT'S QUEST</span>
+        <div class="gba-screen"><canvas id="rCanvas" width="240" height="160"></canvas></div>
+        <button class="menu-btn" id="rMenu" type="button" data-k="menu" aria-label="Menu">☰</button>
+        <div class="gba-pad">
+          <div class="dpad">
+            <button type="button" data-k="up" aria-label="Up">▲</button>
+            <button type="button" data-k="left" aria-label="Left">◀</button>
+            <button type="button" data-k="right" aria-label="Right">▶</button>
+            <button type="button" data-k="down" aria-label="Down">▼</button>
+          </div>
+          <div class="gba-mid">
+            <button type="button" data-k="select">SELECT</button>
+            <button type="button" data-k="start">START</button>
+          </div>
+          <div class="gba-ab">
+            <button type="button" data-k="b" aria-label="B">B</button>
+            <button type="button" data-k="a" aria-label="A">A</button>
+          </div>
+        </div>
+      </div>
+      <p class="small">A: jump / confirm · B: eat, use power, talk · SELECT: inventory · START: pause · ☰: save, fast forward, sound</p>
+    </section>
   </main>
 
   <script src="assets/js/chat.config.js"></script>
   <script src="assets/js/games.js"></script>
+  <script src="assets/js/retro.js"></script>
+  <script>
+    (function () {
+      const open = document.getElementById("openStory");
+      const back = document.getElementById("rBack");
+      open.addEventListener("click", () => {
+        document.getElementById("list").classList.add("hidden");
+        document.getElementById("storyPanel").classList.add("hidden");
+        document.getElementById("play").classList.add("hidden");
+        document.getElementById("retro").classList.remove("hidden");
+        window.scrollTo(0, 0);
+        window.RETRO.start();
+      });
+      back.addEventListener("click", () => {
+        window.RETRO.stop();
+        document.getElementById("retro").classList.add("hidden");
+        document.getElementById("storyPanel").classList.remove("hidden");
+        document.getElementById("list").classList.remove("hidden");
+      });
+    })();
+  </script>
 </body>
 </html>
