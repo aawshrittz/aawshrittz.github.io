@@ -67,6 +67,10 @@
     fireball: { __name: "fireball", k: "#8a2010", o: "#ff6a3d", y: "#ffd23f", w: "#fff6d0" },
     fireballAlt: { __name: "fireballAlt", k: "#8a2010", o: "#ff8a3d", y: "#fff1a8", w: "#ffffff" },
     heart: { __name: "heart", k: "#1d1424", r: "#ff4f8b", w: "#ffd6e6", e: "#3a2a3a" },
+    maro: { __name: "maro", k: "#1d1424", G: "#3f7a4a", g: "#5fa86a", Z: "#d8d2c4", z: "#a8a090", s: "#e8b890", e: "#1d1424", w: "#ffffff", b: "#6b4a2a", B: "#4a3018", y: "#f5c542" },
+    chest: { __name: "chest", k: "#1d1424", w: "#8a5a2b", W: "#5c3c22", g: "#f5c542", G: "#c08a10", l: "#b07a40", i: "#c8c0d8" },
+    potion: { __name: "potion", k: "#1d1424", r: "#ff4f8b", R: "#9c2f66", g: "#ffd6e6", c: "#8fe6ff", y: "#f5c542" },
+    cave: { __name: "cave", k: "#0c0810", c: "#241a30", C: "#17111f", r: "#3a2c48", R: "#2a2038", s: "#4a3e5e" },
   };
 
   /* ---------- Aawshrit: the knight (16x20) ---------- */
@@ -155,6 +159,48 @@
     g.set(7, 1, "g"); g.set(10, 0, "g"); g.set(11, 0, "g"); g.set(14, 1, "g"); g.set(11, 1, "e");
     g.rect(9, 2, 2, 1, "E");
     g.rect(16, 14, 2, 14, "t"); g.rect(16, 13, 3, 2, "T"); g.set(17, 11, "E");   // sceptre
+    return g.outline();
+  }
+
+  /* ---------- Warden Maro, a village guard (14x22) ---------- */
+  function maroGrid(t) {
+    const g = new Grid(14, 22);
+    const sway = Math.floor(t / 20) % 2;
+    g.rect(3, 9, 8, 13, "G"); g.rect(3, 9, 2, 13, "g");              // green cloak
+    g.rect(4, 16, 6, 6, "B");                                         // lower robe
+    g.rect(2, 12, 3, 8, "G");                                         // arm
+    g.rect(1, 13 + sway, 2, 1, "z");                                  // hand on the staff
+    g.rect(0, 9, 1, 13, "B"); g.set(0, 8, "y");                        // staff
+    g.rect(4, 2, 6, 6, "s");                                          // face
+    g.rect(4, 0, 6, 3, "Z"); g.rect(3, 1, 1, 4, "Z"); g.rect(10, 1, 1, 4, "Z");   // hair
+    g.set(5, 4, "e"); g.set(8, 4, "e"); g.set(5, 3, "w"); g.set(8, 3, "w");
+    g.rect(5, 6, 4, 2, "z"); g.rect(4, 7, 6, 2, "z");                 // beard
+    g.rect(5, 7, 4, 1, "Z");
+    g.rect(4, 9, 2, 2, "b");
+    return g.outline();
+  }
+  /* ---------- chests (14x10) ---------- */
+  function chestGrid(open) {
+    const g = new Grid(14, 10);
+    g.rect(1, 4, 12, 6, "w"); g.rect(1, 4, 12, 1, "l"); g.rect(1, 9, 12, 1, "W");
+    g.rect(6, 4, 2, 6, "g");                                          // gold band
+    if (open) { g.rect(1, 0, 12, 4, "W"); g.rect(2, 1, 10, 2, "i"); g.set(6, 3, "y"); }
+    else { g.rect(1, 2, 12, 2, "W"); g.rect(6, 3, 2, 3, "G"); }
+    return g.outline();
+  }
+  /* ---------- potion icon (7x8) ---------- */
+  function potionGrid() {
+    const g = new Grid(7, 8);
+    g.rect(2, 0, 3, 2, "R"); g.rect(1, 2, 5, 6, "r"); g.rect(2, 3, 2, 3, "g");
+    g.set(4, 1, "y");
+    return g.outline();
+  }
+  /* ---------- heart container icon (7x6) ---------- */
+  function heartGoldGrid() {
+    const g = new Grid(7, 6);
+    g.set(1, 1, "y"); g.set(2, 1, "y"); g.set(4, 1, "y"); g.set(5, 1, "y");
+    g.rect(0, 2, 7, 2, "y"); g.rect(1, 4, 5, 1, "y"); g.rect(2, 5, 3, 1, "y"); g.set(3, 6, "y");
+    g.set(1, 2, "w");
     return g.outline();
   }
 
@@ -252,6 +298,10 @@
     emberBat: t => emberBatGrid(t),
     guardian: (t, mode) => guardianGrid(t, mode),
     fireball: t => fireballGrid(t),
+    maro: t => maroGrid(t),
+    chest: open => chestGrid(open),
+    potion: () => potionGrid(),
+    heartGold: () => heartGoldGrid(),
     heartFull: () => heartGrid(),
     heartEmpty: () => heartEmptyGrid(),
     fireIcon: () => fireIconGrid(),
@@ -290,6 +340,13 @@
   };
   // scrolls with the camera for depth: far scrolls slowly, near quickly
   function drawLandscape(c, kind, cam, t) {
+    if (kind === "cave") {
+      c.fillStyle = "#0c0810"; c.fillRect(0, 0, 320, 200);
+      for (let i = 0; i < 6; i++) { c.fillStyle = "#17111f"; c.fillRect(i * 60 - (cam * 0.25) % 60, 0, 30, 40 + (i % 3) * 14); }
+      c.fillStyle = "#241a30";
+      for (let i = -1; i < 8; i++) { const x = i * 46 - (cam * 0.5) % 46; c.fillRect(x, 150 - 16, 10, 16); c.fillRect(x + 3, 134, 4, 16); }
+      return PALS.storm;
+    }
     const P = PALS[kind] || PALS.forest;
     bands(c, P.top, P.bottom, 0, 140, 14);
     // sun or moon

@@ -87,7 +87,7 @@
     screen: "title", titleSel: 0, pauseSel: 0, settingsSel: 0, saveSel: 0, invSel: 0, confirm: null, fast: false,
     toast: "", toastT: 0, bannerT: 0, banner: "", frame: 0, shake: 0, flash: 0,
     level: null, playtime: 0, sessionStart: 0, confirmTarget: null,
-    progress: { abilities: [], equipped: null, bosses: [], completed: [], monsters: 0 },
+    progress: { abilities: [], equipped: null, bosses: [], completed: [], monsters: 0, potions: 0, maxHp: 5, swordLevel: 1, opened: [], broken: [], talked: [] },
   };
   let acc = 0, last = 0, raf = 0;
   const toast = (msg, t = 150) => { S.toast = msg; S.toastT = t; };
@@ -112,6 +112,7 @@
       else if (p.c === "S") blit(K.SPRITES.aishal(Math.floor(t / 8)), PAL.aishal, "aishal:" + (Math.floor(t / 8) % 2), p.x - 16, feet - 40, dir < 0, 2);
       else if (p.c === "K") blit(K.SPRITES.king(Math.floor(t / 8)), PAL.king, "king:" + (Math.floor(t / 8) % 2), p.x - 22, feet - 60, dir < 0, 2);
       else if (p.c === "M") blit(K.SPRITES.emberBat(t), PAL.emberBat, "eb:" + (Math.floor(t / 4) % 2), p.x - 14, feet - 40, dir < 0, 2);
+      else if (p.c === "N") blit(K.SPRITES.maro(Math.floor(t / 20)), PAL.maro, "maro:" + (Math.floor(t / 20) % 2), p.x - 14, feet - 44, dir < 0, 2);
     });
     if (S.flash > 0) { c.fillStyle = "rgba(255,255,255," + (S.flash / 14) + ")"; c.fillRect(0, 0, W, H); }
     // dialogue box
@@ -126,7 +127,7 @@
     if (story.typed >= L.text.length && S.frame % 40 < 26) { c.fillStyle = "#ffd23f"; c.fillRect(288, 180, 4, 4); c.fillRect(290, 184, 2, 2); }
   }
   function updateStory() {
-    if (story.typed < story.lines[story.i].text.length && S.frame % 2 === 0) story.typed++;
+    if (story.typed < story.lines[story.i].text.length) story.typed++;
     if (S.flash > 0) S.flash--;
     if (edge("b") || edge("a")) storyAdvance();
   }
@@ -139,6 +140,7 @@
       c.fillStyle = "rgba(255,143,184,0.2)"; c.beginPath(); c.arc(160, 80, 46 + Math.sin(t / 20) * 3, 0, Math.PI * 2); c.fill();
       return;
     }
+    if (kind === "cave") { A.drawLandscape(c, "cave", cam, t); return; }
     if (kind === "forest" || kind === "wake") { A.drawLandscape(c, kind === "wake" ? "storm" : "forest", cam, t); return; }
     if (kind === "meadow") { A.drawLandscape(c, "meadow", 0, t); return; }
     if (kind === "dusk") { A.drawLandscape(c, "dusk", 0, t); return; }
@@ -232,7 +234,7 @@
       txt("POWERS: " + (s.abilities.length ? s.abilities.join(", ") : "NONE"), 36, 72);
       txt("EQUIPPED: " + (s.equipped || "SWORD"), 36, 88);
       txt("BOSSES DEFEATED: " + s.bosses.length + "/1", 36, 104);
-      txt("MONSTERS INHALED: " + s.monsters, 36, 120);
+      txt("MONSTERS INHALED: " + (s.monsters || 0) + "  POTIONS: " + (s.potions || 0), 36, 120);
       txt("SAVED: " + new Date(s.saved).toLocaleString().slice(0, 17), 36, 136, "#b9a8d8", "left", 6);
     }
     const y = 160;
@@ -261,17 +263,21 @@
   }
 
   /* ---------- starting a game ---------- */
+  function freshProgress() { return { abilities: [], equipped: null, bosses: [], completed: [], monsters: 0, potions: 0, maxHp: 5, swordLevel: 1, opened: [], broken: [], talked: [] }; }
   function newGame() {
-    S.progress = { abilities: [], equipped: null, bosses: [], completed: [], monsters: 0 };
+    S.progress = freshProgress();
     AUD.sfx("confirm");
     startStory(K.STORY_INTRO, () => beginLevel(K.levels[0]));
   }
   function continueGame() {
-    const s = loadSave();
-    S.progress = { abilities: s.abilities || [], equipped: s.equipped || null, bosses: s.bosses || [], completed: s.completed || [], monsters: s.monsters || 0 };
+    const s0 = loadSave() || {};
+    S.progress = Object.assign(freshProgress(), {
+      abilities: s0.abilities || [], equipped: s0.equipped || null, bosses: s0.bosses || [], completed: s0.completed || [],
+      monsters: s0.monsters || 0, potions: s0.potions || 0, maxHp: s0.maxHp || 5, swordLevel: s0.swordLevel || 1,
+      opened: s0.opened || [], broken: s0.broken || [], talked: s0.talked || [],
+    });
     beginLevel(K.levels[0]);
   }
-
   /* ---------- the level runtime (generic) ---------- */
   let LV = null; // the running level
   function groundAt(x) {
@@ -280,20 +286,25 @@
   }
   function buildLevel(def) {
     const L = {
-      def, cam: 0, solids: [], plats: [], monsters: [], shots: [], enemyShots: [], boss: null, door: Object.assign({ open: false, appear: 0 }, def.door),
-      arenaOn: false, bossDone: false, won: false, lastCheckpoint: def.start, timer: 0, kills: 0, inhaled: 0,
+      def, cam: 0, solids: [], plats: [], monsters: [], shots: [], enemyShots: [], boss: null,
+      door: Object.assign({ open: false, appear: 0 }, def.door), bossDone: false, arenaOn: false, doorUsed: false,
+      kills: 0, inhaled: 0, timer: 0, chests: [], npcs: [], props: [],
     };
     def.ground.forEach(([a, b, y]) => L.solids.push({ x: a, y, w: b - a, h: 200 - y }));
+    (def.cracks || []).forEach(cr => { if (!S.progress.broken.includes(cr.id)) L.solids.push({ x: cr.x, y: cr.y, w: cr.w, h: cr.h, crack: cr.id }); });
     def.platforms.forEach(([x, y, w]) => L.plats.push({ x, y, w, h: 6 }));
-    def.spawns.forEach(s => L.monsters.push(spawnMonster(s.type, s.x, s.y)));
+    def.spawns.forEach(sp => L.monsters.push(spawnMonster(sp.type, sp.x, sp.y)));
+    (def.chests || []).forEach(ch => L.chests.push(Object.assign({ open: S.progress.opened.includes(ch.id) }, ch)));
+    (def.npcs || []).forEach(n => L.npcs.push(Object.assign({}, n)));
     L.hero = newHero(def.start);
     if (def.boss) L.boss = spawnBoss(def.boss);
     L.props = def.props.map(([x, kind]) => ({ x, kind }));
     return L;
   }
   function newHero(p) {
-    return { x: p.x, y: p.y, w: 10, h: 16, vx: 0, vy: 0, ground: false, coyote: 0, jumpBuf: 0, face: 1, hp: 5, maxHp: 5, inv: 0, dead: 0,
-      atk: 0, atkId: 0, cool: 0, mode: "idle", target: null, eatT: 0, gainT: 0, walk: 0, squash: 0, hurtT: 0, fire: S.progress.equipped === "FIRE" };
+    const mh = S.progress.maxHp || 5;
+    return { x: p.x, y: p.y, w: 10, h: 16, vx: 0, vy: 0, ground: false, coyote: 0, jumpBuf: 0, face: 1, hp: mh, maxHp: mh, inv: 0, dead: 0,
+      atk: 0, atkId: 0, cool: 0, mode: "idle", target: null, eatT: 0, gainT: 0, walk: 0, squash: 0, hurtT: 0, swing: false, fire: S.progress.equipped === "FIRE" };
   }
   function spawnMonster(type, x, y) {
     const d = K.MONSTERS[type];
@@ -372,6 +383,58 @@
     AUD.sfx(m.d.death);
   }
 
+  function swordDmg() { return S.progress.swordLevel >= 2 ? 2 : 1; }
+  function breakCrack(sd) {
+    LV.solids = LV.solids.filter(x => x !== sd);
+    if (!S.progress.broken.includes(sd.crack)) S.progress.broken.push(sd.crack);
+    burst(sd.x + 5, sd.y + 20, ["#8a7f99", "#c8c0d8", "#5c5468"], 22, 2.4, 34);
+    AUD.sfx("stoneSmash"); S.shake = 5; toast("THE CRACKED WALL CRUMBLES!", 150);
+    saveProgress();
+  }
+  function grantItem(item) {
+    if (item === "potion") { S.progress.potions = (S.progress.potions || 0) + 1; banner("FOUND A POTION", 130); }
+    if (item === "sword") { S.progress.swordLevel = 2; banner("SWORD UPGRADED: STEEL", 150); }
+    if (item === "heart") {
+      S.progress.maxHp = (S.progress.maxHp || 5) + 1;
+      if (LV) { LV.hero.maxHp = S.progress.maxHp; LV.hero.hp = LV.hero.maxHp; }
+      banner("HEART CONTAINER: +1 MAX HP", 150);
+    }
+    AUD.sfx("abilityGain");
+  }
+  function nearThing(o, w, hh) { const h = LV.hero; return Math.abs((o.x + w / 2) - (h.x + 5)) < 28 && Math.abs((o.y + hh / 2) - (h.y + 8)) < 26; }
+  function tryInteract() {
+    const h = LV.hero;
+    if (h.dead || h.mode !== "idle") return false;
+    for (const n of LV.npcs) if (nearThing(n, 14, 22)) { talk(n); return true; }
+    for (const ch of LV.chests) if (!ch.open && nearThing(ch, 14, 10)) { openChest(ch); return true; }
+    return false;
+  }
+  function talk(n) {
+    const first = !S.progress.talked.includes(n.id);
+    if (first) S.progress.talked.push(n.id);
+    AUD.sfx("select");
+    startStory(first ? K.STORY_MARO_FIRST : K.STORY_MARO_AGAIN, () => {
+      S.screen = "play"; AUD.playTrack(LV.def.music);
+      if (first) { grantItem("potion"); saveProgress(); }
+    });
+  }
+  function openChest(ch) {
+    ch.open = true;
+    if (!S.progress.opened.includes(ch.id)) S.progress.opened.push(ch.id);
+    grantItem(ch.item);
+    AUD.sfx("doorOpen");
+    burst(ch.x + 7, ch.y + 4, ["#ffd23f", "#fff6fb", "#ff8fb8"], 18, 2.2, 36);
+    saveProgress();
+  }
+  function usePotion() {
+    const h = LV.hero;
+    if ((S.progress.potions || 0) <= 0) { AUD.sfx("cancel"); toast("NO POTIONS LEFT"); return; }
+    if (h.hp >= h.maxHp) { AUD.sfx("cancel"); toast("ALREADY AT FULL HEALTH"); return; }
+    S.progress.potions--; h.hp = Math.min(h.maxHp, h.hp + 3);
+    AUD.sfx("confirm"); toast("HEALED!"); burst(h.x + 5, h.y + 8, ["#ff4f8b", "#ffd6e6"], 10);
+    saveProgress();
+  }
+
   function updateHero() {
     const h = LV.hero, def = LV.def;
     if (h.dead > 0) { h.dead--; if (h.dead === 0) respawn(); return; }
@@ -381,6 +444,7 @@
     if (h.squash > 0) h.squash--;
     if (h.hurtT > 0) h.hurtT--;
     if (h.gainT > 0) h.gainT--;
+    const interacted = edge("a") && tryInteract();
     // walking
     const inhaling = h.mode === "inhale" || h.mode === "eat" || h.mode === "gain";
     if (inhaling) h.vx = 0;
@@ -388,7 +452,7 @@
     if (h.hurtT > 0) h.vx = h.vx * 0.5;
     // jumping: coyote time and jump buffer make it forgiving
     if (h.ground) h.coyote = 5; else if (h.coyote > 0) h.coyote--;
-    if (edge("a") && !inhaling) h.jumpBuf = 5; else if (h.jumpBuf > 0) h.jumpBuf--;
+    if (edge("a") && !inhaling && !interacted) h.jumpBuf = 5; else if (h.jumpBuf > 0) h.jumpBuf--;
     if (h.jumpBuf > 0 && h.coyote > 0 && !inhaling) { h.vy = -5.6; h.coyote = 0; h.jumpBuf = 0; h.ground = false; h.squash = -6; AUD.sfx("jump"); }
     if (!pad.a && h.vy < 0) h.vy += G * 1.4;
     const wasGround = h.ground;
@@ -423,7 +487,7 @@
         if (ab && !S.progress.abilities.includes(ab)) S.progress.abilities.push(ab);
         if (ab) S.progress.equipped = ab;
         h.fire = S.progress.equipped === "FIRE";
-        h.target = null; LV.inhaled++;
+        h.target = null; LV.inhaled++; S.progress.monsters = (S.progress.monsters || 0) + 1;
         AUD.sfx("abilityGain"); banner("POWER COPIED: " + K.ABILITIES[ab].name.toUpperCase(), 130);
         burst(h.x + 5, h.y + 6, ["#ffd23f", "#ff6a3d", "#ffffff"], 30, 2.6, 40);
       }
@@ -433,8 +497,9 @@
     // ability and sword hitboxes
     if (h.atk > 0 && h.swing) {
       const hb = { x: h.face > 0 ? h.x + h.w : h.x - 13, y: h.y + 1, w: 13, h: 13 };
-      for (const m of LV.monsters) if (m.alive && overlap(hb, m) && m.hitId !== h.atkId) { m.hitId = h.atkId; monsterHurt(m, 1); }
-      if (LV.boss && LV.boss.alive && LV.boss.state !== "intro" && overlap(hb, bossBox()) && LV.boss.hitId !== h.atkId) { LV.boss.hitId = h.atkId; hurtBoss(1); }
+      for (const m of LV.monsters) if (m.alive && overlap(hb, m) && m.hitId !== h.atkId) { m.hitId = h.atkId; monsterHurt(m, swordDmg()); }
+      if (LV.boss && LV.boss.alive && LV.boss.state !== "intro" && overlap(hb, bossBox()) && LV.boss.hitId !== h.atkId) { LV.boss.hitId = h.atkId; hurtBoss(swordDmg()); }
+      for (const sd of LV.solids.slice()) if (sd.crack && overlap(hb, sd)) breakCrack(sd);
     }
     // the hero touching a monster hurts him (only if not being inhaled)
     if (h.mode === "idle" || h.mode === "inhale") for (const m of LV.monsters) if (m.alive && !m.pulled && overlap(h, m)) hurtHero(m.x);
@@ -590,7 +655,7 @@
     // telegraph for the next move
     if (b.state === "tele") { c.fillStyle = "rgba(255,79,139," + (Math.floor(b.timer / 4) % 2 ? 0.5 : 0.1) + ")"; c.fillRect(b.x - 6, b.y - 4, 34, 36); }
     // health bar at the bottom
-    if (b.alive || b.state === "dying") {
+    if ((b.alive || b.state === "dying") && LV.arenaOn) {
       const bx = LV.cam + 60, by = 186;
       c.fillStyle = "#0b0712"; c.fillRect(bx - 2, by - 2, 200, 12);
       c.fillStyle = "#3a2a3a"; c.fillRect(bx, by, 196, 8);
@@ -622,35 +687,40 @@
   }
   function drawComplete() {
     drawBackground("forest", S.frame, LV ? LV.cam : 0);
-    box(30, 30, 260, 140, "#1d1424", "#ffd23f");
-    txt("LEVEL 1 CLEARED", 160, 46, "#ffd23f", "center", 12);
-    txt(LV.def.name.toUpperCase(), 160, 70, "#fff6fb", "center");
-    txt("MONSTERS INHALED: " + LV.inhaled, 46, 96);
-    txt("POWERS COPIED: " + S.progress.abilities.map(a => K.ABILITIES[a].name).join(", "), 46, 112);
-    txt("GUARDIAN DEFEATED", 46, 128);
-    txt("A: BACK TO TITLE", 160, 150, "#fff6fb", "center");
-    if (S.frame % 40 < 26) txt(">", 222, 150, "#ffd23f");
+    box(30, 26, 260, 150, "#1d1424", "#ffd23f");
+    txt("LEVEL 1 CLEARED", 160, 40, "#ffd23f", "center", 12);
+    txt(LV.def.name.toUpperCase(), 160, 62, "#fff6fb", "center");
+    txt("MONSTERS INHALED: " + LV.inhaled, 46, 84);
+    txt("POWERS: " + (S.progress.abilities.map(a => K.ABILITIES[a].name).join(", ") || "NONE"), 46, 98);
+    txt("SECRETS FOUND: " + secretsFound() + "/" + secretsTotal(), 46, 112);
+    txt("SWORD LV " + S.progress.swordLevel + "   MAX HEALTH " + S.progress.maxHp, 46, 126);
+    txt("PROGRESS SAVED", 46, 140, "#b9a8d8", "left", 6);
+    txt("A: BACK TO TITLE", 160, 158, "#fff6fb", "center");
+    if (S.frame % 40 < 26) txt(">", 222, 158, "#ffd23f");
   }
   function updateComplete() { if (edge("a") || edge("b") || edge("start")) { AUD.sfx("confirm"); S.screen = "title"; AUD.playTrack("title"); } }
 
   function saveProgress() {
     const ok = writeSave({
       level: 1, abilities: S.progress.abilities, equipped: S.progress.equipped, bosses: S.progress.bosses,
-      completed: S.progress.completed, monsters: (loadSave() || {}).monsters ? Math.max((loadSave() || {}).monsters, LV ? (LV.inhaled || 0) : 0) : (LV ? LV.inhaled : 0),
+      completed: S.progress.completed, monsters: S.progress.monsters, potions: S.progress.potions, maxHp: S.progress.maxHp,
+      swordLevel: S.progress.swordLevel, opened: S.progress.opened, broken: S.progress.broken, talked: S.progress.talked,
     });
     if (ok) toast("PROGRESS SAVED", 110);
   }
-
   /* ---------- drawing the level ---------- */
   function drawLevel() {
     const def = LV.def, cam = Math.round(LV.cam), sx = S.shake ? (Math.random() * 2 - 1) * S.shake : 0;
-    drawBackground(def.sky, S.frame, cam);
+    const inCave = def.cave && LV.hero.x >= def.cave.x0 && LV.hero.x <= def.cave.x1;
+    drawBackground(inCave ? "cave" : def.sky, S.frame, cam);
     c.save(); c.translate(-cam + Math.round(sx), Math.round(sx * 0.5));
     // props
     for (const p of LV.props) drawProp(p.kind, p.x);
     // ground and platforms
     for (const s of LV.solids) drawGround(s);
     for (const p of LV.plats) drawLog(p);
+    for (const ch of LV.chests) blit(K.SPRITES.chest(ch.open), PAL.chest, "chest:" + ch.open, ch.x, ch.y, false, 1);
+    for (const n of LV.npcs) blit(K.SPRITES.maro(S.frame), PAL.maro, "maro:" + (Math.floor(S.frame / 20) % 2), n.x, n.y, false, 1);
     // door
     if (LV.door.open) drawDoor(LV.door);
     // monsters
@@ -708,6 +778,12 @@
     if (kind === "mushroom") { c.fillStyle = "#f2e0c4"; c.fillRect(x + 3, 184, 4, 12); c.fillStyle = "#d4421e"; c.fillRect(x, 178, 10, 7); c.fillStyle = "#fff6fb"; c.fillRect(x + 2, 180, 2, 2); }
   }
   function drawGround(s) {
+    if (s.crack) {
+      c.fillStyle = "#5c5468"; c.fillRect(s.x, s.y, s.w, s.h);
+      c.fillStyle = "#3a3448"; c.fillRect(s.x + 2, s.y + 6, 2, 10); c.fillRect(s.x + 6, s.y + 20, 2, 12); c.fillRect(s.x + 3, s.y + 30, 3, 2);
+      c.fillStyle = "#8a7f99"; c.fillRect(s.x, s.y, s.w, 2);
+      return;
+    }
     const x0 = Math.floor(s.x), x1 = Math.ceil(s.x + s.w);
     c.fillStyle = "#4f7a3a"; c.fillRect(x0, s.y, x1 - x0, 8);
     for (let x = x0; x < x1; x += 3) { if (hash(x, 4) > 0.6) { c.fillStyle = "#6fae4f"; c.fillRect(x, s.y - 2, 2, 2); } }
@@ -735,14 +811,20 @@
   function drawHud() {
     const h = LV.hero;
     for (let i = 0; i < h.maxHp; i++) blit(K.SPRITES[i < h.hp ? "heartFull" : "heartEmpty"](), PAL.heart, "hrt" + (i < h.hp ? 1 : 0), 6 + i * 9, 6, false, 1);
-    box(6, 16, 118, 16, "#120b1a", "#f2d7ff");
-    txt("1 " + LV.def.name.toUpperCase().slice(0, 14), 12, 20, "#fff6fb", "left", 6);
+    box(6, 16, 196, 16, "#120b1a", "#f2d7ff");
+    txt("1 " + LV.def.name.toUpperCase(), 12, 20, "#fff6fb", "left", 6);
     // ability badge
     const eq = S.progress.equipped;
     box(214, 6, 100, 22, "#120b1a", "#f2d7ff");
     if (eq) { blit(K.SPRITES.fireIcon(), PAL.fireball, "ficon", 220, 11, false, 1); txt(K.ABILITIES[eq].name.toUpperCase(), 232, 11, "#ffd6e6", "left", 6); }
     else { blit(K.SPRITES.swordIcon(), PAL.hero, "sicon", 220, 11, false, 1); txt("SWORD", 232, 11, "#fff6fb", "left", 6); }
+    blit(K.SPRITES.potion(), PAL.potion, "potion", 262, 34, false, 1); txt("x" + (S.progress.potions || 0), 272, 36, "#fff6fb", "left", 6);
     if (S.toastT > 0) { box(40, 34, 240, 16, "#120b1a", "#ffd23f"); txt(S.toast, 160, 39, "#fff6fb", "center", 6); }
+    if (LV.hero.mode === "idle" && !LV.hero.dead) {
+      const hh = LV.hero, cands = LV.npcs.map(n => [n, 14, 22]).concat(LV.chests.filter(ch => !ch.open).map(ch => [ch, 14, 10]));
+      for (const [o, w, hgt] of cands) if (nearThing(o, w, hgt)) { box(o.x - LV.cam + 2, o.y - 14, 12, 11, "#120b1a", "#ffd23f"); txt("A", o.x - LV.cam + 8, o.y - 12, "#ffd23f", "center", 6); break; }
+      void hh;
+    }
     if (S.bannerT > 0) { const k = Math.min(1, S.bannerT / 20, (160 - S.bannerT + 1) / 20); c.globalAlpha = Math.max(0, Math.min(1, k)); c.fillStyle = "#120b1a"; c.fillRect(0, 84, W, 26); txt(S.banner, 160, 92, "#ffd23f", "center", 8); c.globalAlpha = 1; }
     // door prompt
     if (LV.door.open && overlap(LV.hero, LV.door) && !LV.doorUsed) { box(92, 160, 136, 20, "#120b1a", "#ffd23f"); txt("PRESS A TO GO", 160, 166, "#fff6fb", "center", 6); }
@@ -781,28 +863,40 @@
   function drawInventory() {
     drawLevelFrozen();
     c.fillStyle = "rgba(8,4,14,0.6)"; c.fillRect(0, 0, W, H);
-    box(30, 16, 260, 168, "#1d1424", "#f2d7ff");
-    txt("INVENTORY", 160, 26, "#ffd23f", "center", 10);
+    box(26, 12, 268, 176, "#1d1424", "#f2d7ff");
+    txt("INVENTORY", 160, 22, "#ffd23f", "center", 10);
     const h = LV.hero;
-    txt("HEALTH: " + h.hp + "/" + h.maxHp, 46, 46);
-    txt("LEVEL: 1 " + LV.def.name.toUpperCase().slice(0, 16), 46, 60, "#ffd6e6", "left", 6);
-    txt("BOSSES DEFEATED: " + S.progress.bosses.length + "/1", 46, 74, "#fff6fb", "left", 6);
-    txt("POWERS:", 46, 92, "#ffd23f");
-    const all = ["FIRE"];
-    all.forEach((ab, i) => {
-      const have = S.progress.abilities.includes(ab), y = 108 + i * 22, sel = i === S.invSel;
-      box(46, y - 4, 228, 18, sel ? "#3a2a52" : "#24182f", sel ? "#ffd23f" : "#5c4b7a");
-      if (have) blit(K.SPRITES.fireIcon(), PAL.fireball, "ficon", 52, y - 1, false, 1);
-      txt(have ? K.ABILITIES[ab].name.toUpperCase() : "? ? ?", 66, y, have ? "#fff6fb" : "#7a6a8a", "left", 7);
-      if (have && S.progress.equipped === ab) txt("EQUIPPED", 266, y, "#ffd23f", "right", 6);
+    txt("HEALTH " + h.hp + "/" + h.maxHp + "   SWORD LV " + S.progress.swordLevel, 40, 42, "#ffd6e6", "left", 6);
+    txt("LEVEL 1 " + LV.def.name.toUpperCase(), 40, 56, "#fff6fb", "left", 6);
+    txt("BOSSES " + S.progress.bosses.length + "/1   SECRETS " + secretsFound() + "/" + secretsTotal(), 40, 70, "#fff6fb", "left", 6);
+    const rows = [
+      ["POTION x" + (S.progress.potions || 0), "A: DRINK"],
+      [S.progress.abilities.includes("FIRE") ? "FIREBALL" : "? ? ?", S.progress.equipped === "FIRE" ? "EQUIPPED" : (S.progress.abilities.includes("FIRE") ? "A: EQUIP" : "")],
+      ["STEEL SWORD", S.progress.swordLevel >= 2 ? "OWNED" : "NOT FOUND"],
+    ];
+    rows.forEach((r, i) => {
+      const y = 90 + i * 22, sel = i === S.invSel;
+      box(38, y - 4, 252, 18, sel ? "#3a2a52" : "#24182f", sel ? "#ffd23f" : "#5c4b7a");
+      txt(r[0], 46, y, "#fff6fb", "left", 7);
+      if (r[1]) txt(r[1], 282, y, "#ffd6e6", "right", 6);
     });
-    const ab = S.progress.abilities.includes("FIRE") ? K.ABILITIES.FIRE : null;
-    txt(ab ? ab.desc.slice(0, 44) : "Eat monsters to copy their powers.", 46, 150, "#b9a8d8", "left", 6);
-    txt("A EQUIP  B CLOSE", 160, 170, "#b9a8d8", "center", 6);
+    txt(S.invSel === 1 && S.progress.abilities.includes("FIRE") ? K.ABILITIES.FIRE.desc.slice(0, 40) : " ", 40, 160, "#b9a8d8", "left", 6);
+    txt("A USE/EQUIP   B CLOSE", 160, 178, "#b9a8d8", "center", 6);
   }
   function updateInventory() {
     if (edge("b") || edge("select")) { AUD.sfx("cancel"); S.screen = "play"; return; }
-    if (edge("a") && S.progress.abilities.includes("FIRE")) { S.progress.equipped = "FIRE"; LV.hero.fire = true; AUD.sfx("confirm"); toast("FIREBALL EQUIPPED"); }
+    if (edge("down")) { S.invSel = Math.min(2, S.invSel + 1); AUD.sfx("select"); }
+    if (edge("up")) { S.invSel = Math.max(0, S.invSel - 1); AUD.sfx("select"); }
+    if (edge("a")) {
+      if (S.invSel === 0) usePotion();
+      if (S.invSel === 1 && S.progress.abilities.includes("FIRE")) { S.progress.equipped = "FIRE"; LV.hero.fire = true; AUD.sfx("confirm"); toast("FIREBALL EQUIPPED");  saveProgress(); }
+    }
+  }
+  function secretsTotal() { return LV.def.chests.filter(c0 => c0.secret).length + (LV.def.cracks || []).length; }
+  function secretsFound() {
+    const chests = LV.def.chests.filter(c0 => c0.secret && S.progress.opened.includes(c0.id)).length;
+    const cracks = (LV.def.cracks || []).filter(c0 => S.progress.broken.includes(c0.id)).length;
+    return chests + cracks;
   }
   function drawLevelFrozen() { if (LV) drawLevel(); }
 
