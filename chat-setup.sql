@@ -120,3 +120,24 @@ grant select, insert, update on chess_rooms to anon;
 
 -- Friend battles: which colour the host plays (the friend gets the other)
 alter table chess_rooms add column if not exists host_color text not null default 'w';
+
+-- Games: friend battles for the Games page (any game; moves are stored as a list of tokens)
+create table if not exists game_rooms (
+  code text primary key,
+  game text not null,
+  host text not null,
+  host_side smallint not null default 0,
+  guest text,
+  moves text not null default '',
+  status text not null default 'waiting',
+  result text,
+  updated_at timestamptz not null default now()
+);
+alter table game_rooms enable row level security;
+drop policy if exists "game rooms read" on game_rooms;
+drop policy if exists "game rooms write" on game_rooms;
+drop policy if exists "game rooms update" on game_rooms;
+create policy "game rooms read"   on game_rooms for select using (true);
+create policy "game rooms write"  on game_rooms for insert with check (true);
+create policy "game rooms update" on game_rooms for update using (true) with check (true);
+grant select, insert, update on game_rooms to anon;
