@@ -96,7 +96,7 @@ async function run(label, contextOptions) {
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.inv = 1e9; });
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.sprite.body.reset(L.bossArena.trigger + 12, L.hero.sprite.y); });
   await page.waitForTimeout(3600);
-  const dbg = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); return { heroX: L.hero.x, dead: L.hero.dead, paused: L.paused, menu: L.menuOpen, bossState: L.boss.state, bossStarted: L.bossStarted, trigger: L.bossArena.trigger, alive: L.boss.alive }; });
+  const dbg = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); return { heroX: L.hero.x, dead: L.hero.dead, paused: L.paused, menu: L.menuOpen, bossState: L.boss.state, bossStarted: L.bossStarted, trigger: L.bossArena.trigger, alive: L.boss.alive, physPaused: L.physics.world.isPaused, ts: L.physics.world.timeScale, body: [L.hero.sprite.body.x, L.hero.sprite.body.y], sprite: [L.hero.sprite.x, L.hero.sprite.y], active: L.sys.isActive() }; });
   const bossUp = dbg.alive;
   check("the boss rises and is active", bossUp === true, JSON.stringify(dbg));
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.boss.hp = 1; L.boss.hitBy(1, L.ctx); });
