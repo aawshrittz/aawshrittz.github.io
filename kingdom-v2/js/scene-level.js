@@ -243,9 +243,10 @@
 
       // boss arena
       if (!this.bossActive && this.boss.state === "rise" && this.hero.x >= this.bossArena.trigger) {
+        // the fight starts once: this flag stops the trigger from running (and resetting the rise) every frame
+        this.bossActive = true; this.bossStarted = true; this.bossIntro = true;
         this.boss.alive = false; this.boss.state = "rise"; this.boss.timer = 0; KV.audio.sfx("bossAppear");
-        this.banner(this.L.boss.name, 220); this.shakeTime = 0;
-        this.bossStarted = true; this.bossIntro = true; this.boss.sprite.setVisible(true);
+        this.banner(this.L.boss.name, 220); this.boss.sprite.setVisible(true);
       }
       const cam = this.cameras.main;
       if (this.boss.state === "rise" && this.bossIntro) { cam.stopFollow(); cam.scrollX += (this.bossArena.trigger - 40 - cam.scrollX) * 0.04; }
