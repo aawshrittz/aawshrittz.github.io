@@ -3,6 +3,11 @@ name: Check the Kingdom of Ashes v2 test build
 # Plays kingdom-v2 in a headless Chrome on a desktop and a phone-sized screen, and saves screenshots.
 on:
   workflow_dispatch:
+    inputs:
+      url:
+        description: "Address of the game page to test (leave empty for the live site)"
+        required: false
+        default: ""
 
 jobs:
   check:
@@ -18,7 +23,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Play the test build
         run: |
-          cp "$GITHUB_WORKSPACE/tools/kingdom-v2-check.mjs" /tmp/kv2/ && cd /tmp/kv2 && node kingdom-v2-check.mjs
+          cp "$GITHUB_WORKSPACE/tools/kingdom-v2-check.mjs" /tmp/kv2/ && cd /tmp/kv2 && KV2_URL="${{ github.event.inputs.url }}" node kingdom-v2-check.mjs
       - name: Save screenshots
         if: always()
         uses: actions/upload-artifact@v4

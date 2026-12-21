@@ -40,19 +40,28 @@ async function run(label, contextOptions) {
   let h0 = await hero();
   check("hero exists", !!h0);
 
-  await page.keyboard.down("ArrowRight"); await page.waitForTimeout(1200); await page.keyboard.up("ArrowRight");
+  const anim = () => page.evaluate(() => { const h = window.KV.game.scene.getScene("Level").hero; return h.sprite.anims.currentAnim ? h.sprite.anims.currentAnim.key : null; });
+  await page.keyboard.down("ArrowRight"); await page.waitForTimeout(300);
+  const runAnim = await anim();
+  await page.waitForTimeout(900); await page.keyboard.up("ArrowRight");
+  check("running plays the run animation", runAnim === "hero_run", "animation: " + runAnim);
   let h1 = await hero();
   check("walks right with the D-pad", h1 && h0 && h1.x > h0.x + 20, h0 && h1 ? `${Math.round(h0.x)} -> ${Math.round(h1.x)}` : "");
 
   const y0 = (await hero()).y;
-  await page.keyboard.press("KeyZ"); await page.waitForTimeout(160);
+  await page.keyboard.press("KeyZ"); await page.waitForTimeout(90);
+  const jumpAnim = await anim();
+  check("jumping plays the jump animation", jumpAnim === "hero_jump", "animation: " + jumpAnim);
+  await page.waitForTimeout(70);
   const yUp = (await hero()).y;
   await page.waitForTimeout(900);
   check("jumps with A and lands", yUp < y0 - 4, `${Math.round(y0)} -> ${Math.round(yUp)}`);
 
-  await page.keyboard.press("KeyX"); await page.waitForTimeout(60);
-  const swinging = await page.evaluate(() => window.KV.game.scene.getScene("Level").hero.swing > 0);
-  check("B swings the sword", swinging);
+  await page.keyboard.press("KeyX"); await page.waitForTimeout(40);
+  const swing = await page.evaluate(() => { const h = window.KV.game.scene.getScene("Level").hero; return { swing: h.swing > 0, anim: h.sprite.anims.currentAnim && h.sprite.anims.currentAnim.key, arc: !!(h.arcImg && h.arcImg.visible) }; });
+  check("B swings the sword", swing.swing);
+  check("the attack plays the attack animation", swing.anim === "hero_attack", "animation: " + swing.anim);
+  check("the sword arc is shown during the swing", swing.arc);
 
   // the on-screen buttons (touch and mouse both send pointer events)
   const btn = page.locator('[data-k="left"]').first();
