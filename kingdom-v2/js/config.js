@@ -27,7 +27,11 @@
   // The manifest. kind: "image" (a real file) or "placeholder" (a marked stand-in drawn in code).
   KV.MANIFEST = {
     hero_idle: { kind: "image", file: "art/hero/idle.png", note: "ORIGINAL LOW-RES FRAME. Temporary until the generated sheet is ready." },
-    hero_run1: { kind: "image", file: "art/hero/run1.png", note: "ORIGINAL LOW-RES FRAME. Temporary until the generated sheet is ready." },
+    hero_run1: { kind: "image", file: "art/hero/run1.png", note: "ORIGINAL LOW-RES FRAME. Used by the title and story portraits." },
+    // Aawshrit's animated sprite sheet, sliced from the artist's sheet (see art/aawshrit/aawshrit_sheet.json)
+    aawshrit_sheet: { kind: "sheet", file: "art/aawshrit/aawshrit_sheet.png", frameWidth: 64, frameHeight: 64,
+      anims: { idle: [0, 1, 2], run: [3, 4, 5, 6], attack: [7, 8, 9], hurt: [10, 11], jump: [12], dead: [13, 14] },
+      note: "Aawshrit's animated sheet. Replace this one entry when a higher-resolution sheet is made." },
     // everything below is a PLACEHOLDER drawn in code until artwork is generated
     aishal: { kind: "placeholder", note: "PLACEHOLDER: Aishal. Replace with generated sprite sheet." },
     kirito: { kind: "placeholder", note: "PLACEHOLDER: King Kirito. Replace with generated sprite sheet." },

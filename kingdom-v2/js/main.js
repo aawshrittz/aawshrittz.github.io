@@ -52,11 +52,19 @@
       Object.keys(KV.MANIFEST).forEach(key => {
         const m = KV.MANIFEST[key];
         if (m.kind === "image") this.load.image(key, m.file);   // paths are relative to kingdom-v2/index.html
+        if (m.kind === "sheet") this.load.spritesheet(key, m.file, { frameWidth: m.frameWidth, frameHeight: m.frameHeight });
       });
       this.load.on("loaderror", f => { console.warn("asset missing", f && f.key); });
     }
     create() {
       KV.makePlaceholders(this);
+      // animations for Aawshrit, from the sprite sheet's frame map
+      const sheet = KV.MANIFEST.aawshrit_sheet;
+      const mk = (key, anim, rate, repeat) => this.anims.create({ key, frames: this.anims.generateFrameNumbers("aawshrit_sheet", { frames: sheet.anims[anim] }), frameRate: rate, repeat });
+      if (this.textures.exists("aawshrit_sheet")) {
+        mk("hero_idle", "idle", 5, -1); mk("hero_run", "run", 11, -1); mk("hero_attack", "attack", 18, 0);
+        mk("hero_hurt", "hurt", 8, 0); mk("hero_jump", "jump", 1, 0); mk("hero_dead", "dead", 4, 0);
+      }
       KV.audio.unlock && KV.audio.unlock();
       this.scene.start("Title");
     }

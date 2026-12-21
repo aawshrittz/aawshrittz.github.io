@@ -17,8 +17,13 @@
       this.face = 1; this.state = "idle"; this.animT = 0;
       this.inv = 0; this.cool = 0; this.swing = 0; this.swingId = 0;
       this.coyote = 0; this.buffer = 0; this.dead = 0; this.target = null; this.eatT = 0; this.gainT = 0;
-      this.sprite = scene.physics.add.sprite(x, y, "hero_idle").setOrigin(0.5, 1).setScale(SCALE).setDepth(20);
-      this.sprite.body.setSize(150, 430).setOffset(125, 170);
+      // the animated sheet when it is loaded, otherwise the original frame
+      this.sheet = scene.textures.exists("aawshrit_sheet");
+      this.sprite = this.sheet
+        ? scene.physics.add.sprite(x, y, "aawshrit_sheet", 0).setOrigin(0.5, 1).setScale(0.85).setDepth(20)
+        : scene.physics.add.sprite(x, y, "hero_idle").setOrigin(0.5, 1).setScale(SCALE).setDepth(20);
+      if (this.sheet) this.sprite.body.setSize(22, 44).setOffset(21, 18);
+      else this.sprite.body.setSize(150, 430).setOffset(125, 170);
       this.sprite.body.setMaxVelocityY(900);
       this.sprite.setCollideWorldBounds(false);
       // the sword arc, drawn over the hero while attacking
@@ -131,6 +136,12 @@
         this.state = this.state === "inhale" || this.state === "eat" ? this.state : next;
       }
       this.animT += dt;
+      if (this.sheet) {
+        // play the matching animation on the sprite sheet
+        const anim = { run: "hero_run", jump: "hero_jump", fall: "hero_jump", attack: "hero_attack", hurt: "hero_hurt", dead: "hero_dead" }[next] || "hero_idle";
+        if (this.sprite.anims.currentAnim?.key !== anim) this.sprite.play(anim, true);
+        return;
+      }
       const key = (next === "run") ? (Math.floor(this.animT / 120) % 2 ? "hero_run1" : "hero_idle")
         : (next === "jump" || next === "fall" || next === "hurt" || next === "inhale" || next === "eat") ? "hero_run1"
         : "hero_idle";
