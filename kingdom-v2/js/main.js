@@ -23,8 +23,16 @@
     // soft particle and heart textures (placeholders)
     const g = scene.make.graphics({ x: 0, y: 0, add: false });
     g.fillStyle(0xffffff, 1); g.fillCircle(4, 4, 4); g.generateTexture("dot", 8, 8); g.clear();
-    g.fillStyle(0xff4f8b, 1); g.fillCircle(5, 5, 5); g.generateTexture("heart", 10, 10); g.clear();
-    g.fillStyle(0x3a2a3a, 1); g.fillCircle(5, 5, 5); g.generateTexture("heartEmpty", 10, 10); g.destroy();
+    // a proper heart shape: two lobes and a point, with a soft highlight
+    const heart = (key, body, shine) => {
+      g.clear();
+      g.fillStyle(0x1b1024, 1); g.fillCircle(4.5, 4.5, 4.6); g.fillCircle(10.5, 4.5, 4.6); g.fillTriangle(0.5, 6, 15.5, 6, 8, 15);
+      g.fillStyle(body, 1); g.fillCircle(4.5, 4.5, 3.8); g.fillCircle(10.5, 4.5, 3.8); g.fillTriangle(1, 6, 15, 6, 8, 14);
+      if (shine) { g.fillStyle(0xffffff, 0.7); g.fillCircle(3, 3.2, 1.2); }
+      g.generateTexture(key, 16, 16);
+    };
+    heart("heart", 0xff4f8b, true); heart("heartEmpty", 0x3a2a3a, false);
+    g.destroy();
     // parallax layers: simple pine silhouettes, placeholders
     ["bgFar", "bgMid", "bgNear"].forEach((key, i) => {
       const gg = scene.make.graphics({ x: 0, y: 0, add: false });

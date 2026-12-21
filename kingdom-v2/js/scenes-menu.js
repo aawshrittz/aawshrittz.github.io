@@ -4,6 +4,14 @@
   KV.scenes = {};
   const { W, H } = KV;
   const FONT = '"Press Start 2P", monospace';
+  // fade the screen out, then start the next scene (every scene fades back in on create)
+  KV.go = function (scene, key, data) {
+    if (scene._going) return; scene._going = true;
+    const cam = scene.cameras.main;
+    cam.fadeOut(240, 11, 7, 18);
+    cam.once("camerafadeoutcomplete", () => scene.scene.start(key, data));
+  };
+  KV.fadeIn = function (scene) { scene.cameras.main.fadeIn(360, 11, 7, 18); };
 
   function txt(scene, x, y, s, size = 8, col = "#fff6fb", align = "left") {
     const t = scene.add.text(x, y, s, { fontFamily: FONT, fontSize: size + "px", color: col, align }).setOrigin(align === "center" ? 0.5 : 0, 0);
@@ -34,17 +42,31 @@
   class Title extends Phaser.Scene {
     constructor() { super("Title"); }
     create() {
+      KV.fadeIn(this);
       this.sel = 0; this.confirm = null;
       sky(this, 0x2a1c3e, 0xc86a4a);
       this.add.image(W - 90, 150, "bgFar").setAlpha(0.6);
       this.add.image(W / 2, 135, "bgMid").setAlpha(0.8);
       this.add.image(W / 2, 135, "bgNear");
-      txt(this, W / 2, 32, "AAWSHRIT", 24, "#ffd23f", "center");
+      // vignette: darker edges make the scene feel cinematic
+      const vg = this.add.graphics();
+      for (let k = 0; k < 8; k++) { vg.fillStyle(0x0b0712, 0.09); vg.fillRect(0, 0, W, 10 + k * 6); vg.fillRect(0, H - 10 - k * 6, W, 10 + k * 6); }
+      // falling ash, drifting slowly
+      this.ash = [];
+      for (let i = 0; i < 26; i++) {
+        const a = this.add.image(Math.random() * W, Math.random() * H, "dot").setScale(0.4 + Math.random() * 0.5).setTint(0xd8c8e8).setAlpha(0.6);
+        this.ash.push({ img: a, vx: (Math.random() - 0.3) * 0.25, vy: 0.2 + Math.random() * 0.35 });
+      }
+      // title with a shadow and a soft gold glow
+      this.add.text(W / 2 + 2, 34, "AAWSHRIT", { fontFamily: FONT, fontSize: "24px", color: "#1b1024" }).setOrigin(0.5, 0).setAlpha(0.8);
+      this.titleText = txt(this, W / 2, 32, "AAWSHRIT", 24, "#ffd23f", "center");
       txt(this, W / 2, 66, "THE KINGDOM OF ASHES", 8, "#ffd6e6", "center");
+      this.glow = this.add.rectangle(W / 2, 58, 260, 4, 0xffd23f, 0.25).setOrigin(0.5);
       this.hero = this.add.image(W - 84, 240, "hero_idle").setOrigin(0.5, 1).setScale(42 / 600);
       this.items = ["NEW GAME", "CONTINUE", "SETTINGS", "SAVE DATA"];
       this.texts = this.items.map((s, i) => txt(this, 80, 110 + i * 24, s, 10));
       this.cursor = txt(this, 58, 110, ">", 10, "#ffd23f");
+      this.bar = this.add.rectangle(70, 110, 170, 18, 0xf2d7ff, 0.12).setOrigin(0, 0.5);
       txt(this, W / 2, H - 16, "ARROWS OR D-PAD  A CHOOSE  B BACK", 6, "#b9a8d8", "center");
       this.msg = txt(this, W / 2, 226, "", 7, "#ffd6e6", "center");
       this.refresh();
@@ -53,6 +75,7 @@
     refresh() {
       this.texts.forEach((t, i) => t.setColor(i === 1 && !this.hasSave() ? "#7a6a8a" : "#fff6fb"));
       this.cursor.setY(110 + this.sel * 24);
+      this.bar.setY(110 + this.sel * 24 + 1);
     }
     update(time, dt) {
       const i = KV.input;
@@ -64,6 +87,8 @@
       if (i.just("down")) { this.sel = (this.sel + 1) % 4; KV.audio.sfx("select"); this.refresh(); }
       if (i.just("up")) { this.sel = (this.sel + 3) % 4; KV.audio.sfx("select"); this.refresh(); }
       this.hero.y = 240 + Math.sin(time / 300) * 2;
+      this.titleText.setAlpha(0.9 + Math.sin(time / 500) * 0.1); this.glow.setAlpha(0.18 + Math.sin(time / 500) * 0.1);
+      this.ash.forEach(p => { p.img.x += p.vx; p.img.y += p.vy; if (p.img.y > H + 4) { p.img.y = -4; p.img.x = Math.random() * W; } });
       if (i.just("a") || i.just("start")) {
         KV.audio.sfx("confirm");
         if (this.sel === 0) {
@@ -71,18 +96,18 @@
           else this.startNew();
         }
         if (this.sel === 1) { if (this.hasSave()) this.continueGame(); else KV.audio.sfx("cancel"); }
-        if (this.sel === 2) this.scene.start("Settings");
-        if (this.sel === 3) this.scene.start("SaveData");
+        if (this.sel === 2) KV.go(this, "Settings");
+        if (this.sel === 3) KV.go(this, "SaveData");
       }
     }
     startNew() {
       KV.session = { prog: KV.save.fresh() };
-      this.scene.start("Story", { lines: KV.story.intro, next: "Level", data: { prog: KV.session.prog } });
+      KV.go(this, "Story", { lines: KV.story.intro, next: "Level", data: { prog: KV.session.prog } });
     }
     continueGame() {
       const s = KV.save.load();
       KV.session = { prog: Object.assign(KV.save.fresh(), s) };
-      this.scene.start("Level", { prog: KV.session.prog });
+      KV.go(this, "Level", { prog: KV.session.prog });
     }
   }
 
@@ -90,6 +115,7 @@
   class Settings extends Phaser.Scene {
     constructor() { super("Settings"); }
     create() {
+      KV.fadeIn(this);
       sky(this, 0x2a1c3e, 0xc86a4a);
       panel(this, 40, 20, W - 80, H - 40);
       txt(this, W / 2, 34, "SETTINGS", 14, "#ffd23f", "center");
@@ -116,7 +142,7 @@
       if (this.sel === 3 && step) { KV.audio.setSetting("sfxVol", Math.max(0, Math.min(10, s.sfxVol + step))); KV.audio.sfx("click"); }
       if (i.just("a") && this.sel === 0) KV.audio.setSetting("music", !s.music);
       if (i.just("a") && this.sel === 1) KV.audio.setSetting("sfx", !s.sfx);
-      if ((i.just("a") && this.sel === 4) || i.just("b")) { KV.audio.sfx("cancel"); this.scene.start("Title"); return; }
+      if ((i.just("a") && this.sel === 4) || i.just("b")) { KV.audio.sfx("cancel"); KV.go(this, "Title"); return; }
       this.redraw();
     }
   }
@@ -125,6 +151,7 @@
   class SaveData extends Phaser.Scene {
     constructor() { super("SaveData"); }
     create() {
+      KV.fadeIn(this);
       sky(this, 0x2a1c3e, 0xc86a4a);
       panel(this, 40, 20, W - 80, H - 40);
       txt(this, W / 2, 32, "SAVE DATA", 14, "#ffd23f", "center");
@@ -152,7 +179,7 @@
     update() {
       const i = KV.input;
       if (this.confirming) {
-        if (i.just("a")) { KV.save.erase(); this.scene.start("Title"); }
+        if (i.just("a")) { KV.save.erase(); KV.go(this, "Title"); }
         if (i.just("b")) { this.confirming = false; this.msg.setText(""); }
         return;
       }
@@ -160,9 +187,9 @@
       if (i.just("left") && this.hasSave) { this.sel = 0; this.cursor.setX(60); }
       if (i.just("a")) {
         if (this.hasSave && this.sel === 0) { this.confirming = true; this.msg.setText("ERASE YOUR SAVE? A YES  B NO"); }
-        else { KV.audio.sfx("cancel"); this.scene.start("Title"); }
+        else { KV.audio.sfx("cancel"); KV.go(this, "Title"); }
       }
-      if (i.just("b")) this.scene.start("Title");
+      if (i.just("b")) KV.go(this, "Title");
     }
   }
 
@@ -171,11 +198,16 @@
     constructor() { super("Story"); }
     init(data) { this.data = data; this.lines = data.lines; this.i = 0; this.typed = 0; this.done = false; }
     create() {
+      KV.fadeIn(this);
       this.bg = this.add.graphics();
       this.cast = this.add.container(0, 0);
-      this.box = panel(this, 8, 166, W - 16, 96);
+      // rounded dialogue panel with a double border
+      this.box = this.add.graphics();
+      this.box.fillStyle(0x0b0712, 0.92).fillRoundedRect(8, 164, W - 16, 98, 12);
+      this.box.fillStyle(0x2a1838, 1).fillRoundedRect(12, 168, W - 24, 90, 9);
+      this.box.lineStyle(2, 0xf2d7ff, 1).strokeRoundedRect(12, 168, W - 24, 90, 9);
       this.name = txt(this, 24, 152, "", 9, "#ffffff");
-      this.nameBg = this.add.rectangle(20, 152, 10, 16, 0x2f6fb3).setOrigin(0, 0);
+      this.nameBg = this.add.rectangle(20, 152, 10, 16, 0x2f6fb3).setOrigin(0, 0).setStrokeStyle(2, 0xf2d7ff);
       this.body = txt(this, 24, 180, "", 8, "#fff6fb");
       this.body.setWordWrapWidth(W - 56);
       this.more = txt(this, W - 24, 240, ">", 10, "#ffd23f");
@@ -214,7 +246,7 @@
     update() {
       const i = KV.input;
       const L = this.lines[this.i];
-      if (this.typed < L.text.length) this.typed += 1;
+      if (this.typed < L.text.length) { this.typed += 1; if (this.typed % 3 === 0) KV.audio.sfx("dialogueTick"); }
       this.body.setText(L.text.slice(0, this.typed));
       this.more.setVisible(this.typed >= L.text.length && Math.floor(this.time.now / 300) % 2 === 0);
       if (i.just("b") || i.just("a")) {
@@ -227,7 +259,7 @@
       if (this.done) return;
       this.done = true; KV.audio.sfx("confirm");
       if (this.data.overlay) { this.scene.stop(); this.scene.resume(this.data.overlay); return; }
-      this.scene.start(this.data.next, this.data.data || {});
+      KV.go(this, this.data.next, this.data.data || {});
     }
   }
 
@@ -235,6 +267,7 @@
   class Complete extends Phaser.Scene {
     constructor() { super("Complete"); }
     create(data) {
+      KV.fadeIn(this);
       sky(this, 0x2a1c3e, 0x1d1433);
       panel(this, 30, 24, W - 60, H - 48, 0xffd23f);
       txt(this, W / 2, 40, "LEVEL 1 CLEARED", 14, "#ffd23f", "center");
@@ -249,7 +282,7 @@
       txt(this, W / 2, 206, "A: BACK TO TITLE", 9, "#fff6fb", "center");
     }
     update() {
-      if (this.ok && (KV.input.just("a") || KV.input.just("b") || KV.input.just("start"))) this.scene.start("Title");
+      if (this.ok && (KV.input.just("a") || KV.input.just("b") || KV.input.just("start")) && !this.leaving) { this.leaving = true; KV.go(this, "Title"); }
     }
   }
 

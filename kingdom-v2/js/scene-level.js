@@ -12,6 +12,7 @@
     constructor() { super("Level"); }
     init(data) { this.start0 = data || {}; }
     create() {
+      KV.fadeIn(this);
       const L = KV.level1, prog = this.start0.prog || KV.save.load() || KV.save.fresh();
       this.L = L; this.prog = prog; this.fast = 1; this.paused = null; this.enemyList = []; this.inhaled = 0;
       this.physics.world.setBounds(0, 0, L.width, H + 300);
@@ -333,7 +334,7 @@
       KV.audio.sfx("levelComplete");
       const secrets = KV.level1.chests.filter(c => c.secret && this.prog.opened.includes(c.id)).length + KV.level1.cracks.filter(c => this.prog.broken.includes(c.id)).length;
       const total = KV.level1.chests.filter(c => c.secret).length + KV.level1.cracks.length;
-      this.scene.start("Complete", { prog: this.prog, inhaled: this.inhaled, secrets, secretsTotal: total });
+      KV.go(this, "Complete", { prog: this.prog, inhaled: this.inhaled, secrets, secretsTotal: total });
     }
     updateHud() {
       const h = this.hero;
@@ -420,7 +421,7 @@
         if (this.sel === 2) { this.fast = this.fast > 1 ? 1 : 2; this.physics.world.timeScale = this.fast; }
         if (this.sel === 3) { KV.audio.setSetting("music", !KV.audio.settings.music); }
         if (this.sel === 4) { KV.audio.setSetting("sfx", !KV.audio.settings.sfx); }
-        if (this.sel === 5) { this.closeMenu(); this.scene.start("Title"); return; }
+        if (this.sel === 5) { this.closeMenu(); KV.go(this, "Title"); return; }
         this.rebuildMenu();
       }
     }
