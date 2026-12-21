@@ -94,7 +94,7 @@ async function run(label, contextOptions) {
 
   // the boss: walk to the arena, let it rise, defeat it, open the door (invulnerable for the fight).
   // Each step waits until the game reports that it has happened, because the test machine runs slowly.
-  await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.inv = 1e9; L.hero.sprite.body.reset(L.bossArena.trigger + 12, L.hero.sprite.y); });
+  await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.inv = 1e9; L.hero.hp = L.hero.maxHp; L.hero.dead = 0; L.hero.sprite.body.reset(L.bossArena.trigger + 12, 200); });
   const fps = await page.evaluate(() => window.KV.game.loop.actualFps);
   const probe = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); const before = L.boss.timer; L.boss.update(16, L.hero, L.ctx); return { fast: L.fast, before, after: L.boss.timer, state: L.boss.state, started: L.bossStarted, paused: L.paused, menu: L.menuOpen, delta16: 16 * L.fast, heroX: L.hero.x, heroDead: L.hero.dead, heroHp: L.hero.hp, inv: L.hero.inv, trig: L.bossArena.trigger }; });
   check("boss probe (manual update)", true, JSON.stringify(probe));
@@ -109,13 +109,15 @@ async function run(label, contextOptions) {
 
   // the ending: step into the door, press A, then the cell scene and END OF LEVEL 1
   await page.waitForTimeout(3000);
-  await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.sprite.body.reset(L.L.door.x + 4, L.L.door.y + L.L.door.h); });
+  await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.inv = 1e9; L.hero.sprite.body.reset(L.L.door.x + 4, L.L.door.y + L.L.door.h); });
   await page.waitForTimeout(600);
   await page.keyboard.press("KeyZ");
   const inCell = await page.waitForFunction(() => window.KV.game.scene.isActive("Complete"), null, { timeout: 120000 }).then(() => true).catch(() => false);
   const cell = await page.evaluate(() => { const c = window.KV.game.scene.getScene("Complete"); return c ? { phase: c.phase, anim: c.aishal ? c.aishal.anims.currentAnim.key : null } : null; });
   check("the door leads to Aishal's cell scene", inCell && cell && cell.phase === "cell" && cell.anim === "aishal_idle", JSON.stringify(cell));
-  for (let i = 0; i < 12; i++) { await page.keyboard.press("KeyX"); await page.waitForTimeout(700); }
+  // two lines of Aishal and Aawshrit: press B to finish each line and move on
+  for (let i = 0; i < 4; i++) { await page.keyboard.press("KeyX"); await page.waitForTimeout(900); }
+  await page.waitForFunction(() => { const c = window.KV.game.scene.getScene("Complete"); return c && c.phase === "end"; }, null, { timeout: 120000 }).catch(() => {});
   await page.waitForFunction(() => { const c = window.KV.game.scene.getScene("Complete"); return c && c.ready; }, null, { timeout: 120000 }).catch(() => {});
   const endText = await page.evaluate(() => { const c = window.KV.game.scene.getScene("Complete"); return c ? c.children.list.some(o => o.text === "END OF LEVEL 1") : false; });
   check("the ending shows END OF LEVEL 1", endText === true);
