@@ -21,9 +21,13 @@ jobs:
         run: |
           mkdir -p /tmp/kv2 && cd /tmp/kv2 && npm init -y >/dev/null && npm install playwright@1.47.2
           npx playwright install --with-deps chromium
+      - name: Serve this branch's files on the test machine
+        run: |
+          cd "$GITHUB_WORKSPACE" && (nohup python3 -m http.server 8080 >/tmp/serve.log 2>&1 &) && sleep 2
+          curl -sI http://localhost:8080/kingdom-v2/index.html | head -1
       - name: Play the test build
         run: |
-          cp "$GITHUB_WORKSPACE/tools/kingdom-v2-check.mjs" /tmp/kv2/ && cd /tmp/kv2 && KV2_URL="${{ github.event.inputs.url }}" cp "$GITHUB_WORKSPACE/tools/preview-debug.mjs" /tmp/kv2/ && cd /tmp/kv2 && KV2_URL="${{ github.event.inputs.url }}" node preview-debug.mjs; cd /tmp/kv2 && node kingdom-v2-check.mjs || true
+          cp "$GITHUB_WORKSPACE/tools/kingdom-v2-check.mjs" /tmp/kv2/ && cd /tmp/kv2 && KV2_URL="${{ github.event.inputs.url || 'http://localhost:8080/kingdom-v2/index.html' }}" node kingdom-v2-check.mjs
       - name: Save screenshots
         if: always()
         uses: actions/upload-artifact@v4
