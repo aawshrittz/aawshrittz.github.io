@@ -96,7 +96,7 @@ async function run(label, contextOptions) {
   // Each step waits until the game reports that it has happened, because the test machine runs slowly.
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.inv = 1e9; L.hero.sprite.body.reset(L.bossArena.trigger + 12, L.hero.sprite.y); });
   const fps = await page.evaluate(() => window.KV.game.loop.actualFps);
-  const probe = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); const before = L.boss.timer; L.boss.update(16, L.hero, L.ctx); return { fast: L.fast, before, after: L.boss.timer, state: L.boss.state, started: L.bossStarted, paused: L.paused, menu: L.menuOpen, delta16: 16 * L.fast }; });
+  const probe = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); const before = L.boss.timer; L.boss.update(16, L.hero, L.ctx); return { fast: L.fast, before, after: L.boss.timer, state: L.boss.state, started: L.bossStarted, paused: L.paused, menu: L.menuOpen, delta16: 16 * L.fast, heroX: L.hero.x, heroDead: L.hero.dead, heroHp: L.hero.hp, inv: L.hero.inv, trig: L.bossArena.trigger }; });
   check("boss probe (manual update)", true, JSON.stringify(probe));
   await page.waitForTimeout(2000);
   const probe2 = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); return { timer: L.boss.timer, state: L.boss.state, scene: L.sys.settings.status }; });
