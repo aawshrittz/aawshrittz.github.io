@@ -96,8 +96,12 @@ async function run(label, contextOptions) {
   // Each step waits until the game reports that it has happened, because the test machine runs slowly.
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.inv = 1e9; L.hero.sprite.body.reset(L.bossArena.trigger + 12, L.hero.sprite.y); });
   const fps = await page.evaluate(() => window.KV.game.loop.actualFps);
-  for (let k = 0; k < 4; k++) { const b = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); return { timer: L.boss.timer, state: L.boss.state, y: L.boss.sprite.y, fast: L.fast, started: L.bossStarted, n: L.boss.timer }; }); check("boss probe " + k, true, JSON.stringify(b)); await page.waitForTimeout(1500); }
-  const up = await page.waitForFunction(() => window.KV.game.scene.getScene("Level").boss.alive, null, { timeout: 120000 }).then(() => true).catch(() => false);
+  const probe = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); const before = L.boss.timer; L.boss.update(16, L.hero, L.ctx); return { fast: L.fast, before, after: L.boss.timer, state: L.boss.state, started: L.bossStarted, paused: L.paused, menu: L.menuOpen, delta16: 16 * L.fast }; });
+  check("boss probe (manual update)", true, JSON.stringify(probe));
+  await page.waitForTimeout(2000);
+  const probe2 = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); return { timer: L.boss.timer, state: L.boss.state, scene: L.sys.settings.status }; });
+  check("boss probe (after 2 s)", true, JSON.stringify(probe2));
+  const up = await page.waitForFunction(() => window.KV.game.scene.getScene("Level").boss.alive, null, { timeout: 20000 }).then(() => true).catch(() => false);
   check("the boss rises and is active", up, "frames per second: " + Math.round(fps));
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.boss.hp = 1; L.boss.hitBy(1, L.ctx); });
   const opened = await page.waitForFunction(() => window.KV.game.scene.getScene("Level").doorOpen, null, { timeout: 120000 }).then(() => true).catch(() => false);
