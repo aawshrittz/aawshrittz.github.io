@@ -82,7 +82,8 @@
     KV.game = new Phaser.Game(config);
   }
   // wait for the pixel font so text is drawn with it
+  // start after the font, but never wait longer than 1.5 s (a slow or blocked font must not stop the game)
   const fontReady = (document.fonts && document.fonts.load) ? document.fonts.load('8px "Press Start 2P"').catch(() => {}) : Promise.resolve();
-  fontReady.then(start);
+  Promise.race([fontReady, new Promise(r => setTimeout(r, 1500))]).then(start);
   window.KV_TEST = { KV };
 })();
