@@ -61,6 +61,22 @@
       // animations for Aawshrit, from the sprite sheet's frame map
       const sheet = KV.MANIFEST.aawshrit_sheet;
       const mk = (key, anim, rate, repeat) => this.anims.create({ key, frames: this.anims.generateFrameNumbers("aawshrit_sheet", { frames: sheet.anims[anim] }), frameRate: rate, repeat });
+      // cinematic animations: Aishal and King Kirito
+      if (this.textures.exists("cast_sheet")) {
+        const C = KV.MANIFEST.cast_sheet.anims;
+        ["aishal_idle", "aishal_walk", "kirito_idle", "kirito_dead"].forEach(k => this.anims.create({ key: k, frames: this.anims.generateFrameNumbers("cast_sheet", { frames: C[k] }), frameRate: k.endsWith("idle") ? 5 : 8, repeat: k.endsWith("dead") ? 0 : -1 }));
+      }
+      // monster animations, one per monster type (frame lists from the monsters sheet)
+      if (this.textures.exists("monsters")) {
+        const M = KV.monsters_anims = {
+          slime_idle: ["slime", 6], goblin_walk: ["goblin", 5], skel_walk: ["skeleton", 7], wolf_run: ["wolf", 6],
+          bat_fly: ["bat", 8], dark_idle: ["dark_monster", 3], golem_idle: ["stone_golem", 1], knight_walk: ["elite_knight", 5],
+        };
+        Object.keys(M).forEach(key => {
+          const [name, rate] = M[key];
+          this.anims.create({ key, frames: this.anims.generateFrameNumbers("monsters", { frames: KV.MANIFEST.monsters.anims[name] }), frameRate: rate, repeat: -1 });
+        });
+      }
       if (this.textures.exists("aawshrit_sheet")) {
         mk("hero_idle", "idle", 5, -1); mk("hero_run", "run", 11, -1); mk("hero_attack", "attack", 18, 0);
         mk("hero_hurt", "hurt", 8, 0); mk("hero_jump", "jump", 1, 0); mk("hero_dead", "dead", 4, 0);

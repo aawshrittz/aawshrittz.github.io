@@ -34,6 +34,16 @@
     aawshrit_sheet: { kind: "sheet", file: "art/aawshrit_b/aawshrit_b_sheet_v3.png", frameWidth: 96, frameHeight: 96,
       anims: { idle: [0, 1, 2], run: [3, 4, 5, 6], attack: [7, 8], hurt: [9], jump: [10], dead: [11] },
       note: "Aawshrit. Replace with a generated sheet when available." },
+    // Sheet A monsters and the dark-knight boss (frames from the sliced sheet, see art/monsters/sheetA_monsters.json)
+    monsters: { kind: "sheet", file: "art/monsters/sheetA_monsters.png", frameWidth: 96, frameHeight: 96,
+      anims: { slime: [0, 1, 2], goblin: [3, 4], skeleton: [5, 6, 7], wolf: [8, 9], bat: [10, 11], dark_monster: [12, 13], stone_golem: [14], elite_knight: [15, 16], boss_dark_knight: [17] },
+      note: "Sheet A monsters, 96 px frames." },
+    // Aishal and King Kirito for the cinematics (frames from sheet B, see art/cast/cast_sheet.json)
+    cast_sheet: { kind: "sheet", file: "art/cast/cast_sheet.png", frameWidth: 96, frameHeight: 96,
+      anims: { aishal_idle: [0, 1, 2, 3], aishal_walk: [4, 5, 6, 7], kirito_idle: [8, 9, 10, 11], kirito_dead: [12] } },
+    // castle backdrops for the cinematics (16:9, cropped from sheet B, not stretched)
+    bg_castle_day: { kind: "image", file: "art/cinematic/castle_day.png" },
+    bg_castle_night: { kind: "image", file: "art/cinematic/castle_night.png" },
     // the complete sword arc, kept separate from the body so it can be shown and faded on its own
     sword_arc: { kind: "image", file: "art/aawshrit_b/trails/trail_33.png", note: "Sword trail effect layer." },
     // everything below is a PLACEHOLDER drawn in code until artwork is generated

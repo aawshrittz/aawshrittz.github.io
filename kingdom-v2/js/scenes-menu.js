@@ -199,6 +199,7 @@
     init(data) { this.data = data; this.lines = data.lines; this.i = 0; this.typed = 0; this.done = false; }
     create() {
       KV.fadeIn(this);
+      this.bgImg = null;
       this.bg = this.add.graphics();
       this.cast = this.add.container(0, 0);
       // rounded dialogue panel with a double border
@@ -222,24 +223,29 @@
       this.body.setText("");
     }
     drawScene(L) {
+      // castle backdrops are images now; the gradient is only used for the vision and any missing image
       this.bg.clear();
-      const dark = L.bg === "dusk" || L.bg === "storm" || L.bg === "wake";
-      const top = L.bg === "vision" ? 0x1d1433 : dark ? 0x221a33 : 0x8fd3ff, bottom = dark ? 0x6a4a5a : L.bg === "vision" ? 0x3a2a5a : 0xfff1c8;
-      for (let k = 0; k < 14; k++) {
-        const c = Phaser.Display.Color.Interpolate.ColorWithColor(Phaser.Display.Color.ValueToColor(top), Phaser.Display.Color.ValueToColor(bottom), 13, k);
-        this.bg.fillStyle(Phaser.Display.Color.GetColor(c.r, c.g, c.b), 1); this.bg.fillRect(0, k * H / 14, W, H / 14 + 1);
+      if (this.bgImg) { this.bgImg.destroy(); this.bgImg = null; }
+      const key = L.bg === "meadow" ? "bg_castle_day" : (L.bg === "dusk" || L.bg === "storm" || L.bg === "wake") ? "bg_castle_night" : null;
+      if (key && this.textures.exists(key)) this.bgImg = this.add.image(0, 0, key).setOrigin(0).setDepth(-5);
+      else {
+        const dark = L.bg === "dusk" || L.bg === "storm" || L.bg === "wake";
+        const top = L.bg === "vision" ? 0x1d1433 : dark ? 0x221a33 : 0x8fd3ff, bottom = dark ? 0x6a4a5a : L.bg === "vision" ? 0x3a2a5a : 0xfff1c8;
+        for (let k = 0; k < 14; k++) {
+          const c = Phaser.Display.Color.Interpolate.ColorWithColor(Phaser.Display.Color.ValueToColor(top), Phaser.Display.Color.ValueToColor(bottom), 13, k);
+          this.bg.fillStyle(Phaser.Display.Color.GetColor(c.r, c.g, c.b), 1); this.bg.fillRect(0, k * H / 14, W, H / 14 + 1);
+        }
       }
-      this.bg.fillStyle(0x4f7a3a, 1); this.bg.fillRect(0, 150, W, 16);
       this.cast.removeAll(true);
-      (L.cast || []).forEach(p => {
+      (L.cast || []).forEach((p, idx) => {
         const x = Math.round(p.x * 0.9) + 40;
         const flip = p.face < 0;
         let img;
-        if (p.c === "A") img = this.add.image(x, 150, "hero_idle").setOrigin(0.5, 1).setScale(0.22).setFlipX(flip);
-        else if (p.c === "S") img = this.add.image(x, 150, "aishal").setOrigin(0.5, 1).setScale(1.4);
-        else if (p.c === "K") img = this.add.image(x, 150, "kirito").setOrigin(0.5, 1).setScale(1.2).setFlipX(flip);
-        else if (p.c === "N") img = this.add.image(x, 150, "maro").setOrigin(0.5, 1).setScale(1.6).setFlipX(flip);
-        else img = this.add.image(x, 150, "mossling").setOrigin(0.5, 1).setScale(1.4);
+        if (p.c === "A") img = this.add.sprite(x, 150, "aawshrit_sheet", 0).setOrigin(0.5, 1).setScale(1.3).setFlipX(flip).play("hero_idle");
+        else if (p.c === "S") img = this.add.sprite(x, 150, "cast_sheet", 0).setOrigin(0.5, 1).setScale(1.25).setFlipX(flip).play("aishal_idle");
+        else if (p.c === "K") img = this.add.sprite(x, 150, "cast_sheet", 0).setOrigin(0.5, 1).setScale(1.3).setFlipX(flip).play("kirito_idle");
+        else if (p.c === "M") img = this.add.sprite(x, 150, "monsters", 3).setOrigin(0.5, 1).setScale(1.2).setFlipX(flip).play("goblin_walk", true);
+        else img = this.add.image(x, 150, "maro").setOrigin(0.5, 1).setScale(1.6).setFlipX(flip);
         this.cast.add(img);
       });
     }
@@ -263,26 +269,81 @@
     }
   }
 
-  /* ---------- completion ---------- */
+  /* ---------- completion: Aishal in her cell, then END OF LEVEL 1 ---------- */
   class Complete extends Phaser.Scene {
     constructor() { super("Complete"); }
     create(data) {
       KV.fadeIn(this);
-      sky(this, 0x2a1c3e, 0x1d1433);
-      panel(this, 30, 24, W - 60, H - 48, 0xffd23f);
-      txt(this, W / 2, 40, "LEVEL 1 CLEARED", 14, "#ffd23f", "center");
-      const p = data.prog || KV.save.load() || KV.save.fresh();
-      txt(this, W / 2, 66, "THE FORGOTTEN FOREST", 8, "#fff6fb", "center");
-      txt(this, 56, 96, "MONSTERS INHALED: " + (data.inhaled || 0), 7);
-      txt(this, 56, 114, "POWERS: " + ((p.abilities || []).join(", ") || "NONE"), 7);
-      txt(this, 56, 132, "SECRETS FOUND: " + (data.secrets || 0) + "/" + (data.secretsTotal || 0), 7);
-      txt(this, 56, 150, "MAX HEALTH " + p.maxHp + "   SWORD LV " + p.swordLevel, 7);
-      txt(this, 56, 168, "PROGRESS SAVED", 7, "#b9a8d8");
-      this.time.delayedCall(400, () => { this.ok = true; });
-      txt(this, W / 2, 206, "A: BACK TO TITLE", 9, "#fff6fb", "center");
+      this.data = data || {};
+      this.prog = this.data.prog || KV.save.load() || KV.save.fresh();
+      this.step = 0; this.typed = 0; this.phase = "cell"; this.leaving = false;
+      this.add.image(0, 0, "bg_castle_night").setOrigin(0);
+      // the fortress cell: dark stone with iron bars (drawn in code)
+      const g = this.add.graphics();
+      g.fillStyle(0x0b0712, 0.5).fillRect(0, 0, W, H);
+      g.fillStyle(0x2a2536, 1).fillRect(96, 36, 288, 164);
+      g.fillStyle(0x3e3850, 1).fillRect(96, 36, 288, 6);
+      for (let x = 120; x <= 360; x += 22) g.fillStyle(0x8a8aa0, 1).fillRect(x, 36, 5, 164);
+      g.fillStyle(0x8a8aa0, 1).fillRect(96, 108, 288, 4);
+      this.aishal = this.add.sprite(230, 196, "cast_sheet", 0).setOrigin(0.5, 1).setScale(1.5).play("aishal_idle");
+      this.aawshrit = this.add.sprite(58, 200, "aawshrit_sheet", 0).setOrigin(0.5, 1).setScale(1.3).play("hero_idle");
+      this.box = this.add.graphics();
+      this.box.fillStyle(0x0b0712, 0.92).fillRoundedRect(8, 164, W - 16, 98, 12);
+      this.box.fillStyle(0x2a1838, 1).fillRoundedRect(12, 168, W - 24, 90, 9);
+      this.box.lineStyle(2, 0xf2d7ff, 1).strokeRoundedRect(12, 168, W - 24, 90, 9);
+      this.name = txt(this, 24, 152, "", 9, "#ffffff");
+      this.nameBg = this.add.rectangle(20, 152, 10, 16, 0x2f6fb3).setOrigin(0, 0).setStrokeStyle(2, 0xf2d7ff);
+      this.body = txt(this, 24, 180, "", 8, "#fff6fb"); this.body.setWordWrapWidth(W - 56);
+      this.lines = [
+        { who: "Aishal", col: 0xe9579a, text: "...Someone... please. Save me." },
+        { who: "Aawshrit", col: 0x2f6fb3, text: "Aishal... I'm here." },
+      ];
+      this.showLine();
+    }
+    showLine() {
+      const L = this.lines[this.step];
+      this.typed = 0; this.name.setText(L.who); this.nameBg.setSize(this.name.width + 10, 16).setFillStyle(L.col);
+      this.body.setText("");
+    }
+    showEnd() {
+      this.phase = "end";
+      this.cameras.main.fadeOut(1200, 0, 0, 0);
+      this.time.delayedCall(1300, () => {
+        this.children.removeAll(true);
+        this.cameras.main.setBackgroundColor(0x000000);
+        this.cameras.main.fadeIn(900, 0, 0, 0);
+        this.add.text(W / 2, 74, "END OF LEVEL 1", { fontFamily: FONT, fontSize: "22px", color: "#ffd23f" }).setOrigin(0.5, 0).setAlpha(0);
+        this.title = this.children.list[this.children.list.length - 1];
+        this.tweens.add({ targets: this.title, alpha: 1, duration: 900 });
+        this.sub = this.add.text(W / 2, 110, "THE FORGOTTEN FOREST", { fontFamily: FONT, fontSize: "9px", color: "#ffd6e6" }).setOrigin(0.5, 0).setAlpha(0);
+        this.tweens.add({ targets: this.sub, alpha: 1, delay: 700, duration: 800 });
+        const p = this.prog;
+        const lines = [
+          "MONSTERS INHALED: " + (this.data.inhaled || 0),
+          "POWERS: " + ((p.abilities || []).join(", ") || "NONE"),
+          "SECRETS FOUND: " + (this.data.secrets || 0) + "/" + (this.data.secretsTotal || 0),
+          "MAX HEALTH " + p.maxHp + "   SWORD LV " + p.swordLevel,
+        ];
+        lines.forEach((l, i) => this.add.text(70, 146 + i * 14, l, { fontFamily: FONT, fontSize: "7px", color: "#fff6fb" }).setAlpha(0).setName("s" + i));
+        this.children.list.filter(c => c.name && c.name[0] === "s").forEach((c, i) => this.tweens.add({ targets: c, alpha: 1, delay: 1400 + i * 250, duration: 500 }));
+        this.add.text(W / 2, 214, "PROGRESS SAVED", { fontFamily: FONT, fontSize: "6px", color: "#b9a8d8" }).setOrigin(0.5, 0);
+        this.time.delayedCall(2600, () => { this.ready = true; });
+      });
     }
     update() {
-      if (this.ok && (KV.input.just("a") || KV.input.just("b") || KV.input.just("start")) && !this.leaving) { this.leaving = true; KV.go(this, "Title"); }
+      const i = KV.input;
+      if (this.phase === "cell") {
+        const L = this.lines[this.step];
+        if (this.typed < L.text.length) { this.typed++; if (this.typed % 3 === 0) KV.audio.sfx("dialogueTick"); }
+        this.body.setText(L.text.slice(0, this.typed));
+        if (i.just("a") || i.just("b")) {
+          if (this.typed < L.text.length) { this.typed = L.text.length; return; }
+          if (this.step + 1 < this.lines.length) { this.step++; KV.audio.sfx("blip"); this.showLine(); }
+          else { KV.audio.sfx("confirm"); this.showEnd(); }
+        }
+      } else if (this.ready && !this.leaving && (i.just("a") || i.just("b") || i.just("start"))) {
+        this.leaving = true; KV.go(this, "Title");
+      }
     }
   }
 

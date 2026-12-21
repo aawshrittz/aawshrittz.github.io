@@ -16,9 +16,10 @@
     chests: src.chests.map(c => ({ id: c.id, x: sx(c.x), y: sy(c.y), item: c.item, secret: !!c.secret })),
     cracks: src.cracks.map(c => ({ id: c.id, x: sx(c.x), y: sy(c.y), w: sx(c.w), h: sy(c.h) })),
     cave: { x0: sx(src.cave.x0), x1: sx(src.cave.x1) },
-    spawns: src.spawns.map(s => ({ type: s.type, x: sx(s.x), y: sy(s.y) })),
+    // the same spawn points as before; each one now holds a Sheet A monster, in this order
+    spawns: src.spawns.map((s, i) => ({ type: ["slime", "goblin", "skeleton", "wolf", "bat", "dark_monster", "stone_golem", "elite_knight", "goblin", "skeleton"][i % 10], x: sx(s.x), y: sy(s.y) })),
     arena: { x: sx(src.arena.x), trigger: sx(src.arena.trigger) },
-    boss: { type: src.boss.type, name: src.boss.name, hp: src.boss.hp, x: sx(src.boss.x), y: sy(src.boss.y), patterns: src.boss.patterns, intro: src.boss.intro },
+    boss: { type: "boss_dark_knight", name: src.boss.name, hp: src.boss.hp, x: sx(src.boss.x), y: sy(src.boss.y), patterns: ["stomp", "volley", "dive"], intro: src.boss.intro },
     door: { x: sx(src.door.x), y: sy(src.door.y), w: sx(src.door.w), h: sy(src.door.h) },
   };
 })();

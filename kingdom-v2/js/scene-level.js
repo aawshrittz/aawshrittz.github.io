@@ -75,7 +75,7 @@
       });
       this.npc = L.npcs.map(n => ({ meta: n, img: this.add.image(n.x + 14, n.y + 44, "maro").setOrigin(0.5, 1).setDepth(9) }))[0];
       this.enemies = L.spawns.map(s => {
-        const e = new KV.Enemy(this, s.type, KV.content.monsters[s.type], s.x, s.y);
+        const e = new KV.Enemy(this, s.type, s.x, s.y);
         this.physics.add.collider(e.sprite, this.solids);
         this.physics.add.collider(e.sprite, this.platforms);
         return e;
@@ -119,6 +119,7 @@
         enemies: () => self.enemyList.concat(self.enemies || []).filter(e => e.alive),
         sfx: n => KV.audio.sfx(n),
         shake: n => self.cameras.main.shake(120, n / 300),
+        heroX: () => self.hero.x,
         hurtFlash: () => self.cameras.main.flash(200, 255, 40, 70, false),
         particles: (x, y, col, n) => self.particles(x, y, col, n),
         fireball: (x, y, face) => self.fireball(x, y, face),

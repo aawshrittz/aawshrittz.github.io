@@ -85,6 +85,33 @@ async function run(label, contextOptions) {
   check("progress is saved", !!saved, saved ? "saved" : "no save");
 
   await page.screenshot({ path: `${shots}/${label}-play.png` });
+  // monsters: each spawned monster plays its own animation
+  const mons = await page.evaluate(() => window.KV.game.scene.getScene("Level").enemies.map(e => ({ type: e.type, anim: e.sprite.anims.currentAnim ? e.sprite.anims.currentAnim.key : null })));
+  check("Level 1 monsters are placed and animated", mons.length >= 8 && mons.every(m => m.anim), mons.length + " monsters: " + [...new Set(mons.map(m => m.type))].join(", "));
+
+  // the boss: walk to the arena, let it rise, defeat it, open the door
+  await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.sprite.x = L.bossArena.trigger + 12; });
+  await page.waitForTimeout(3600);
+  const bossUp = await page.evaluate(() => window.KV.game.scene.getScene("Level").boss.alive);
+  check("the boss rises and is active", bossUp === true);
+  await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.boss.hp = 1; L.boss.hitBy(1, L.ctx); });
+  await page.waitForTimeout(3600);
+  const doorOpen = await page.evaluate(() => window.KV.game.scene.getScene("Level").doorOpen);
+  check("defeating the boss opens the door", doorOpen === true);
+
+  // the ending: step into the door, press A, then the cell scene and END OF LEVEL 1
+  await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.sprite.x = L.L.door.x + 4; L.hero.sprite.y = L.L.door.y + L.L.door.h; });
+  await page.waitForTimeout(400);
+  await page.keyboard.press("KeyZ");
+  await page.waitForTimeout(1800);
+  const cell = await page.evaluate(() => { const c = window.KV.game.scene.getScene("Complete"); return c ? { phase: c.phase, anims: c.aishal ? c.aishal.anims.currentAnim.key : null } : null; });
+  check("the door leads to Aishal's cell scene", cell && cell.phase === "cell" && cell.anims === "aishal_idle", JSON.stringify(cell));
+  for (let i = 0; i < 6; i++) { await page.keyboard.press("KeyX"); await page.waitForTimeout(1800); }
+  await page.waitForTimeout(6000);
+  const endText = await page.evaluate(() => { const c = window.KV.game.scene.getScene("Complete"); return c ? c.children.list.some(o => o.text === "END OF LEVEL 1") : false; });
+  check("the ending shows END OF LEVEL 1", endText === true);
+  await page.screenshot({ path: `${shots}/${label}-ending.png` });
+
   check("no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
   results.push({ label, checks, errors: errors.slice(0, 5) });
   await context.close();

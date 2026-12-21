@@ -1,0 +1,82 @@
+{
+ "frameWidth": 96,
+ "frameHeight": 96,
+ "frames": 18,
+ "animations": {
+  "slime": [
+   0,
+   1,
+   2
+  ],
+  "goblin": [
+   3,
+   4
+  ],
+  "skeleton": [
+   5,
+   6,
+   7
+  ],
+  "wolf": [
+   8,
+   9
+  ],
+  "bat": [
+   10,
+   11
+  ],
+  "dark_monster": [
+   12,
+   13
+  ],
+  "stone_golem": [
+   14
+  ],
+  "elite_knight": [
+   15,
+   16
+  ],
+  "boss_dark_knight": [
+   17
+  ]
+ },
+ "sourceFrames": {
+  "slime": [
+   33,
+   34,
+   35
+  ],
+  "goblin": [
+   27,
+   28
+  ],
+  "skeleton": [
+   29,
+   30,
+   31
+  ],
+  "wolf": [
+   37,
+   40
+  ],
+  "bat": [
+   38,
+   39
+  ],
+  "dark_monster": [
+   50,
+   51
+  ],
+  "stone_golem": [
+   22
+  ],
+  "elite_knight": [
+   19,
+   20
+  ],
+  "boss_dark_knight": [
+   63
+  ]
+ },
+ "status": "Sliced from sheet A (contact numbers). Single-frame types are static until more frames exist."
+}
