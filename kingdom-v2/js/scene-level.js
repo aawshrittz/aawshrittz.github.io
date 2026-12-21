@@ -256,8 +256,7 @@
       // enemies and boss
       for (const e of this.enemies) { e.update(dt, this.hero, this.ctx); }
       this.enemies = this.enemies.filter(e => e.alive || e.sprite.active);
-      this._reachBoss = (this._reachBoss || 0) + 1;
-      if (this.bossStarted) { this._bossCalls = (this._bossCalls || 0) + 1; this.boss.update(dt, this.hero, this.ctx); }
+      if (this.bossStarted) this.boss.update(dt, this.hero, this.ctx);
       this.checkHeroHits();
       this.updateSwordAndCracks();
       this.updateShots(dt);
