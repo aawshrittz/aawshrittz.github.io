@@ -95,13 +95,15 @@ async function run(label, contextOptions) {
   // the boss: walk to the arena, let it rise, defeat it, open the door (invulnerable for the fight).
   // Each step waits until the game reports that it has happened, because the test machine runs slowly.
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.inv = 1e9; L.hero.hp = L.hero.maxHp; L.hero.dead = 0; L.hero.sprite.body.reset(L.bossArena.trigger + 12, 200); });
+  // the trigger needs Aawshrit inside the arena for one frame: re-apply the move until the fight starts
+  for (let k = 0; k < 10; k++) {
+    const started = await page.evaluate(() => window.KV.game.scene.getScene("Level").bossStarted);
+    if (started) break;
+    await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.inv = 1e9; L.hero.dead = 0; L.hero.sprite.body.reset(L.bossArena.trigger + 12, 200); });
+    await page.waitForTimeout(700);
+  }
   const fps = await page.evaluate(() => window.KV.game.loop.actualFps);
-  const probe = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); const before = L.boss.timer; L.boss.update(16, L.hero, L.ctx); return { fast: L.fast, before, after: L.boss.timer, state: L.boss.state, started: L.bossStarted, paused: L.paused, menu: L.menuOpen, delta16: 16 * L.fast, heroX: L.hero.x, heroDead: L.hero.dead, heroHp: L.hero.hp, inv: L.hero.inv, trig: L.bossArena.trigger }; });
-  check("boss probe (manual update)", true, JSON.stringify(probe));
-  await page.waitForTimeout(2000);
-  const probe2 = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); return { timer: L.boss.timer, state: L.boss.state, scene: L.sys.settings.status, fastStep: L.fastStep, hasStarted: L.bossStarted, paused: L.paused, menu: L.menuOpen, heroDead: L.hero.dead, updates: L.game.loop.frame, fps: L.game.loop.actualFps }; });
-  check("boss probe (after 2 s)", true, JSON.stringify(probe2));
-  const up = await page.waitForFunction(() => window.KV.game.scene.getScene("Level").boss.alive, null, { timeout: 20000 }).then(() => true).catch(() => false);
+  const up = await page.waitForFunction(() => window.KV.game.scene.getScene("Level").boss.alive, null, { timeout: 90000 }).then(() => true).catch(() => false);
   check("the boss rises and is active", up, "frames per second: " + Math.round(fps));
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.boss.hp = 1; L.boss.hitBy(1, L.ctx); });
   const opened = await page.waitForFunction(() => window.KV.game.scene.getScene("Level").doorOpen, null, { timeout: 120000 }).then(() => true).catch(() => false);
