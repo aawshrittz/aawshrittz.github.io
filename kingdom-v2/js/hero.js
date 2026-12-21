@@ -20,14 +20,17 @@
       // the animated sheet when it is loaded, otherwise the original frame
       this.sheet = scene.textures.exists("aawshrit_sheet");
       this.sprite = this.sheet
-        ? scene.physics.add.sprite(x, y, "aawshrit_sheet", 0).setOrigin(0.5, 1).setScale(0.85).setDepth(20)
+        ? scene.physics.add.sprite(x, y, "aawshrit_sheet", 0).setOrigin(0.5, 1).setScale(0.68).setDepth(20)
         : scene.physics.add.sprite(x, y, "hero_idle").setOrigin(0.5, 1).setScale(SCALE).setDepth(20);
-      if (this.sheet) this.sprite.body.setSize(22, 44).setOffset(21, 18);
+      // body box in frame pixels (96 px frames): the figure stands on the bottom edge of the frame
+      if (this.sheet) this.sprite.body.setSize(26, 56).setOffset(35, 37);
       else this.sprite.body.setSize(150, 430).setOffset(125, 170);
       this.sprite.body.setMaxVelocityY(900);
       this.sprite.setCollideWorldBounds(false);
-      // the sword arc, drawn over the hero while attacking
-      this.arc = scene.add.graphics().setDepth(21);
+      // the sword arc: the separate trail image, shown only while swinging
+      this.arcImg = scene.textures.exists("sword_arc")
+        ? scene.add.image(x, y, "sword_arc").setDepth(22).setScale(0.5).setVisible(false)
+        : null;
     }
     get x() { return this.sprite.x; }
     get y() { return this.sprite.y; }
@@ -119,14 +122,11 @@
       else if (vx !== 0) next = "run";
       this.setState(next, dt);
 
-      // sword arc drawn in front of the hero
-      this.arc.clear();
-      if (this.swing > 0) {
-        const a = this.swing / 200;
-        this.arc.lineStyle(5, 0xcfefff, a);
-        this.arc.beginPath();
-        this.arc.arc(this.x + this.face * 4, this.y - 22, 22, this.face > 0 ? -1.2 : Math.PI - 0.1, this.face > 0 ? 0.9 : Math.PI + 1.9, false);
-        this.arc.strokePath();
+      // the sword arc, placed in front of the hero and faded as the swing ends
+      if (this.arcImg) {
+        if (this.swing > 0) {
+          this.arcImg.setVisible(true).setFlipX(this.face < 0).setPosition(this.x + this.face * 20, this.y - 30).setAlpha(Math.min(1, this.swing / 120));
+        } else this.arcImg.setVisible(false);
       }
       if (this.inv > 0) this.sprite.setAlpha(Math.floor(this.inv / 60) % 2 ? 0.35 : 1); else this.sprite.setAlpha(1);
     }
@@ -152,6 +152,10 @@
       if (this.inv > 0 || this.dead > 0) return;
       this.hp--; this.inv = 1100; this.state = "hurt"; this.animT = 0;
       this.body.setVelocity(fromX > this.x ? -160 : 160, -260);
+      // red damage flash on the sprite, and a screen flash through the scene
+      this.sprite.setTint(0xff3355);
+      this.scene.time.delayedCall(180, () => { if (this.sprite.active) this.sprite.clearTint(); });
+      if (ctx.hurtFlash) ctx.hurtFlash();
       if (this.target) { this.target.pulled = false; this.target = null; }
       ctx.sfx("hurt"); ctx.shake(5);
       if (this.hp <= 0) { this.dead = 1000; ctx.sfx("death"); }

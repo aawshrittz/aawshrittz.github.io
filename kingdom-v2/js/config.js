@@ -29,9 +29,13 @@
     hero_idle: { kind: "image", file: "art/hero/idle.png", note: "ORIGINAL LOW-RES FRAME. Temporary until the generated sheet is ready." },
     hero_run1: { kind: "image", file: "art/hero/run1.png", note: "ORIGINAL LOW-RES FRAME. Used by the title and story portraits." },
     // Aawshrit's animated sprite sheet, sliced from the artist's sheet (see art/aawshrit/aawshrit_sheet.json)
-    aawshrit_sheet: { kind: "sheet", file: "art/aawshrit/aawshrit_sheet.png", frameWidth: 64, frameHeight: 64,
-      anims: { idle: [0, 1, 2], run: [3, 4, 5, 6], attack: [7, 8, 9], hurt: [10, 11], jump: [12], dead: [13, 14] },
-      note: "Aawshrit's animated sheet. Replace this one entry when a higher-resolution sheet is made." },
+    // Aawshrit (black-jacket swordsman, from the artist's sheet B). Frame map reviewed and approved:
+    // idle 24,25,26 · run 1-4 · attack 30,32 (body) · hurt 22 (provisional) · jump 19 (TEMPORARY, not airborne) · dead 23
+    aawshrit_sheet: { kind: "sheet", file: "art/aawshrit_b/aawshrit_b_sheet_v3.png", frameWidth: 96, frameHeight: 96,
+      anims: { idle: [0, 1, 2], run: [3, 4, 5, 6], attack: [7, 8], hurt: [9], jump: [10], dead: [11] },
+      note: "Aawshrit. Replace with a generated sheet when available." },
+    // the complete sword arc, kept separate from the body so it can be shown and faded on its own
+    sword_arc: { kind: "image", file: "art/aawshrit_b/trails/trail_33.png", note: "Sword trail effect layer." },
     // everything below is a PLACEHOLDER drawn in code until artwork is generated
     aishal: { kind: "placeholder", note: "PLACEHOLDER: Aishal. Replace with generated sprite sheet." },
     kirito: { kind: "placeholder", note: "PLACEHOLDER: King Kirito. Replace with generated sprite sheet." },

@@ -89,24 +89,6 @@ for (const name of names) {
   rows.push(row);
 }
 
-// the story game: open it, go through the title and the first story lines, and save screenshots
-{
-  await page.goto(URL, { waitUntil: "networkidle" });
-  await page.click("#openStory");
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: `${shots}/story-title.png`, fullPage: true });
-  await page.keyboard.press("KeyZ"); // New Game
-  await page.waitForTimeout(700);
-  await page.screenshot({ path: `${shots}/story-line-1.png`, fullPage: true });
-  for (let i = 0; i < 6; i++) { await page.keyboard.press("KeyX"); await page.waitForTimeout(250); }
-  await page.screenshot({ path: `${shots}/story-line-7.png`, fullPage: true });
-  for (let i = 0; i < 40; i++) { await page.keyboard.press("KeyX"); await page.waitForTimeout(120); }
-  await page.waitForTimeout(1500);
-  await page.screenshot({ path: `${shots}/level-1.png`, fullPage: true });
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-  if (overflow) console.log("story game: page scrolls sideways");
-}
-
 await browser.close();
 console.log(JSON.stringify(rows, null, 2));
 const bad = rows.filter(r => r.problems.length);

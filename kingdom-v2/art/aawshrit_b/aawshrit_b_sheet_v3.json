@@ -1,0 +1,59 @@
+{
+ "frameWidth": 96,
+ "frameHeight": 96,
+ "frames": 12,
+ "animations": {
+  "idle": [
+   0,
+   1,
+   2
+  ],
+  "run": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "attack": [
+   7,
+   8
+  ],
+  "hurt": [
+   9
+  ],
+  "jump": [
+   10
+  ],
+  "dead": [
+   11
+  ]
+ },
+ "sourceFrames": {
+  "idle": [
+   24,
+   25,
+   26
+  ],
+  "run": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "attack": [
+   30,
+   32
+  ],
+  "hurt": [
+   22
+  ],
+  "jump": [
+   19
+  ],
+  "dead": [
+   23
+  ]
+ },
+ "attackArc": "art/aawshrit_b/trails/trail_33.png",
+ "status": "WIRED: idle, run, attack, dead approved. hurt provisional (frame 22). jump TEMPORARY (frame 19), not an airborne pose."
+}

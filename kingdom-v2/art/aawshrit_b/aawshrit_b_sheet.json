@@ -1,0 +1,58 @@
+{
+ "frameWidth": 96,
+ "frameHeight": 96,
+ "frames": 12,
+ "animations": {
+  "idle": [
+   0,
+   1,
+   2
+  ],
+  "run": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "attack": [
+   7,
+   8
+  ],
+  "hurt": [
+   9
+  ],
+  "jump": [
+   10
+  ],
+  "dead": [
+   11
+  ]
+ },
+ "sourceFrames": {
+  "idle": [
+   8,
+   12,
+   14
+  ],
+  "run": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "attack": [
+   30,
+   33
+  ],
+  "hurt": [
+   22
+  ],
+  "jump": [
+   34
+  ],
+  "dead": [
+   23
+  ]
+ },
+ "status": "PROPOSED frame mapping from sheet B (contact sheet numbers). Waiting for the user to confirm."
+}

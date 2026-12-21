@@ -119,6 +119,7 @@
         enemies: () => self.enemyList.concat(self.enemies || []).filter(e => e.alive),
         sfx: n => KV.audio.sfx(n),
         shake: n => self.cameras.main.shake(120, n / 300),
+        hurtFlash: () => self.cameras.main.flash(200, 255, 40, 70, false),
         particles: (x, y, col, n) => self.particles(x, y, col, n),
         fireball: (x, y, face) => self.fireball(x, y, face),
         enemyFireball: (x, y, vx, vy) => self.enemyFireball(x, y, vx, vy),

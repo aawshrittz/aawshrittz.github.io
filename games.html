@@ -104,11 +104,11 @@
   </header>
   <main>
     <section id="storyPanel" class="story-panel">
-      <button class="gcard story-card" id="openStory" type="button">
-        <span class="tag">Adventure · Level 1 playable · GBA style</span>
+      <a class="gcard story-card" href="kingdom-v2/index.html">
+        <span class="tag">New game · in progress</span>
         <h2>AAWSHRIT: THE KINGDOM OF ASHES</h2>
-        <p>Save Princess Aishal from King Kirito. Inhale monsters to copy their powers, then beat the Ashroot Guardian to open the door.</p>
-      </button>
+        <p>The new Phaser 3 version. Open the test build.</p>
+      </a>
     </section>
 
     <section id="list">
@@ -128,58 +128,10 @@
         <div class="toolbar"><button class="btn on" id="again" type="button">Play again</button></div>
       </div>
     </section>
-    <section id="kingdom" class="hidden">
-      <div class="toolbar"><button class="btn" id="kBack" type="button">← All games</button></div>
-      <div class="gba">
-        <span class="gba-title">AAWSHRIT · THE KINGDOM OF ASHES</span>
-        <div class="gba-screen"><canvas id="kCanvas" width="320" height="200"></canvas></div>
-        <button class="menu-btn" id="kMenu" type="button" data-k="menu" aria-label="Menu">&#9776;</button>
-        <div class="gba-pad">
-          <div class="dpad">
-            <button type="button" data-k="up" aria-label="Up">&#9650;</button>
-            <button type="button" data-k="left" aria-label="Left">&#9664;</button>
-            <button type="button" data-k="right" aria-label="Right">&#9654;</button>
-            <button type="button" data-k="down" aria-label="Down">&#9660;</button>
-          </div>
-          <div class="gba-mid">
-            <button type="button" data-k="select" aria-label="Select: inventory">SELECT</button>
-            <button type="button" data-k="start" aria-label="Start: pause">START</button>
-          </div>
-          <div class="gba-ab">
-            <button type="button" data-k="b" aria-label="B">B</button>
-            <button type="button" data-k="a" aria-label="A">A</button>
-          </div>
-        </div>
-      </div>
-      <p class="small">A: jump and confirm · B: sword, power, or hold next to a monster to inhale it · SELECT: inventory · START: pause · &#9776;: save, fast forward, settings</p>
-    </section>
+
   </main>
 
   <script src="assets/js/chat.config.js"></script>
   <script src="assets/js/games.js"></script>
-  <script src="assets/js/kingdom/art.js"></script>
-  <script src="assets/js/kingdom/audio.js"></script>
-  <script src="assets/js/kingdom/levels.js"></script>
-  <script src="assets/js/kingdom/game.js"></script>
-  <script>
-    (function () {
-      const open = document.getElementById("openStory");
-      const back = document.getElementById("kBack");
-      open.addEventListener("click", () => {
-        document.getElementById("list").classList.add("hidden");
-        document.getElementById("storyPanel").classList.add("hidden");
-        document.getElementById("play").classList.add("hidden");
-        document.getElementById("kingdom").classList.remove("hidden");
-        window.scrollTo(0, 0);
-        window.KINGDOM_GAME.start();
-      });
-      back.addEventListener("click", () => {
-        window.KINGDOM_GAME.stop();
-        document.getElementById("kingdom").classList.add("hidden");
-        document.getElementById("storyPanel").classList.remove("hidden");
-        document.getElementById("list").classList.remove("hidden");
-      });
-    })();
-  </script>
 </body>
 </html>
