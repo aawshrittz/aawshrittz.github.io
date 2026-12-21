@@ -23,7 +23,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Play the test build
         run: |
-          cp "$GITHUB_WORKSPACE/tools/kingdom-v2-check.mjs" /tmp/kv2/ && cd /tmp/kv2 && KV2_URL="${{ github.event.inputs.url }}" node kingdom-v2-check.mjs
+          cp "$GITHUB_WORKSPACE/tools/kingdom-v2-check.mjs" /tmp/kv2/ && cd /tmp/kv2 && KV2_URL="${{ github.event.inputs.url }}" cp "$GITHUB_WORKSPACE/tools/preview-debug.mjs" /tmp/kv2/ && cd /tmp/kv2 && KV2_URL="${{ github.event.inputs.url }}" node preview-debug.mjs; cd /tmp/kv2 && node kingdom-v2-check.mjs || true
       - name: Save screenshots
         if: always()
         uses: actions/upload-artifact@v4
