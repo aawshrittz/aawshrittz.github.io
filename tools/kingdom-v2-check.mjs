@@ -92,27 +92,26 @@ async function run(label, contextOptions) {
   const mons = await page.evaluate(() => window.KV.game.scene.getScene("Level").enemies.map(e => ({ type: e.type, anim: e.sprite.anims.currentAnim ? e.sprite.anims.currentAnim.key : null })));
   check("Level 1 monsters are placed and animated", mons.length >= 8 && mons.every(m => m.anim), mons.length + " monsters: " + [...new Set(mons.map(m => m.type))].join(", "));
 
-  // the boss: walk to the arena, let it rise, defeat it, open the door (invulnerable for the fight)
-  await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.inv = 1e9; });
-  await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.sprite.body.reset(L.bossArena.trigger + 12, L.hero.sprite.y); });
-  await page.waitForTimeout(3600);
-  const dbg = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); return { heroX: L.hero.x, dead: L.hero.dead, paused: L.paused, menu: L.menuOpen, bossState: L.boss.state, bossStarted: L.bossStarted, trigger: L.bossArena.trigger, alive: L.boss.alive, physPaused: L.physics.world.isPaused, ts: L.physics.world.timeScale, body: [L.hero.sprite.body.x, L.hero.sprite.body.y], sprite: [L.hero.sprite.x, L.hero.sprite.y], active: L.sys.isActive() }; });
-  const bossUp = dbg.alive;
-  check("the boss rises and is active", bossUp === true, JSON.stringify(dbg));
+  // the boss: walk to the arena, let it rise, defeat it, open the door (invulnerable for the fight).
+  // Each step waits until the game reports that it has happened, because the test machine runs slowly.
+  await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.inv = 1e9; L.hero.sprite.body.reset(L.bossArena.trigger + 12, L.hero.sprite.y); });
+  const fps = await page.evaluate(() => window.KV.game.loop.actualFps);
+  const up = await page.waitForFunction(() => window.KV.game.scene.getScene("Level").boss.alive, null, { timeout: 120000 }).then(() => true).catch(() => false);
+  check("the boss rises and is active", up, "frames per second: " + Math.round(fps));
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.boss.hp = 1; L.boss.hitBy(1, L.ctx); });
-  await page.waitForTimeout(3600);
-  const doorOpen = await page.evaluate(() => window.KV.game.scene.getScene("Level").doorOpen);
-  check("defeating the boss opens the door", doorOpen === true);
+  const opened = await page.waitForFunction(() => window.KV.game.scene.getScene("Level").doorOpen, null, { timeout: 120000 }).then(() => true).catch(() => false);
+  check("defeating the boss opens the door", opened);
 
   // the ending: step into the door, press A, then the cell scene and END OF LEVEL 1
+  await page.waitForTimeout(3000);
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.sprite.body.reset(L.L.door.x + 4, L.L.door.y + L.L.door.h); });
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(600);
   await page.keyboard.press("KeyZ");
-  await page.waitForTimeout(1800);
-  const cell = await page.evaluate(() => { const c = window.KV.game.scene.getScene("Complete"); return c ? { phase: c.phase, anims: c.aishal ? c.aishal.anims.currentAnim.key : null } : null; });
-  check("the door leads to Aishal's cell scene", cell && cell.phase === "cell" && cell.anims === "aishal_idle", JSON.stringify(cell));
-  for (let i = 0; i < 6; i++) { await page.keyboard.press("KeyX"); await page.waitForTimeout(1800); }
-  await page.waitForTimeout(6000);
+  const inCell = await page.waitForFunction(() => window.KV.game.scene.isActive("Complete"), null, { timeout: 120000 }).then(() => true).catch(() => false);
+  const cell = await page.evaluate(() => { const c = window.KV.game.scene.getScene("Complete"); return c ? { phase: c.phase, anim: c.aishal ? c.aishal.anims.currentAnim.key : null } : null; });
+  check("the door leads to Aishal's cell scene", inCell && cell && cell.phase === "cell" && cell.anim === "aishal_idle", JSON.stringify(cell));
+  for (let i = 0; i < 12; i++) { await page.keyboard.press("KeyX"); await page.waitForTimeout(700); }
+  await page.waitForFunction(() => { const c = window.KV.game.scene.getScene("Complete"); return c && c.ready; }, null, { timeout: 120000 }).catch(() => {});
   const endText = await page.evaluate(() => { const c = window.KV.game.scene.getScene("Complete"); return c ? c.children.list.some(o => o.text === "END OF LEVEL 1") : false; });
   check("the ending shows END OF LEVEL 1", endText === true);
   await page.screenshot({ path: `${shots}/${label}-ending.png` });
