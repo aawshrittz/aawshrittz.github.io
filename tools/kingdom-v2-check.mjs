@@ -96,6 +96,7 @@ async function run(label, contextOptions) {
   // Each step waits until the game reports that it has happened, because the test machine runs slowly.
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.inv = 1e9; L.hero.sprite.body.reset(L.bossArena.trigger + 12, L.hero.sprite.y); });
   const fps = await page.evaluate(() => window.KV.game.loop.actualFps);
+  for (let k = 0; k < 4; k++) { const b = await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); return { timer: L.boss.timer, state: L.boss.state, y: L.boss.sprite.y, fast: L.fast, started: L.bossStarted, n: L.boss.timer }; }); check("boss probe " + k, true, JSON.stringify(b)); await page.waitForTimeout(1500); }
   const up = await page.waitForFunction(() => window.KV.game.scene.getScene("Level").boss.alive, null, { timeout: 120000 }).then(() => true).catch(() => false);
   check("the boss rises and is active", up, "frames per second: " + Math.round(fps));
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.boss.hp = 1; L.boss.hitBy(1, L.ctx); });
