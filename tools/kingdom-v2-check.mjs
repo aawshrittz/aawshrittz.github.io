@@ -57,6 +57,9 @@ async function run(label, contextOptions) {
   await page.waitForTimeout(900);
   check("jumps with A and lands", yUp < y0 - 4, `${Math.round(y0)} -> ${Math.round(yUp)}`);
 
+  // move back to clear ground, away from monsters, so B swings the sword instead of inhaling
+  await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.sprite.x = 40; L.hero.sprite.setVelocity(0, 0); });
+  await page.waitForTimeout(300);
   await page.keyboard.press("KeyX"); await page.waitForTimeout(40);
   const swing = await page.evaluate(() => { const h = window.KV.game.scene.getScene("Level").hero; return { swing: h.swing > 0, anim: h.sprite.anims.currentAnim && h.sprite.anims.currentAnim.key, arc: !!(h.arcImg && h.arcImg.visible) }; });
   check("B swings the sword", swing.swing);
@@ -89,7 +92,8 @@ async function run(label, contextOptions) {
   const mons = await page.evaluate(() => window.KV.game.scene.getScene("Level").enemies.map(e => ({ type: e.type, anim: e.sprite.anims.currentAnim ? e.sprite.anims.currentAnim.key : null })));
   check("Level 1 monsters are placed and animated", mons.length >= 8 && mons.every(m => m.anim), mons.length + " monsters: " + [...new Set(mons.map(m => m.type))].join(", "));
 
-  // the boss: walk to the arena, let it rise, defeat it, open the door
+  // the boss: walk to the arena, let it rise, defeat it, open the door (invulnerable for the fight)
+  await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.inv = 1e9; });
   await page.evaluate(() => { const L = window.KV.game.scene.getScene("Level"); L.hero.sprite.x = L.bossArena.trigger + 12; });
   await page.waitForTimeout(3600);
   const bossUp = await page.evaluate(() => window.KV.game.scene.getScene("Level").boss.alive);
