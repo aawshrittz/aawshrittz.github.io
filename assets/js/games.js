@@ -558,6 +558,7 @@
 
   /* ============ Game list ============ */
   const GAMES = [
+    { id: "aawshrit", name: "Aawshrit: The Lost Kingdom", look: "Adventure", modes: ["solo"], href: "game/index.html", desc: "A platformer adventure. Fight monsters, beat the Corrupted Beast, and save Aishal from Kirito." },
     { id: "tictactoe", name: "Tic-Tac-Toe", look: "Classic", modes: ["bot", "friend"], turn: TTT, desc: "Three in a row wins. Play the bot or a friend." },
     { id: "connectfour", name: "Connect Four", look: "Classic", modes: ["bot", "friend"], turn: C4, desc: "Drop discs. Four in a row wins. Play the bot or a friend." },
     { id: "pong", name: "Pong", look: "Arcade", modes: ["bot"], run: runPong, desc: "Return the ball. First to five points wins against the bot." },
@@ -580,10 +581,11 @@
   function drawList() {
     const grid = $("#grid"); grid.innerHTML = "";
     GAMES.forEach(g => {
-      const b = el("button", "gcard"); b.type = "button";
+      // Games with an href open their own page; the others play inside this page.
+      const b = g.href ? el("a", "gcard") : el("button", "gcard");
+      if (g.href) { b.href = g.href; } else { b.type = "button"; b.onclick = () => openGame(g); }
       b.appendChild(el("span", "tag", g.look + " · " + g.modes.map(m => m === "solo" ? "Solo" : m === "bot" ? "Bot" : "Friend").join(" · ")));
       b.appendChild(el("h2", "", g.name)); b.appendChild(el("p", "", g.desc));
-      b.onclick = () => openGame(g);
       grid.appendChild(b);
     });
   }
