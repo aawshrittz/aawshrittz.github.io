@@ -558,7 +558,6 @@
 
   /* ============ Game list ============ */
   const GAMES = [
-    { id: "aawshrit", name: "Aawshrit: The Lost Kingdom", look: "Adventure", modes: ["solo"], href: "game/index.html", desc: "A platformer adventure. Fight monsters, beat the Corrupted Beast, and save Aishal from Kirito." },
     { id: "tictactoe", name: "Tic-Tac-Toe", look: "Classic", modes: ["bot", "friend"], turn: TTT, desc: "Three in a row wins. Play the bot or a friend." },
     { id: "connectfour", name: "Connect Four", look: "Classic", modes: ["bot", "friend"], turn: C4, desc: "Drop discs. Four in a row wins. Play the bot or a friend." },
     { id: "pong", name: "Pong", look: "Arcade", modes: ["bot"], run: runPong, desc: "Return the ball. First to five points wins against the bot." },
