@@ -258,8 +258,19 @@
   (function () {
     var popup = document.getElementById("gamePopup");
     if (!popup) return;
-    // Shown once per visit to the home page.
-    if (!sessionStorage.getItem("gamePopupSeen")) popup.classList.add("show");
+    // Shown once per visit to the home page, after the loading intro has finished.
+    var showPopup = function () {
+      if (!sessionStorage.getItem("gamePopupSeen")) popup.classList.add("show");
+    };
+    var intro = document.getElementById("intro");
+    if (!intro || intro.classList.contains("done")) {
+      showPopup();
+    } else {
+      var watcher = new MutationObserver(function () {
+        if (intro.classList.contains("done")) { watcher.disconnect(); showPopup(); }
+      });
+      watcher.observe(intro, { attributes: true, attributeFilter: ["class"] });
+    }
     document.getElementById("gamePopupClose").addEventListener("click", function () {
       popup.classList.remove("show");
       sessionStorage.setItem("gamePopupSeen", "1");
