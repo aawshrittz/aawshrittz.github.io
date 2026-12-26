@@ -236,5 +236,35 @@
   <script src="assets/js/pet.js"></script>
   <script src="assets/js/stage-child.js"></script>
   <script src="assets/js/bgmusic.js"></script>
+<!-- ============ POPUP: redirect to the new game ============ -->
+<style>
+  .game-popup { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; background: rgba(10, 6, 18, .72); padding: 16px; }
+  .game-popup.show { display: flex; }
+  .game-popup__box { max-width: 420px; width: 100%; background: #1a1226; color: #f3e6ff; border: 3px solid #d9b56b; border-radius: 16px; padding: 22px; text-align: center; box-shadow: 6px 6px 0 #000; }
+  .game-popup h2 { margin: 0 0 10px; font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; font-size: 24px; color: #ffd98a; }
+  .game-popup p { margin: 0 0 16px; line-height: 1.45; }
+  .game-popup__play { display: inline-block; padding: 12px 22px; border-radius: 999px; background: #7a3cc4; color: #fff; font-weight: 900; text-decoration: none; border: 2px solid #d9b56b; }
+  .game-popup__close { display: block; margin: 14px auto 0; background: none; border: 0; color: #cdb8e8; text-decoration: underline; cursor: pointer; font: inherit; }
+</style>
+<div class="game-popup" id="gamePopup" role="dialog" aria-modal="true" aria-labelledby="gamePopupTitle">
+  <div class="game-popup__box">
+    <h2 id="gamePopupTitle">Play the new game!</h2>
+    <p>Aawshrit: The Lost Kingdom is ready to play in your browser.</p>
+    <a class="game-popup__play" href="game/index.html">PLAY NOW</a>
+    <button class="game-popup__close" id="gamePopupClose" type="button">Not now</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var popup = document.getElementById("gamePopup");
+    if (!popup) return;
+    // Shown once per visit to the home page.
+    if (!sessionStorage.getItem("gamePopupSeen")) popup.classList.add("show");
+    document.getElementById("gamePopupClose").addEventListener("click", function () {
+      popup.classList.remove("show");
+      sessionStorage.setItem("gamePopupSeen", "1");
+    });
+  })();
+</script>
 </body>
 </html>
