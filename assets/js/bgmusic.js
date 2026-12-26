@@ -1,13 +1,13 @@
 /* Background music for the Reze, Friends, Osaragi and Profile pages. One song at a time.
-   Reze light: Last Christmas. Reze dark (Bomb Devil): the Harvey mashup.
+   Reze light: the Harvey mashup. Reze dark (Bomb Devil): Last Christmas.
    Osaragi light (sweet): Night Dancer. Osaragi dark (sharp): mk4.
    It stays quiet on the Music page and while the Music player is playing. */
 (() => {
   if (window.top !== window) return;
 
   const TRACKS = {
-    "reze-light": "assets/audio/last-christmas.mp3",
-    "reze-dark": "assets/audio/harvey-mashup.mp3",
+    "reze-light": "assets/audio/harvey-mashup.mp3",
+    "reze-dark": "assets/audio/last-christmas.mp3",
     "osaragi-light": "assets/audio/night-dancer.mp3",
     "osaragi-dark": "assets/audio/mk4.m4a",
   };
