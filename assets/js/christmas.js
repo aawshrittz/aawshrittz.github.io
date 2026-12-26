@@ -1,4 +1,4 @@
-/* Christmas layer: on from 1 Dec to 6 Jan, then the site goes back to normal by itself. */
+/* New Year layer: on from 1 Dec to 6 Jan, then the site goes back to normal by itself. */
 (() => {
   const now = new Date();
   const month = now.getMonth(), day = now.getDate();
@@ -11,37 +11,39 @@
   /* text used by main.js (typing bubble + click effects) */
   window.HOLIDAY = {
     lines: [
-      "Merry Christmas! I'm Aawshrit. Fuse is lit.",
-      "Ho ho… the pin is in my hand. Read a chapter first?",
-      "Reze says snow is just ash with better PR.",
-      "Pull the pin, get a Santa hat. Fair deal?",
+      "Happy New Year! I'm Aawshrit. Fuse is lit.",
+      "Fireworks in my hand… read a chapter first?",
+      "Reze says a new year is just a new page.",
+      "Pull the pin, get a lucky year. Fair deal?",
       "Psst… click for some holiday noise.",
-      "Don't pull the pin. It's not a tree light.",
+      "Don't pull the pin. It's not a sparkler.",
       "It's cold out. Stay, the bomb can wait.",
     ],
-    words: ["HO HO!", "メリー", "JINGLE!", "BOOM!", "❄", "ドカン", "KABOOM!", "チリン", "PULL!", "🎅💣"],
+    words: ["HAPPY!", "あけおめ", "BANG!", "BOOM!", "🎆", "ドカン", "KABOOM!", "パーン", "PULL!", "🎆💣"],
     // loader countdown before the explosion: [big text, small Japanese]
-    merry: ["MERRY CHRISTMAS", "メリークリスマス"],
+    merry: ["HAPPY NEW YEAR", "あけましておめでとう"],
     countdown: [["3", "さん"], ["2", "に"], ["1", "いち"]],
     colors: ["#fff", "#ff3d52", "#ffd23f", "#2fc77d"],
   };
 
   const home = !!$(".hero");
   if (home) {
-  $(".eyebrow").append(" · HOLIDAY SPECIAL");
-  $(".vertical-jp").textContent = "聖夜・レゼ";
-  $(".lede").textContent = "Notes, stories and small sparks, wrapped up for winter with a little explosive holiday cheer. Grab something warm and read slowly.";
+  $(".eyebrow").append(" · NEW YEAR SPECIAL");
+  $(".vertical-jp").textContent = "新年・レゼ";
+  $(".lede").textContent = "Notes, stories and small sparks, wrapped up for the new year with a little explosive cheer. Grab something warm and read slowly.";
   document.querySelectorAll(".tape__track span").forEach(s => {
-    s.textContent = "BOOM ✦ ドカン ✦ PULL THE PIN ✦ 聖夜・レゼ ✦ MERRY CHRISTMAS ✦ AAWSHRIT ✦ 雪 ✦ ";
+    s.textContent = "BOOM ✦ ドカン ✦ PULL THE PIN ✦ 新年・レゼ ✦ HAPPY NEW YEAR ✦ AAWSHRIT ✦ 花火 ✦ ";
   });
   }
-  $(".footer__tbc")?.before(Object.assign(make("strong", "countdown"), { textContent: "Happy holidays ❄" }));
+  $(".footer__tbc")?.before(Object.assign(make("strong", "countdown"), { textContent: "Happy New Year 🎆" }));
 
-  /* countdown */
-  if (home && month === 11 && day <= 25) {
-    const left = 25 - day;
+  /* countdown: days left until 1 January */
+  if (home) {
+    const today = new Date(now.getFullYear(), month, day);
+    const newYear = new Date(month === 11 ? now.getFullYear() + 1 : now.getFullYear(), 0, 1);
+    const left = Math.max(0, Math.round((newYear - today) / 86400000));
     const badge = make("p", "countdown");
-    badge.textContent = left === 0 ? "🎄 It's Christmas day!" : `🎄 ${left} ${left === 1 ? "sleep" : "sleeps"} till Christmas`;
+    badge.textContent = left === 0 ? "🎆 Happy New Year!" : `🎆 ${left} ${left === 1 ? "day" : "days"} till New Year`;
     $(".lede").after(badge);
   }
 
